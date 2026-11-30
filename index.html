@@ -1915,6 +1915,7 @@ const VERSION_HISTORY = [
   { v: '3.4', date: '2026-11-30', title: 'Auto-add scanned items', changes: [
     'A barcode scan that <strong>exactly matches</strong> an item code adds it to the cart straight away; no click needed, even if the scanner does not press Enter.',
     'Works in <strong>📦 Receive Stock</strong> too.',
+    'A scanned code with <strong>no exact match</strong> opens <strong>Add New Item</strong> with the code filled in.',
     'Typing by hand still just shows matching items as you type.'
   ]},
   { v: '3.3', date: '2026-11-27', title: 'Version history', changes: [
@@ -5997,6 +5998,7 @@ function rsNewItem() {
     attachScanDetector(is, (v) => {
       const rec = findItemByExactCode(v);
       if (rec && rec.posType !== 'non-inventory') rsAddItem(rec);
+      else if (!rec) { document.getElementById('rs-item-suggest').classList.remove('open'); rsNewItem(); }  // unknown or partial code
     });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
@@ -7020,12 +7022,11 @@ function attachBarcodeHandlers() {
   // Scanner without Enter: exact code match -> add straight to the cart.
   attachScanDetector(barcodeEl, (v) => {
     const rec = findItemByExactCode(v);
-    if (!rec) return;               // no exact match: leave the suggestions showing
     clearTimeout(_searchTimer);
-    addItemToCartByRecord(rec);
     barcodeEl.value = '';
     closeItemSuggest();
-    barcodeEl.focus();
+    if (rec) { addItemToCartByRecord(rec); barcodeEl.focus(); }
+    else openAddItemModal(v);       // unknown or partial code: create it, code pre-filled
   });
 }
 
