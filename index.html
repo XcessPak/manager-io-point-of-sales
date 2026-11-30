@@ -1452,11 +1452,11 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.3</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.4</span></div>
     </div>
   </div>
   <div class="app-badges">
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.3</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.4</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
     <span class="app-badge b-green">
       <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
@@ -1563,7 +1563,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.3</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.4</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1646,7 +1646,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.3</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.4</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -1910,8 +1910,13 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.3';
+const APP_VERSION = '3.4';
 const VERSION_HISTORY = [
+  { v: '3.4', date: '2026-11-30', title: 'Auto-add scanned items', changes: [
+    'A barcode scan that <strong>exactly matches</strong> an item code adds it to the cart straight away; no click needed, even if the scanner does not press Enter.',
+    'Works in <strong>📦 Receive Stock</strong> too.',
+    'Typing by hand still just shows matching items as you type.'
+  ]},
   { v: '3.3', date: '2026-11-27', title: 'Version history', changes: [
     'New <strong>🆕 What\'s New</strong> window: tap the version badge or the What\'s New button to see every update.',
     'After an update, a red dot on the version badge and a one-time message tell you a new version is running.'
@@ -5988,6 +5993,11 @@ function rsNewItem() {
       const exact = findItemByBarcode(q) || searchItems(q, 1).filter(r => r.posType !== 'non-inventory')[0];
       if (exact) rsAddItem(exact); else rsNewItem();
     });
+    // Scanner without Enter: exact code match -> add the line straight away.
+    attachScanDetector(is, (v) => {
+      const rec = findItemByExactCode(v);
+      if (rec && rec.posType !== 'non-inventory') rsAddItem(rec);
+    });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
@@ -6881,6 +6891,39 @@ let _searchTimer = null;
 let _itemMatches = [];
 let _itemActiveIdx = -1;
 
+/* Barcode-scanner detection. A scanner "types" the whole code in a burst
+   (a few ms per character) and may or may not press Enter at the end.
+   When the whole value arrived in such a burst and then stops, onScan(value)
+   is called; normal typing (much slower) only shows suggestions as before. */
+const SCAN_MAX_AVG_MS = 35;   // average gap between characters for a scan
+const SCAN_MIN_LEN = 3;       // shortest code treated as a scan
+const SCAN_IDLE_MS = 90;      // quiet time that marks the end of a scan
+function attachScanDetector(el, onScan) {
+  let times = [], timer = null;
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { times = []; clearTimeout(timer); return; }
+    if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+    const replacingAll = el.value === '' || (el.selectionStart === 0 && el.selectionEnd === el.value.length);
+    if (replacingAll) times = [];
+    times.push(performance.now());
+  });
+  el.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const v = el.value.trim();
+      const n = times.length;
+      const isScan = v.length >= SCAN_MIN_LEN && n >= v.length && n >= 2 &&
+                     (times[n - 1] - times[0]) / (n - 1) <= SCAN_MAX_AVG_MS;
+      times = [];
+      if (isScan) onScan(v);
+    }, SCAN_IDLE_MS);
+  });
+}
+/* Exact code match only, so a scan never picks a "starts with" item. */
+function findItemByExactCode(code) {
+  return state.itemByCodeExact.get(String(code || '').trim().toLowerCase()) || null;
+}
+
 function attachBarcodeHandlers() {
   const barcodeEl   = document.getElementById('barcode');
   const itemSuggest = document.getElementById('item-suggest');
@@ -6972,6 +7015,17 @@ function attachBarcodeHandlers() {
 
   barcodeEl.addEventListener('blur', () => {
     setTimeout(closeItemSuggest, 150);
+  });
+
+  // Scanner without Enter: exact code match -> add straight to the cart.
+  attachScanDetector(barcodeEl, (v) => {
+    const rec = findItemByExactCode(v);
+    if (!rec) return;               // no exact match: leave the suggestions showing
+    clearTimeout(_searchTimer);
+    addItemToCartByRecord(rec);
+    barcodeEl.value = '';
+    closeItemSuggest();
+    barcodeEl.focus();
   });
 }
 
