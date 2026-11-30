@@ -99,6 +99,16 @@ Once installed inside Manager.io:
 
 ---
 
+## ⏪ Going Back to an Older Version
+
+Every released version is kept as a working copy, so an update that causes trouble can be undone in seconds:
+
+- **In the app:** tap the version badge or **🆕 What's New**, then **⏪ Use this version** on any older version. The till switches to it (this device only), and an orange **Back to latest** button in the bottom-left corner returns to the newest version.
+- **By link:** add `?version=3.3` to the POS address to switch, or `?version=latest` to return.
+- **Fixed in Manager:** set the extension's Endpoint to a saved copy, e.g. `https://xcesspak.github.io/manager-io-point-of-sales/versions/v3.3/`, to keep every device on that version. The original v2.5 is at `/v2.5/`.
+
+**For maintainers, on each release:** bump `APP_VERSION` and add the entry to `VERSION_HISTORY`; then save the previous version with `tools/make-snapshot.sh <old-version> <its tag>` and add it to `POS_SNAPSHOTS` at the top of `index.html`. Every version is also tagged in git (`v3.3`, `v3.4`, …).
+
 ## ⚙️ Technical Details
 
 | Property | Detail |

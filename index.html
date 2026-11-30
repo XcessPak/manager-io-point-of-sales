@@ -2,6 +2,35 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script>
+/* VERSION PIN (downgrade). Keep this the first script on the page.
+   POS_SNAPSHOTS lists saved copies of older versions (made with
+   tools/make-snapshot.sh). If this device has chosen an older version,
+   go to that copy before anything else loads.
+   Also: ?version=3.3 picks a version, ?version=latest goes back. */
+window.POS_SNAPSHOTS = {
+  '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
+  '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
+};
+(function () {
+  var K = 'pos.pinnedVersion';
+  try {
+    if (/\/(versions\/v[^\/]+|v2\.5)\/(index\.html)?$/.test(location.pathname)) return; // already a saved copy
+    var u = new URL(location.href), q = u.searchParams.get('version');
+    if (q !== null) {
+      q = q.replace(/^v/i, '');
+      if (!q || q === 'latest') localStorage.removeItem(K); else localStorage.setItem(K, q);
+      u.searchParams.delete('version');
+    }
+    var pinned = localStorage.getItem(K), path = pinned && window.POS_SNAPSHOTS[pinned];
+    if (path) {
+      var base = u.href.split(/[?#]/)[0].replace(/[^\/]*$/, '');
+      location.replace(base + path + u.search + u.hash);
+    } else if (pinned) localStorage.removeItem(K); // unknown version: stay on latest
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>POS extension for Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1181,6 +1210,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 .ver-date{font:500 11px/1.3 'IBM Plex Mono',monospace;color:var(--text-mute);margin-left:auto}
 .ver-tag{font:700 10px/1 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent-glow);border-radius:999px;padding:3px 7px}
 .guide-body .ver-entry ul{margin-bottom:0}
+.btn.ver-use-btn{margin-top:8px;padding:6px 12px;min-height:0;font-size:11.5px;text-transform:none;letter-spacing:0}
 
 /* ─────────── QUICK ADD INVENTORY MODAL ─────────── */
 .add-item-form{display:flex;flex-direction:column;gap:10px}
@@ -1916,7 +1946,8 @@ const VERSION_HISTORY = [
     'A barcode scan that <strong>exactly matches</strong> an item code adds it to the cart straight away; no click needed, even if the scanner does not press Enter.',
     'Works in <strong>📦 Receive Stock</strong> too.',
     'A scanned code with <strong>no exact match</strong> opens <strong>Add New Item</strong> with the code filled in.',
-    'Typing by hand still just shows matching items as you type.'
+    'Typing by hand still just shows matching items as you type.',
+    '<strong>Go back to an older version</strong>: every past version has a <strong>⏪ Use this version</strong> button here; an orange <strong>Back to latest</strong> button returns to the newest.'
   ]},
   { v: '3.3', date: '2026-11-27', title: 'Version history', changes: [
     'New <strong>🆕 What\'s New</strong> window: tap the version badge or the What\'s New button to see every update.',
@@ -1963,7 +1994,7 @@ const VERSION_SEEN_KEY = 'pos.lastSeenVersion';
 function renderVersionHistory() {
   const body = document.getElementById('version-body');
   if (!body) return;
-  body.innerHTML = VERSION_HISTORY.map(e => `
+  body.innerHTML = `<div class="guide-note"><p><strong>Problem with an update?</strong> Tap <strong>⏪ Use this version</strong> on an older version to switch this till back to it. An orange <strong>Back to latest</strong> button stays in the bottom-left corner while an older version is running. The choice is saved on this device only.</p></div>` + VERSION_HISTORY.map(e => `
     <div class="ver-entry${e.v === APP_VERSION ? ' current' : ''}">
       <div class="ver-head">
         <span class="ver-num">v${escapeHtml(e.v)}</span>
@@ -1972,6 +2003,8 @@ function renderVersionHistory() {
         <span class="ver-date">${escapeHtml(e.date)}</span>
       </div>
       <ul>${e.changes.map(c => `<li>${c}</li>`).join('')}</ul>
+      ${e.v !== APP_VERSION && (window.POS_SNAPSHOTS || {})[e.v]
+        ? `<button class="btn btn-secondary ver-use-btn" onclick="switchToVersion('${escapeHtml(e.v)}')">⏪ Use this version</button>` : ''}
     </div>`).join('');
 }
 function openVersionModal() {
@@ -1980,6 +2013,20 @@ function openVersionModal() {
   try { localStorage.setItem(VERSION_SEEN_KEY, APP_VERSION); } catch {}
   const dot = document.getElementById('ver-new-dot');
   if (dot) dot.hidden = true;
+}
+async function switchToVersion(v) {
+  const path = (window.POS_SNAPSHOTS || {})[v];
+  if (!path) return;
+  const cartNote = state.cart && state.cart.length ? ' The items in the current cart will be cleared (use ⏸ Hold Sale first to keep them).' : '';
+  const ok = await posConfirm(`Switch this till to version v${v}?${cartNote} It stays on v${v} on this device until you tap "Back to latest" on the orange button.`,
+                              { title: 'Use an older version', ok: `Switch to v${v}` });
+  if (!ok) return;
+  const K = 'pos.pinnedVersion';
+  try { localStorage.setItem(K, v); } catch {}
+  // In new-tab mode, remember the choice for the Manager page too.
+  try { if (POS_POPOUT && window.opener && window.opener.localStorage) window.opener.localStorage.setItem(K, v); } catch {}
+  const base = location.href.split(/[?#]/)[0].replace(/[^\/]*$/, '');
+  location.replace(base + path + location.search + location.hash);
 }
 function closeVersionModal() {
   document.getElementById('version-modal').classList.remove('open');

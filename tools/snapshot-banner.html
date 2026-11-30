@@ -1,0 +1,15 @@
+<!-- POS VERSION SNAPSHOT BANNER: added by tools/make-snapshot.sh. Shows that an older
+     version is running and offers "Back to latest" (clears the version pin). -->
+<div id="pos-snap-banner" style="position:fixed;left:10px;bottom:10px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#b45309;color:#fff;font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;padding:6px 6px 6px 12px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:calc(100vw - 20px)">
+  <span>⏪ Older version <b>v__POS_VERSION__</b></span>
+  <button type="button" onclick="posBackToLatest()" style="all:unset;cursor:pointer;background:#fff;color:#b45309;font:700 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif;padding:8px 12px;border-radius:999px">Back to latest</button>
+</div>
+<script>
+function posBackToLatest() {
+  var K = 'pos.pinnedVersion';
+  try { localStorage.removeItem(K); } catch (e) {}
+  try { if (window.opener && window.opener.localStorage) window.opener.localStorage.removeItem(K); } catch (e) {}
+  var root = location.href.split(/[?#]/)[0].replace(/(versions\/v[^\/]+|v2\.5)\/(index\.html)?$/, '');
+  location.replace(root + location.search + location.hash);
+}
+</script>
