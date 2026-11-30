@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -1210,6 +1210,53 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 .ver-date{font:500 11px/1.3 'IBM Plex Mono',monospace;color:var(--text-mute);margin-left:auto}
 .ver-tag{font:700 10px/1 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent-glow);border-radius:999px;padding:3px 7px}
 .guide-body .ver-entry ul{margin-bottom:0}
+.unit-select{display:block;margin-top:3px;font:600 11px 'IBM Plex Sans';padding:2px 4px;border-radius:5px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);max-width:100%}
+.unit-tag{font:600 10.5px 'IBM Plex Sans';color:var(--accent);margin-top:2px}
+.quick-item{position:relative}
+.qi-unit{font:700 10px 'IBM Plex Sans';color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.qi-star{position:absolute;top:3px;right:5px;font-size:15px;color:var(--warn)}
+.quick-item.editing{outline:1px dashed var(--accent);cursor:pointer}
+.qi-edit{display:flex;gap:3px;margin-top:3px}
+.qi-edit button{all:unset;cursor:pointer;font-size:11px;padding:2px 6px;border-radius:4px;background:var(--accent-soft);color:var(--text)}
+.debug-toggle.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tb-badge{display:inline-block;min-width:16px;padding:1px 5px;border-radius:999px;background:var(--danger);color:#fff;font:700 10px/1.4 'IBM Plex Sans';margin-left:3px}
+.modal-body-x{max-height:calc(92vh - 70px);overflow-y:auto}
+.muted-note{font:500 11px/1.5 'IBM Plex Sans';color:var(--text-mute)}
+.muted-note ul{margin:6px 0 8px 18px}
+.is-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;font:600 14px 'IBM Plex Sans';color:var(--text)}
+.is-head .muted-note{display:block;font-weight:500}
+.is-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.is-row label{font:600 11.5px 'IBM Plex Sans';color:var(--text-mute);white-space:nowrap}
+.is-check{display:flex;align-items:center;gap:8px;font:500 12.5px 'IBM Plex Sans';color:var(--text);margin:6px 0;cursor:pointer}
+.is-num{max-width:90px}
+.is-units{width:100%;border-collapse:collapse}
+.is-units th{font:700 10px 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.06em;color:var(--text-mute);text-align:left;padding:4px;border-bottom:1px solid var(--border)}
+.is-units td{padding:4px;border-bottom:1px solid var(--border);font:500 12.5px 'IBM Plex Sans';color:var(--text);vertical-align:middle}
+.gate-input{background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:500 13px 'IBM Plex Sans';min-width:0;box-sizing:border-box}
+.gate-input:focus{outline:none;border-color:var(--accent)}
+.modal-body-x .gate-input:not(.is-num):not([style*="max-width"]),#setup-till .gate-input:not(.is-num):not([style*="max-width"]){width:100%}
+.is-units input.gate-input{padding:6px 8px;font-size:12.5px;width:100%}
+.seg{display:flex;gap:6px}
+.seg-btn{flex:1;padding:9px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font:600 12.5px 'IBM Plex Sans';cursor:pointer}
+.seg-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.qp2-info{font:500 12px 'IBM Plex Sans';color:var(--text-mute);margin-bottom:6px}
+.qp2-calc{font:700 15px 'IBM Plex Mono';color:var(--success);min-height:22px;margin-top:8px}
+.pc-result{margin-top:12px;min-height:120px}
+.pc-name{font:700 16px 'IBM Plex Sans';color:var(--text)}
+.pc-price{font:700 34px 'IBM Plex Mono';color:var(--success);margin:4px 0 8px}
+.pc-price span{font:600 13px 'IBM Plex Sans';color:var(--text-mute)}
+.pc-main td{background:var(--accent-soft)}
+.cust-balance{margin-top:4px}
+.helper-status{margin:4px 0 8px;font-weight:600}
+.card-wait{border:2px solid var(--accent);border-radius:12px;padding:14px;margin-bottom:10px;text-align:center;background:var(--accent-soft)}
+.card-wait .cw-title{font:700 26px 'IBM Plex Mono';color:var(--text)}
+.card-wait .cw-msg{font:500 13px/1.5 'IBM Plex Sans';color:var(--text);margin:6px 0 10px}
+.cb{font:700 11.5px 'IBM Plex Sans'}
+.cb.owes{color:var(--warn)} .cb.over{color:var(--danger)} .cb.ok{color:var(--success)}
+.lb-preview{margin-top:10px}
+.lb-preview .lbl{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:1mm 2mm;text-align:center;font-family:Arial,sans-serif}
+.lb-preview .lbl-shop{font-size:6.5pt;font-weight:700}.lb-preview .lbl-name{font-size:7pt;line-height:1.1;max-height:2.3em;overflow:hidden}
+.lb-preview .lbl-code{font:7pt monospace}.lb-preview .lbl-price{font-size:10pt;font-weight:700}.lb-preview svg{display:block;margin:.4mm auto}
 kbd.key-hint{font:600 10px/1 'IBM Plex Mono',monospace;padding:2px 5px;border-radius:4px;border:1px solid currentColor;opacity:.6;margin-left:4px;vertical-align:1px;text-transform:none;letter-spacing:0}
 .sc-table{width:100%;border-collapse:collapse;margin:0 0 12px}
 .sc-table td{padding:6px 8px;border-bottom:1px solid var(--border);font:400 12.5px/1.45 'IBM Plex Sans';color:var(--text-mute);vertical-align:top}
@@ -1487,11 +1534,11 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.5</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.6</span></div>
     </div>
   </div>
   <div class="app-badges">
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.5</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.6</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
     <span class="app-badge b-green">
       <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
@@ -1527,6 +1574,9 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
   <button class="debug-toggle" onclick="toggleAnalysisModal()" title="Sales analysis & top items">📈 Analysis</button>
   <button class="debug-toggle" onclick="toggleReturnsSearchModal()" title="Search any invoice to record a return">↩ Returns</button>
   <button class="debug-toggle" onclick="openReceiveStockModal()" title="Record stock received from a supplier (Purchase Invoice)">📦 Receive Stock</button>
+  <button class="debug-toggle" onclick="openPriceCheck()" title="Scan to see price and stock without selling (? in the scan field)">🏷 Price Check</button>
+  <button class="debug-toggle" onclick="openLowStock()" title="Items at or below their minimum stock">📉 Low Stock <span id="lowstock-count" class="tb-badge" style="display:none"></span></button>
+  <button class="debug-toggle" onclick="openLabels()" title="Print barcode / price labels">🔖 Labels</button>
   <button class="debug-toggle" onclick="toggleSetupModal()" title="Default customer & custom fields setup">⚙ Setup</button>
   <button class="debug-toggle" id="touch-btn" onclick="toggleTouchMode()" title="Touch Mode: big buttons and an on-screen number pad for touchscreens">👆 Touch</button>
   <button class="debug-toggle" id="fullscreen-btn" onclick="toggleFullscreen()" title="Full screen">⛶ Full Screen</button>
@@ -1588,6 +1638,9 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
         <div id="setup-cash-drawer-status" style="font:600 11px/1.4 'IBM Plex Sans';color:var(--text-mute)"></div>
       </div>
 
+      <div id="setup-helper" style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px"></div>
+      <div id="setup-till" style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px"></div>
+
       <div style="display:flex;gap:8px;margin-top:14px">
         <button class="btn btn-secondary" style="flex:1" onclick="closeSetupModal()">Close</button>
       </div>
@@ -1599,10 +1652,21 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.5</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
+
+      <h3>New in v3.6 — packs &amp; loose, Till Helper, stock tools</h3>
+      <ul>
+        <li><strong>Packs and loose:</strong> ⚙ Setup → <strong>⚙ Item Settings</strong> (one item) or <strong>🚬 Loose sale setup</strong> (many). Stock stays in Packs; a Single (20 per Pack) sells at its own price and posts 1/20 of a Pack. In the cart, the <strong>size menu</strong> under the item name switches Pack / Single / Carton.</li>
+        <li><strong>Weight / price items:</strong> tick "Sold by weight" or "Ask the price" in Item Settings; adding the item asks for kg or the Rs amount. Scale barcodes: Setup → Weighing-scale barcodes.</li>
+        <li><strong>★ Favourites:</strong> the first Quick Add tab. Tap <strong>✎ Edit</strong>, then ☆ on tiles to add, ◀ ▶ to order, ✕ to remove.</li>
+        <li><strong>🏷 Price Check</strong> (or <strong>?</strong>): scan to see price and stock without selling. <strong>📉 Low Stock</strong>: items at or below their minimum, tick and add to Receive Stock. <strong>🔖 Labels</strong>: scan items, choose label size, print; "Create code" gives an item without a barcode a new one.</li>
+        <li><strong>Customer balance:</strong> picking a customer shows what they owe; a credit limit (Setup, or the customer's own in Manager) warns before the sale.</li>
+        <li><strong>Till Helper:</strong> Setup → 🖨 Till Helper → enter the pairing code from the tray icon → Pair. Then receipts print and cut by themselves, the drawer opens for cash, and choosing the card-machine account in Quick Pay sends the amount to the card machine. Works in <strong>↗ Open in New Tab</strong> mode.</li>
+        <li><strong>Register:</strong> ⬇ Export CSV and 📄 Full Report (PDF).</li>
+      </ul>
 
       <h3>New in v3.0 — touchscreen</h3>
       <ul>
@@ -1682,7 +1746,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.5</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -1960,8 +2024,18 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.5';
+const APP_VERSION = '3.6';
 const VERSION_HISTORY = [
+  { v: '3.6', date: '2026-12-01', title: 'Packs & loose, Till Helper, stock tools', changes: [
+    '<strong>Packs and loose singles</strong>: stock stays in Packs in Manager; sell a <em>Single</em> (20 per Pack) at its own price, or a Carton / Crate. Choose the size in the cart, scan its barcode, or tap it in Favourites. <strong>🚬 Loose sale setup</strong> does many brands at once.',
+    '<strong>Till Helper</strong> (Setup): pair once with a 6-digit code; receipts print with a <strong>paper cut</strong> and no print window, the <strong>cash drawer</strong> opens on cash payments, and the <strong>card machine</strong> is charged from Quick Pay (approved payments only are recorded). Use ↗ Open in New Tab mode.',
+    '<strong>Sold by weight / ask price</strong> items, and <strong>weighing-scale barcodes</strong>.',
+    '<strong>★ Favourites</strong> tab on Quick Add (✎ Edit to choose and order).',
+    '<strong>🏷 Price Check</strong> (or <strong>?</strong> in the scan field), <strong>📉 Low Stock</strong> with order list → Receive Stock, <strong>🔖 Labels</strong> with barcodes.',
+    '<strong>Customer balance (udhaar)</strong> shown when a customer is picked, with a credit-limit warning.',
+    'Register: <strong>⬇ Export CSV</strong> and <strong>📄 Full Report (PDF)</strong> for the day.',
+    'Receive Stock in Packs, Cartons or Crates. Setup: export / import this till\'s settings.'
+  ]},
   { v: '3.5', date: '2026-12-01', title: 'Scan field focus & shortcut keys', changes: [
     'The cursor <strong>always returns to the scan field</strong> after any click, closed window or finished edit on the sale screen.',
     'New shortcut keys: <strong>F1</strong> shortcut list, <strong>F3</strong> customer, <strong>F6</strong> hold, <strong>F10</strong> recall; in the empty scan field <strong>+ / −</strong> quantity, <strong>3*</strong> set quantity, <strong>Delete</strong> remove last item, <strong>10%</strong> bill discount, <strong>/</strong> payment method.',
@@ -2474,6 +2548,8 @@ function buildItemIndexes() {
   }
   state.itemIndex = idx;
   state.itemByCodeExact = exact;
+  state.itemByKey = new Map(items.map(r => [r.key, r]));
+  buildUnitIndex();
   debugLog('ok', `Indexed ${items.length.toLocaleString()} items`);
 }
 
@@ -2558,6 +2634,7 @@ async function loadAllRecords() {
     state.reference = generateReference();
 
     render();
+    updateLowStockBadge();
     findMobileCustomField(true); // background: enables search by mobile number
 
     if (errors.length) {
@@ -3054,6 +3131,8 @@ async function renderRegisterModalBody() {
       <div class="form-field"><label>Date</label><input type="date" id="reg-date-picker" value="${dateStr}" onchange="changeRegisterDate(this.value)"></div>
       <button class="btn btn-secondary" onclick="loadDayRegisterData(state.dayRegisterDate, true).then(renderRegisterModalBody)">↻ Refresh</button>
       <button class="btn btn-secondary" onclick="printDayRegisterReport()">🖨 Print Day Summary</button>
+      <button class="btn btn-secondary" onclick="exportDayCSV()" title="Sales, payments by account, items sold and invoices as a spreadsheet file">⬇ Export CSV</button>
+      <button class="btn btn-secondary" onclick="printDayA4()" title="Full A4 report — choose Save as PDF in the print window">📄 Full Report (PDF)</button>
     </div>
 
     <div class="summary" style="margin-bottom:14px">
@@ -4151,6 +4230,8 @@ function toggleSetupModal() {
   document.getElementById('setup-modal').classList.add('open');
   renderSetupCustomerStatus();
   renderCashDrawerSetup();
+  renderTillSettings();
+  renderHelperSetup();
 }
 function closeSetupModal() {
   document.getElementById('setup-modal').classList.remove('open');
@@ -4261,24 +4342,41 @@ function searchItems(needle, limit = 12) {
 /* ══════════════════════════════════════════════════════
    Cart — EDITABLE PRICES (Feature #1)
 ══════════════════════════════════════════════════════ */
-function addItemToCartByRecord(rec) {
+/* A cart line's .key is its LINE id: the item key for a single piece, or
+   "<itemKey>::<unit name>" for a sale unit such as a Pack (see Sale Units).
+   .itemKey is always the Manager item key, and .unitFactor the number of
+   single pieces in one of the line's units (1 for a single piece). */
+let _lineSeq = 0;
+function lineItemKey(l) { return l.itemKey || l.key; }
+function lineFactor(l) { return Number(l.unitFactor) || 1; }
+function addItemToCartByRecord(rec, unit, opts) {
   if (!rec) return false;
-  const key = rec.key;
+  // Items sold by weight / at a price asked each time: ask first (not for packs).
+  if (!unit && !opts && (isWeighedItem(rec.key) || isOpenPriceItem(rec.key))) { openQtyPrompt(rec); return true; }
+  const itemKey = rec.key;
+  let key = unitLineId(itemKey, unit);
+  if (opts && opts.price != null) key += '::p' + (++_lineSeq);   // own price: always its own line
   state.lastAddedKey = key;
+  const addQty = opts && opts.qty != null ? Number(opts.qty) : null;
   const existing = state.cart.find(l => l.key === key);
   if (existing) {
-    existing.qty = (Number(existing.qty) || 0) + 1;
+    existing.qty = round4((Number(existing.qty) || 0) + (addQty ?? 1));
     updateCartRowDOM(existing, true);
   } else {
+    const base = rec.item?.hasDefaultSalesUnitPrice ? (Number(rec.item.defaultSalesUnitPrice) || 0) : 0;
+    const price = opts && opts.price != null ? Number(opts.price)
+                : unit ? unitPrice(rec, unit) : base;
     const line = {
-      key,
-      itemCode: rec.item?.itemCode || '',
+      key, itemKey,
+      unitName: unit ? unit.name : '',
+      unitFactor: unit ? Number(unit.factor) : 1,
+      itemCode: (unit && unit.barcode) || rec.item?.itemCode || '',
       itemName: rec.item?.itemName || 'Item',
-      qty: rec.item?.hasDefaultQty && rec.item?.defaultQty ? rec.item.defaultQty : 1,
-      unitPrice: rec.item?.hasDefaultSalesUnitPrice ? (rec.item.defaultSalesUnitPrice || 0) : 0,
-      defaultPrice: rec.item?.hasDefaultSalesUnitPrice ? (rec.item.defaultSalesUnitPrice || 0) : 0,
+      qty: addQty ?? (!unit && rec.item?.hasDefaultQty && rec.item?.defaultQty ? rec.item.defaultQty : 1),
+      unitPrice: price,
+      defaultPrice: price,
       description: rec.item?.hasDefaultLineDescription ? (rec.item.defaultLineDescription || '') : '',
-      qtyOwned: (state.qtyOwned && key in state.qtyOwned) ? state.qtyOwned[key] : null,
+      qtyOwned: (state.qtyOwned && itemKey in state.qtyOwned) ? state.qtyOwned[itemKey] : null,
     };
     state.cart.push(line);
     appendCartRow(line);
@@ -4286,8 +4384,11 @@ function addItemToCartByRecord(rec) {
   renderSummary();
   return true;
 }
+function round4(n) { return Math.round((Number(n) || 0) * 10000) / 10000; }
 
 function addItemToCart(barcode) {
+  const hit = lookupCode(barcode);
+  if (hit) return hit.add();
   const rec = findItemByBarcode(barcode);
   if (!rec) {
     // Feature #3: Unknown barcode → offer to create new item
@@ -4424,6 +4525,11 @@ async function submitSale() {
   const btn = document.getElementById('submit-btn');
   btn.disabled = true; btn.textContent = 'Processing…';
 
+  if (!(await creditLimitCheck(customer))) {
+    btn.disabled = false; btn.innerHTML = 'Complete Sale <kbd class="key-hint">F4</kbd>'; isSubmitting = false;
+    return;
+  }
+
   try {
     const issueDate = document.getElementById('issue-date').value || todayISO();
     const custName  = document.getElementById('cust-name-free').value.trim();
@@ -4441,10 +4547,16 @@ async function submitSale() {
       const lineDisc = lineDiscAmount(l);
       const totalDisc = round2(lineDisc + (bd.alloc[i] || 0));
       const net = totalDisc > 0 ? round2(lineGross(l) - totalDisc) : lineGross(l);
-      const price = totalDisc > 0 && qty > 0 ? Math.round((net / qty) * 1e6) / 1e6 : listPrice;
+      // Manager keeps stock in single pieces: a Pack line posts its pieces,
+      // at the price per piece that gives exactly the pack line's total.
+      const factor = lineFactor(l);
+      const postQty = Math.round(qty * factor * 1e6) / 1e6;
+      const price = factor === 1 && totalDisc <= 0 ? listPrice
+                  : postQty > 0 ? Math.round((net / postQty) * 1e6) / 1e6 : listPrice / factor;
+      const unitNote = factor !== 1 ? `${fmtQty(qty)} × ${l.unitName} (${unitSizeText(lineItemKey(l), l)}) @ ${fmt(listPrice)}` : '';
       const note = totalDisc > 0 ? `Discount ${fmt(totalDisc)} (list price ${fmt(listPrice)})` : '';
-      return { l, qty, listPrice, lineDisc, totalDisc, net, price,
-               lineDescription: [l.description || '', note].filter(Boolean).join(' — ') };
+      return { l, qty, postQty, listPrice, lineDisc, totalDisc, net, price,
+               lineDescription: [l.description || '', unitNote, note].filter(Boolean).join(' — ') };
     });
     const discountTotal = round2(postedLines.reduce((s, p) => s + p.totalDisc, 0));
     if (discountTotal > 0) description += (description ? ' ' : '') + `Discount: ${fmt(discountTotal)}`;
@@ -4457,9 +4569,9 @@ async function submitSale() {
         description: description || null,
         lines: postedLines.map((p, i) => ({
           lineNumber: i + 1,
-          item: p.l.key,
+          item: lineItemKey(p.l),
           lineDescription: p.lineDescription,
-          qty: p.qty,
+          qty: p.postQty,
           salesUnitPrice: p.price
         })),
         automaticReference: false,
@@ -4503,7 +4615,7 @@ async function submitSale() {
       payment: null, // { applied, tendered, change } — set once payment(s) recorded, drives Tendered/Change on the bill
       appliedCredit: 0, // set/incremented by "Apply Credit" against this new invoice
       lines: postedLines.map(p => ({
-        code: p.l.itemCode, name: p.l.itemName,
+        code: p.l.itemCode, name: p.l.itemName + (p.l.unitName ? ` (${p.l.unitName})` : ''),
         qty: p.qty,
         price: p.listPrice,
         total: p.qty * p.listPrice,          // before discount
@@ -4526,10 +4638,12 @@ async function submitSale() {
 
     // Update stock in memory
     for (const l of state.cart) {
-      if (l.key in state.qtyOwned) {
-        state.qtyOwned[l.key] -= Number(l.qty) || 0;
+      const ik = lineItemKey(l);
+      if (ik in state.qtyOwned) {
+        state.qtyOwned[ik] -= (Number(l.qty) || 0) * lineFactor(l);
       }
     }
+    noteCustomerSale(customer.key);
 
     state.cart = [];
     resetBillDiscount();
@@ -4549,7 +4663,7 @@ async function submitSale() {
     toast('Failed: ' + err.message, 'error');
   }
 
-  btn.disabled = false; btn.textContent = 'Complete Sale';
+  btn.disabled = false; btn.innerHTML = 'Complete Sale <kbd class="key-hint">F4</kbd>';
   isSubmitting = false;
 }
 
@@ -4947,6 +5061,7 @@ async function postSalePayments(sale, rows, receiptDate, resultEl, remaining) {
     // it survives regardless of custom-field setup and never breaks.
     const parts = [`POS ${sale.reference}`, `Applied ${fmt(l.amount)}`];
     if (l.tendered > 0) parts.push(`Tendered ${fmt(l.tendered)}`, `Change ${fmt(lineChange)}`);
+    if (l.note) parts.push(l.note);
     const description = parts.join(' · ');
     try {
       const payload = { value: {
@@ -5091,7 +5206,10 @@ function qpUpdate() {
     box.className = 'qp-change';
     box.innerHTML = `<span>Change</span><b>${fmt(qpIsCash(sale.qpAccount) ? tendered - due : 0)}</b>`;
   }
-  if (btn) btn.disabled = tendered <= 0;
+  if (btn) {
+    btn.disabled = tendered <= 0;
+    btn.innerHTML = isCardMachineAccount(sale.qpAccount) ? '💳 Charge on card machine &amp; Print' : '✓ Pay &amp; Print';
+  }
 }
 async function submitQuickPay(printAfter) {
   const sale = state.lastSubmittedSale;
@@ -5107,11 +5225,31 @@ async function submitQuickPay(printAfter) {
   sale.qpBusy = true;
   document.querySelectorAll('#quick-pay-panel button').forEach(b => b.disabled = true);
   try {
-    const rows = [{ account: sale.qpAccount, amount, tendered: cash ? tendered : 0, isCash: cash }];
+    let note = '';
+    if (isCardMachineAccount(sale.qpAccount)) {
+      resultEl.textContent = '';
+      const st = await cardMachineCharge(sale, amount);
+      if (st.state !== 'approved') {
+        const why = st.state === 'declined' ? '✕ Card DECLINED' : st.state === 'cancelled' ? 'Card payment cancelled'
+                  : st.notSent ? st.message : '⚠ ' + (st.message || 'Card payment ' + st.state) + '. Check the card machine\'s last transaction before charging again.';
+        resultEl.innerHTML = `<span style="color:var(--danger);font-weight:700">${escapeHtml(why)}</span>` +
+          (st.state === 'error' || st.state === 'timeout' ? `<br><button class="btn btn-secondary" style="margin-top:6px" onclick="cardManualApproved()">The machine shows APPROVED — record it</button>` : '');
+        document.querySelectorAll('#quick-pay-panel button').forEach(b => b.disabled = false);
+        return;
+      }
+      sale.card = { last4: st.cardLast4 || '', scheme: st.cardScheme || '', auth: st.approvalCode || '', rrn: st.rrn || '' };
+      note = `Card ${sale.card.scheme} ****${sale.card.last4} auth ${sale.card.auth}${sale.card.rrn ? ' RRN ' + sale.card.rrn : ''}`;
+      toast('✓ Card approved', 'success');
+    }
+    const rows = [{ account: sale.qpAccount, amount, tendered: cash ? tendered : 0, isCash: cash, note }];
     const r = await postSalePayments(sale, rows, receiptDate, resultEl, due);
     if (r.posted) {
       sale.quickPayDone = { amount, change: cash ? round2(tendered - amount) : 0, left: round2(due - amount),
                             accountName: (state.paymentAccounts.find(a => a.key === sale.qpAccount)?.item?.name) || '' };
+      if (cash && helperOn() && helperCfg().drawerOnCash) {
+        if (printAfter && helperCfg().print) sale.drawerPending = true;   // opened with the receipt print
+        else helperOpenDrawer(true);
+      }
       showQuickPay();
       if (printAfter) setTimeout(printReceipt, 150);   // receipt now shows Tendered / Change
     } else {
@@ -5120,6 +5258,14 @@ async function submitQuickPay(printAfter) {
   } finally {
     sale.qpBusy = false;
   }
+}
+async function cardManualApproved() {
+  const sale = state.lastSubmittedSale; if (!sale) return;
+  if (!(await posConfirm('Only if the card machine\'s screen or slip shows this payment as APPROVED. Record it in Manager now?', { title: 'Record card payment', ok: 'Yes, it was approved' }))) return;
+  const keep = sale.qpAccount, h = helperCfg(), was = h.cardAccount;
+  h.cardAccount = '';            // record without charging again
+  try { await submitQuickPay(true); } finally { h.cardAccount = was; sale.qpAccount = keep; }
+  savePendingCard(null);
 }
 function renderQuickPayDone(sale) {
   const d = sale.quickPayDone;
@@ -5131,6 +5277,7 @@ function renderQuickPayDone(sale) {
       ${d.left > 0.004 ? `<div style="margin-top:8px;color:#d97706;font:700 14px 'IBM Plex Sans'">${fmt(d.left)} still due — collect later from the Register</div>` : ''}
     </div>
     <button class="btn btn-print qp-pay" onclick="printReceipt()">🖨 Print Again</button>
+    ${helperOn() ? '<button class="btn btn-secondary qp-pay" onclick="helperOpenDrawer()">🗄 Open Drawer</button>' : ''}
     <button class="btn btn-primary qp-pay" onclick="closeReceiptModal()">➜ New Sale</button>`;
 }
 
@@ -5273,7 +5420,7 @@ function refreshReceiptPreview() {
 
 function closeReceiptModal() {
   document.getElementById('receipt-modal').classList.remove('open');
-  setTimeout(() => { const b = document.getElementById('barcode'); if (b) b.focus(); }, 100);
+  setTimeout(() => focusScanField(), 100);
 }
 
 function buildThermalReceiptHTML(sale) {
@@ -5341,6 +5488,7 @@ function buildThermalReceiptHTML(sale) {
         ${sale.payment && sale.payment.tendered > 0 ? `
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;border-top:1px dashed #999;margin-top:1mm;padding-top:1mm"><span>TENDERED PAYMENT:</span><span>${fmt(sale.payment.tendered)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>CHANGE:</span><span>${fmt(sale.payment.change)}</span></div>` : ''}
+        ${sale.card ? `<div style="display:flex;justify-content:space-between;font-size:10.5px;margin-top:1mm"><span>CARD ${escapeHtml(sale.card.scheme)} ****${escapeHtml(sale.card.last4)}</span><span>AUTH ${escapeHtml(sale.card.auth)}</span></div>` : ''}
       </div>
       <div style="border-top:1px dashed #999;margin-top:2mm;padding-top:1.5mm;text-align:center;font-size:9px;color:#333">
         <div>Please report any shortage within 3 days</div>
@@ -5367,6 +5515,13 @@ function receiptPrintHTML(receiptHTML, autoClose) {
   </head><body>${receiptHTML}<div style="height:12mm"></div></body></html>`;
 }
 function printReceipt() {
+  const receipt = document.getElementById('thermal-receipt');
+  if (!receipt) return;
+  // Till Helper paired: it prints the receipt as an image and cuts the paper.
+  if (helperOn() && helperCfg().print) { tryHelperPrint().then(ok => { if (!ok) browserPrintReceipt(); }); return; }
+  browserPrintReceipt();
+}
+function browserPrintReceipt() {
   const receipt = document.getElementById('thermal-receipt');
   if (!receipt) return;
   try {
@@ -5615,7 +5770,7 @@ function openAddItemModal(prefilledCode) {
 function closeAddItemModal() {
   document.getElementById('add-item-modal').classList.remove('open');
   if (rs.awaitingNewItem) { rs.awaitingNewItem = false; setTimeout(() => document.getElementById('rs-item-search')?.focus(), 100); return; }
-  setTimeout(() => { const b = document.getElementById('barcode'); if (b) b.focus(); }, 100);
+  setTimeout(() => focusScanField(), 100);
 }
 
 async function submitNewItem() {
@@ -5783,7 +5938,7 @@ function openAddCustomerModal(prefilledName) {
 
 function closeAddCustomerModal() {
   document.getElementById('add-customer-modal').classList.remove('open');
-  setTimeout(() => { const b = document.getElementById('barcode'); if (b) b.focus(); }, 100);
+  setTimeout(() => focusScanField(), 100);
 }
 
 function selectCustomerForSale(key, name, code) {
@@ -5949,7 +6104,7 @@ function openReceiveStockModal() {
 }
 function closeReceiveStockModal() {
   document.getElementById('receive-stock-modal').classList.remove('open');
-  setTimeout(() => document.getElementById('barcode')?.focus(), 100);
+  setTimeout(() => focusScanField(), 100);
 }
 function rsSetPaid(paid) {
   rs.paid = !!paid;
@@ -5972,13 +6127,17 @@ function rsQuickAddSupplier() {
   openAddSupplierModal(document.getElementById('rs-supplier-search').value.trim());
 }
 function rsInventoryItems() { return state.items.filter(r => (r.posType || 'inventory') !== 'non-inventory'); }
-function rsAddItem(rec) {
+function rsAddItem(rec, unit, qty) {
   if (!rec) return;
   if (rec.posType === 'non-inventory') { toast('Non-inventory items have no stock to receive', 'error'); return; }
   const ex = rs.lines.find(l => l.key === rec.key);
-  if (ex) ex.qty = round2(ex.qty + 1);
-  else rs.lines.push({ key: rec.key, name: rec.item?.itemName || 'Item', code: rec.item?.itemCode || '', qty: 1,
-                       cost: state.lastCost[rec.key]?.price || 0 });
+  if (ex) { if (unit && ex.unitName !== unit.name) rsSetUnit(rec.key, unit.name, true); ex.qty = round4(ex.qty + (qty ?? 1)); }
+  else {
+    const f = unit ? unit.factor : 1;
+    rs.lines.push({ key: rec.key, name: rec.item?.itemName || 'Item', code: rec.item?.itemCode || '', qty: qty ?? 1,
+                    unitName: unit ? unit.name : '', factor: f,
+                    cost: round4((state.lastCost[rec.key]?.price || 0) * f) });
+  }
   rsRender();
   const s = document.getElementById('rs-item-search'); s.value = ''; document.getElementById('rs-item-suggest').classList.remove('open');
 }
@@ -6002,14 +6161,27 @@ async function rsClear() {
   rsRender();
 }
 function rsTotal() { return round2(rs.lines.reduce((s, l) => s + l.qty * l.cost, 0)); }
+function rsSetUnit(key, unitName, quiet) {
+  const l = rs.lines.find(x => x.key === key); if (!l) return;
+  const u = unitName ? itemUnits(key).find(x => x.name === unitName) : null;
+  const nf = u ? u.factor : 1, of = l.factor || 1;
+  l.cost = round4((Number(l.cost) || 0) / of * nf);
+  l.unitName = u ? u.name : ''; l.factor = nf;
+  if (!quiet) rsRender();
+}
 function rsRender() {
   const tb = document.getElementById('rs-lines'); if (!tb) return;
   tb.innerHTML = rs.lines.map(l => {
     const k = escapeHtml(l.key);
-    const owned = state.qtyOwned && l.key in state.qtyOwned ? fmtQty(state.qtyOwned[l.key]) : '—';
+    const f = l.factor || 1;
+    const owned = state.qtyOwned && l.key in state.qtyOwned ? fmtQty(round4(state.qtyOwned[l.key] / f)) : '—';
     const last = state.lastCost[l.key];
+    const units = itemUnits(l.key);
+    const unitSel = units.length ? `<select class="unit-select" onchange="rsSetUnit('${k}', this.value)">
+      <option value="" ${!l.unitName ? 'selected' : ''}>${escapeHtml(baseUnitName(l.key))}</option>
+      ${units.map(u => `<option value="${escapeHtml(u.name)}" ${u.name === l.unitName ? 'selected' : ''}>${escapeHtml(u.name)} (${escapeHtml(unitSizeText(l.key, u))})</option>`).join('')}</select>` : '';
     return `<tr>
-      <td class="name-cell">${escapeHtml(l.name)}<div style="font:500 10px 'IBM Plex Mono';color:var(--text-mute)">${escapeHtml(l.code)}${last ? ' · last cost ' + fmt(last.price) : ' · no previous cost'}</div></td>
+      <td class="name-cell">${escapeHtml(l.name)}${unitSel}<div style="font:500 10px 'IBM Plex Mono';color:var(--text-mute)">${escapeHtml(l.code)}${last ? ' · last cost ' + fmt(last.price) + ' per ' + escapeHtml(baseUnitName(l.key)) : ' · no previous cost'}</div></td>
       <td style="text-align:right"><span class="qty-owned na">${owned}</span></td>
       <td style="text-align:right"><div class="qty-cell">
         <button type="button" class="step-btn" onclick="rsStep('${k}',-1)">−</button>
@@ -6064,13 +6236,15 @@ function rsNewItem() {
       if (e.key !== 'Enter') return;
       e.preventDefault();
       const q = is.value.trim(); if (!q) return;
+      const hit = lookupCode(q);
+      if (hit && hit.rec.posType !== 'non-inventory') { rsAddItem(hit.rec, hit.unit); return; }
       const exact = findItemByBarcode(q) || searchItems(q, 1).filter(r => r.posType !== 'non-inventory')[0];
       if (exact) rsAddItem(exact); else rsNewItem();
     });
     // Scanner without Enter: exact code match -> add the line straight away.
     attachScanDetector(is, (v) => {
-      const rec = findItemByExactCode(v);
-      if (rec && rec.posType !== 'non-inventory') rsAddItem(rec);
+      const hit = lookupCode(v), rec = hit ? hit.rec : null;
+      if (rec && rec.posType !== 'non-inventory') rsAddItem(rec, hit.unit);
       else if (!rec) { document.getElementById('rs-item-suggest').classList.remove('open'); rsNewItem(); }  // unknown or partial code
     });
   };
@@ -6098,7 +6272,7 @@ async function submitReceiveStock() {
   const out = document.getElementById('rs-result');
   const btn = document.getElementById('rs-save-btn');
   if (!rs.supplier) { out.textContent = 'Choose the supplier first.'; return; }
-  const lines = rs.lines.filter(l => l.qty > 0);
+  let lines = rs.lines.filter(l => l.qty > 0);
   if (!lines.length) { out.textContent = 'Add at least one item.'; return; }
   if (lines.some(l => !(l.cost > 0)) && !(await posConfirm('Some items have a unit cost of 0. Save anyway?', { ok: 'Save anyway' }))) return;
   const date = document.getElementById('rs-date').value || todayISO();
@@ -6116,6 +6290,12 @@ async function submitReceiveStock() {
   }
   btn.disabled = true; out.textContent = 'Saving purchase invoice…';
   const pf = state.purchasePriceField || 'purchaseUnitPrice';
+  // Lines entered in Packs / Cartons / Singles are posted in Manager's stock unit.
+  const unitLines = lines;
+  lines = unitLines.map(l => {
+    const f = l.factor || 1;
+    return f === 1 ? l : { ...l, qty: Math.round(l.qty * f * 1e6) / 1e6, cost: Math.round((l.cost / f) * 1e6) / 1e6 };
+  });
   try {
     const payload = { value: {
       issueDate: date + 'T00:00:00',
@@ -6134,7 +6314,7 @@ async function submitReceiveStock() {
     for (const l of lines) {
       state.qtyOwned[l.key] = (Number(state.qtyOwned[l.key]) || 0) + l.qty;
       if (l.cost > 0) state.lastCost[l.key] = { price: l.cost, date };
-      state.cart.filter(c => c.key === l.key).forEach(c => { c.qtyOwned = state.qtyOwned[l.key]; updateCartRowDOM(c, false); });
+      state.cart.filter(c => lineItemKey(c) === l.key).forEach(c => { c.qtyOwned = state.qtyOwned[l.key]; updateCartRowDOM(c, false); });
     }
     verifyPurchaseInvoice(piKey, lines, pf);
 
@@ -6510,7 +6690,7 @@ async function recallHeldSale(id) {
   }
   saveHeldSales(rest);
   clearSaleScreen();
-  state.cart = h.cart.map(l => ({ ...l, qtyOwned: (state.qtyOwned && l.key in state.qtyOwned) ? state.qtyOwned[l.key] : l.qtyOwned ?? null }));
+  state.cart = h.cart.map(l => ({ ...l, qtyOwned: (state.qtyOwned && lineItemKey(l) in state.qtyOwned) ? state.qtyOwned[lineItemKey(l)] : l.qtyOwned ?? null }));
   if (state.cart.length) state.cart.forEach(appendCartRow);
   state.billDisc = h.billDisc || null;
   state.billDiscPct = !!h.billDiscPct;
@@ -6595,6 +6775,8 @@ function cartQty() {
 // render() so switching tabs doesn't have to re-render the whole POS
 // screen (cart, customer search, etc.), just swap this one grid's HTML.
 function buildQuickAddGridHTML(tab) {
+  if (tab === 'favourites') return buildFavouritesGridHTML();
+  const favs = new Set(posCfg().favourites || []);
   const items = state.items
     .filter(r => r.item?.hasDefaultSalesUnitPrice && Number(r.item.defaultSalesUnitPrice) > 0)
     .filter(r => tab === 'non-inventory' ? r.posType === 'non-inventory' : (r.posType || 'inventory') !== 'non-inventory')
@@ -6608,10 +6790,11 @@ function buildQuickAddGridHTML(tab) {
     return `<div style="padding:14px;text-align:center;color:var(--text-mute);font-size:11px;grid-column:1/-1">${(state.quickFilter || '').trim() ? 'No quick items match “' + escapeHtml(state.quickFilter.trim()) + '”.' : `No ${tab === 'non-inventory' ? 'non-inventory' : 'inventory'} items with a default sale price yet.`}</div>`;
   }
   return items.map(r => `
-    <div class="quick-item" onclick="addItemToCartByRecord(state.items.find(i=>i.key==='${r.key}'))" title="${escapeHtml(r.item.itemName)}">
+    <div class="quick-item${state.favEdit ? ' editing' : ''}" data-id="${escapeHtml(r.key)}" onclick="${state.favEdit ? 'favToggle(this.dataset.id)' : `addItemToCartByRecord(state.itemByKey.get(this.dataset.id))`}" title="${escapeHtml(r.item.itemName)}">
       <span class="qi-name">${escapeHtml(r.item.itemName || '')}</span>
       <span class="qi-price">${fmt(r.item.defaultSalesUnitPrice)}</span>
       <span class="qi-code">${escapeHtml(r.item.itemCode || '')}</span>
+      ${state.favEdit ? `<span class="qi-star">${favs.has(r.key) ? '★' : '☆'}</span>` : ''}
     </div>
   `).join('');
 }
@@ -6636,7 +6819,7 @@ function render() {
   // split into separate Inventory / Non-Inventory tabs so non-inventory
   // items (services, fees, etc.) aren't just buried under fast-moving
   // stocked items in one mixed-price-sorted list.
-  if (!state.quickAddTab) state.quickAddTab = 'inventory';
+  if (!state.quickAddTab) state.quickAddTab = favEntries().length ? 'favourites' : 'inventory';
   const quickItemsAll = state.items.filter(r => r.item?.hasDefaultSalesUnitPrice && Number(r.item.defaultSalesUnitPrice) > 0);
   const quickInvCount = quickItemsAll.filter(r => (r.posType || 'inventory') !== 'non-inventory').length;
   const quickNonInvCount = quickItemsAll.filter(r => r.posType === 'non-inventory').length;
@@ -6650,6 +6833,7 @@ function render() {
           <span style="flex-shrink:0">· Scanner ready · <span class="indexed-count">${state.items.length.toLocaleString()}</span> items</span>
           ${quickItemsAll.length > 0 ? `
           <span style="flex-shrink:0;color:var(--text-mute);margin-left:6px">⚡ Quick Add</span>
+          <button class="quick-add-tab ${state.quickAddTab === 'favourites' ? 'active' : ''}" data-tab="favourites" onclick="switchQuickAddTab('favourites')" style="flex-shrink:0">★ Favourites (<span id="fav-count">${favEntries().length}</span>)</button>
           <button class="quick-add-tab ${state.quickAddTab === 'inventory' ? 'active' : ''}" data-tab="inventory" onclick="switchQuickAddTab('inventory')" style="flex-shrink:0">📦 Inventory (${quickInvCount})</button>
           <button class="quick-add-tab ${state.quickAddTab === 'non-inventory' ? 'active' : ''}" data-tab="non-inventory" onclick="switchQuickAddTab('non-inventory')" style="flex-shrink:0" ${quickNonInvCount === 0 ? 'disabled' : ''}>🧾 Non-Inv (${quickNonInvCount})</button>
           ` : ''}
@@ -6671,10 +6855,12 @@ function render() {
         </div>
 
         <div class="cart-split">
-          ${quickItemsAll.length > 0 ? `
+          ${quickItemsAll.length > 0 || favEntries().length ? `
           <div class="quick-add-pane">
-            <input type="search" class="quick-filter" id="quick-filter" placeholder="🔍 Filter quick items…" autocomplete="off"
+            <div style="display:flex;gap:4px">
+            <input type="search" class="quick-filter" id="quick-filter" placeholder="🔍 Filter quick items…" autocomplete="off" style="flex:1;min-width:0"
                    value="${escapeHtml(state.quickFilter || '')}" oninput="filterQuickAdd(this.value)" />
+            <button type="button" class="debug-toggle${state.favEdit ? ' active' : ''}" id="fav-edit-btn" onclick="toggleFavEdit()" title="Choose and order favourites: tap ☆ on tiles, ◀ ▶ to move">✎ Edit</button></div>
             <div class="quick-add-grid-v" id="quick-add-grid">${buildQuickAddGridHTML(state.quickAddTab)}</div>
           </div>` : ''}
           <div class="cart-pane">
@@ -6772,7 +6958,7 @@ function render() {
   renderPaymentMethodOptions();
   updateHeldCount();
 
-  setTimeout(() => document.getElementById('barcode').focus(), 80);
+  setTimeout(() => focusScanField(), 80);
 }
 
 /* ══════════════════════════════════════════════════════
@@ -6824,7 +7010,8 @@ function ensureCartTable() {
 
 function rowHTML(line) {
   const lineTotal = lineNet(line);
-  const owned = line.qtyOwned;
+  const f = lineFactor(line);
+  const owned = line.qtyOwned === null || line.qtyOwned === undefined ? null : round4(line.qtyOwned / f);
   const qty = Number(line.qty) || 0;
   const isOver = owned !== null && qty > owned;
   const isWarn = owned !== null && qty === owned && qty > 0;
@@ -6839,8 +7026,8 @@ function rowHTML(line) {
   return `
     <tr data-key="${k}" class="${trCls}">
       <td class="code-cell">${escapeHtml(line.itemCode || '—')}</td>
-      <td class="name-cell">${escapeHtml(line.itemName)}</td>
-      <td style="text-align:right"><span class="qty-owned ${ownedCls}">${ownedLbl}</span></td>
+      <td class="name-cell">${escapeHtml(line.itemName)}${unitSelectHTML(line)}</td>
+      <td style="text-align:right"><span class="qty-owned ${ownedCls}" title="${f > 1 ? 'In stock, in ' + escapeHtml(line.unitName) + 's (' + fmtQty(line.qtyOwned) + ' pieces)' : 'In stock'}">${ownedLbl}</span></td>
       <td style="text-align:right">
         <div class="qty-cell">
           <button type="button" class="step-btn" onclick="stepCartQty('${k}', -1)" title="One less">−</button>
@@ -6945,7 +7132,9 @@ function renderCustomerField() {
         ${escapeHtml(state.selectedCustomer.code || '')} · ${escapeHtml(state.selectedCustomer.name)}
       </span>
       <a class="clear-link" href="#" onclick="event.preventDefault();resetToDefaultCustomer()">reset to default</a>
+      <div id="cust-balance" class="cust-balance"></div>
     `;
+    refreshCustomerBalance();
   } else {
     el.innerHTML = `<span style="color:var(--danger);font-size:11px;font-weight:500">⚠ No customer with code "999" or "POS" found — please create one in Manager</span>`;
   }
@@ -7010,16 +7199,16 @@ function attachBarcodeHandlers() {
 
   function renderItemSuggest(q) {
     if (!q) { closeItemSuggest(); return; }
-    _itemMatches = searchItems(q, 12);
+    _itemMatches = expandWithUnits(searchItems(q, 12), q).slice(0, 14);
     if (_itemMatches.length === 0) { closeItemSuggest(); return; }
     const qtyMap = state.qtyOwned;
     let html = '';
     for (let i = 0; i < _itemMatches.length; i++) {
-      const r = _itemMatches[i];
-      const code = r.item?.itemCode || '';
-      const name = r.item?.itemName || '';
+      const m = _itemMatches[i], r = m.rec, u = m.unit;
+      const code = (u && u.barcode) || r.item?.itemCode || '';
+      const name = (r.item?.itemName || '') + (u ? ` — ${u.name} (${unitSizeText(r.key, u)}) · ${fmt(unitPrice(r, u))}` : '');
       const has = qtyMap && (r.key in qtyMap);
-      const ownedNum = has ? qtyMap[r.key] : null;
+      const ownedNum = has ? (u ? round4(qtyMap[r.key] / u.factor) : qtyMap[r.key]) : null;
       const owned = has ? fmtQty(ownedNum) : (r.posType === 'non-inventory' ? 'NI' : '—');
       const isLow = has && ownedNum <= 0;
       html += `<div class="suggest-item ${isLow?'low':''}" data-idx="${i}">
@@ -7035,7 +7224,7 @@ function attachBarcodeHandlers() {
     itemSuggest.querySelectorAll('.suggest-item').forEach((el, idx) => {
       el.addEventListener('mousedown', (e) => {
         e.preventDefault();
-        addItemToCartByRecord(_itemMatches[idx]);
+        addItemToCartByRecord(_itemMatches[idx].rec, _itemMatches[idx].unit);
         barcodeEl.value = '';
         closeItemSuggest();
         barcodeEl.focus();
@@ -7069,7 +7258,7 @@ function attachBarcodeHandlers() {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (_itemActiveIdx >= 0 && _itemMatches[_itemActiveIdx]) {
-          addItemToCartByRecord(_itemMatches[_itemActiveIdx]);
+          addItemToCartByRecord(_itemMatches[_itemActiveIdx].rec, _itemMatches[_itemActiveIdx].unit);
           barcodeEl.value = ''; closeItemSuggest();
         } else {
           const val = barcodeEl.value.trim();
@@ -7094,11 +7283,11 @@ function attachBarcodeHandlers() {
 
   // Scanner without Enter: exact code match -> add straight to the cart.
   attachScanDetector(barcodeEl, (v) => {
-    const rec = findItemByExactCode(v);
+    const hit = lookupCode(v);
     clearTimeout(_searchTimer);
     barcodeEl.value = '';
     closeItemSuggest();
-    if (rec) { addItemToCartByRecord(rec); barcodeEl.focus(); }
+    if (hit) { hit.add(); barcodeEl.focus(); }
     else openAddItemModal(v);       // unknown or partial code: create it, code pre-filled
   });
 }
@@ -7230,6 +7419,10 @@ const POS_SHORTCUTS = [
     ['F9', 'New Item'],
     ['Esc', 'Close the open window; otherwise back to the scan field'],
   ]},
+  { group: 'Packs and loose items', items: [
+    ['Sell as ▾', 'In the cart, choose Pack / Single / Carton for an item that has sale units'],
+    ['Scan', 'A pack, carton or scale barcode adds the right size automatically'],
+  ]},
   { group: 'In the scan field (when it is empty)', items: [
     ['+', 'Last item: quantity +1'],
     ['−', 'Last item: quantity −1'],
@@ -7238,6 +7431,7 @@ const POS_SHORTCUTS = [
     ['Shift+Delete', 'Clear the whole sale (asks first)'],
     ['10 %', 'Type a number then % — bill discount of that percent'],
     ['/', 'Next payment method'],
+    ['?', 'Price Check: scan to see price and stock, nothing is sold'],
     ['↑↓ Enter', 'Pick from the search results while typing'],
   ]},
   { group: 'Sale Complete window', items: [
@@ -7357,6 +7551,7 @@ function handleScanFieldKey(e) {
     if (needLine()) { removeFromCart(line.key); toast(`Removed ${line.itemName}`, 'info'); }
     return true;
   }
+  if (v === '' && e.key === '?') { openPriceCheck(); return true; }
   if (v === '' && e.key === '/') {
     const sel = document.getElementById('payment-method');
     if (sel && sel.options.length > 1) {
@@ -7410,5 +7605,1338 @@ document.addEventListener('mousedown', (e) => {
   }
 });
 </script>
+<script>
+/* ══════════════════════════════════════════════════════
+   POS SETTINGS (this device)
+   Sale units, weighed / ask-price items, minimum stock, favourites,
+   scale barcodes, label and credit-limit settings. Kept in this browser
+   (in new-tab mode, in the Manager page's storage, so both share them).
+   Setup → Export / Import copies them to another till.
+══════════════════════════════════════════════════════ */
+const POS_CONFIG_KEY = 'pos.config.v1';
+const POS_CONFIG_DEFAULTS = () => ({
+  units: {},        // itemKey -> [{ name, per | factor, price, barcode }]
+  baseName: {},     // itemKey -> name of the stock unit ("Pack")
+  weighed: {},      // itemKey -> true: ask weight or amount
+  openPrice: {},    // itemKey -> true: ask price each time
+  minStock: {},     // itemKey -> minimum quantity (stock units)
+  favourites: [],   // line ids: itemKey or itemKey::unitName
+  scale: { enabled: false, prefixes: '20,21,22,23,24,25,26,27,28,29', codeDigits: 5, valueType: 'weight', divisor: 1000 },
+  lowStockDefault: 0,
+  creditLimit: 0,
+  labels: { size: '38x25', shop: true, price: true, code: true },
+});
+function cfgStore() {
+  try { if (typeof POS_POPOUT !== 'undefined' && POS_POPOUT && window.opener && window.opener.localStorage) return window.opener.localStorage; } catch {}
+  return localStorage;
+}
+let _cfg = null;
+function posCfg() {
+  if (_cfg) return _cfg;
+  let saved = {};
+  try { saved = JSON.parse(cfgStore().getItem(POS_CONFIG_KEY) || '{}') || {}; } catch {}
+  const d = POS_CONFIG_DEFAULTS();
+  _cfg = { ...d, ...saved, scale: { ...d.scale, ...(saved.scale || {}) }, labels: { ...d.labels, ...(saved.labels || {}) } };
+  return _cfg;
+}
+function savePosCfg() {
+  try { cfgStore().setItem(POS_CONFIG_KEY, JSON.stringify(_cfg || posCfg())); }
+  catch (e) { toast('Could not save settings on this device: ' + e.message, 'error'); }
+  buildUnitIndex();
+}
+
+/* ── Sale units ──────────────────────────────────────────
+   Manager keeps stock in one unit per item (e.g. Pack). A sale unit is
+   either SMALLER ("Single", 20 per Pack → factor 1/20) or BIGGER
+   ("Carton", 10 Packs → factor 10). Selling it posts qty × factor stock
+   units at the matching price per stock unit. */
+function baseUnitName(itemKey) {
+  const c = posCfg();
+  const rec = state.itemByKey?.get(itemKey);
+  return c.baseName[itemKey] || rec?.item?.unitName || 'Piece';
+}
+function unitFactorOf(u) { return u.per ? 1 / Number(u.per) : Number(u.factor) || 1; }
+function itemUnits(itemKey) {
+  return (posCfg().units[itemKey] || [])
+    .filter(u => u && u.name && (Number(u.per) > 0 || Number(u.factor) > 0))
+    .map(u => ({ ...u, factor: unitFactorOf(u) }));
+}
+function unitLineId(itemKey, unit) { return unit ? itemKey + '::' + unit.name : itemKey; }
+function unitPrice(rec, unit) {
+  if (unit && Number(unit.price) > 0) return Number(unit.price);
+  const base = rec?.item?.hasDefaultSalesUnitPrice ? (Number(rec.item.defaultSalesUnitPrice) || 0) : 0;
+  return round2(base * (unit ? unit.factor : 1));
+}
+function unitSizeText(itemKey, u) {
+  const per = u.per || (u.unitFactor && u.unitFactor < 1 ? Math.round(1 / u.unitFactor) : null);
+  const f = u.factor ?? u.unitFactor;
+  return per ? `${fmtQty(per)} per ${baseUnitName(itemKey)}` : `${fmtQty(f)} ${baseUnitName(itemKey)}s`;
+}
+function buildUnitIndex() {
+  const m = new Map();
+  if (state.itemByKey) {
+    for (const [k, list] of Object.entries(posCfg().units)) {
+      const rec = state.itemByKey.get(k);
+      if (!rec) continue;
+      for (const u of itemUnits(k)) if (u.barcode) m.set(String(u.barcode).trim().toLowerCase(), { rec, unit: u });
+    }
+  }
+  state.unitByCode = m;
+}
+function expandWithUnits(recs) {
+  const out = [];
+  for (const r of recs) {
+    out.push({ rec: r, unit: null });
+    for (const u of itemUnits(r.key)) out.push({ rec: r, unit: u });
+  }
+  return out;
+}
+function lineIdToEntry(id) {
+  const [ik, un] = String(id).split('::');
+  const rec = state.itemByKey?.get(ik);
+  if (!rec) return null;
+  const unit = un ? itemUnits(ik).find(u => u.name === un) : null;
+  if (un && !unit) return null;
+  return { rec, unit };
+}
+function unitSelectHTML(line) {
+  const ik = lineItemKey(line);
+  const units = itemUnits(ik);
+  if (!units.length || String(line.key).includes('::p')) {
+    return line.unitName ? `<div class="unit-tag">${escapeHtml(line.unitName)}</div>` : '';
+  }
+  const k = escapeHtml(line.key);
+  const opt = (val, label) => `<option value="${escapeHtml(val)}" ${val === (line.unitName || '') ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+  return `<select class="unit-select" onchange="changeLineUnit('${k}', this.value)" title="Sell as">
+    ${opt('', baseUnitName(ik))}${units.map(u => opt(u.name, `${u.name} (${unitSizeText(ik, u)})`)).join('')}</select>`;
+}
+function changeLineUnit(lineKey, unitName) {
+  const line = state.cart.find(l => l.key === lineKey);
+  if (!line) return;
+  const ik = lineItemKey(line), rec = state.itemByKey?.get(ik);
+  const unit = unitName ? itemUnits(ik).find(u => u.name === unitName) : null;
+  const newKey = unitLineId(ik, unit);
+  const row = document.querySelector(`tr[data-key="${cssEscape(lineKey)}"]`);
+  const other = state.cart.find(l => l.key === newKey);
+  if (other && other !== line) {           // merge into the existing line of that unit
+    other.qty = round4((Number(other.qty) || 0) + (Number(line.qty) || 0));
+    state.cart = state.cart.filter(l => l !== line);
+    if (row) row.remove();
+    updateCartRowDOM(other, true);
+  } else {
+    line.key = newKey;
+    line.unitName = unit ? unit.name : '';
+    line.unitFactor = unit ? unit.factor : 1;
+    line.unitPrice = line.defaultPrice = unitPrice(rec, unit);
+    line.itemCode = (unit && unit.barcode) || rec?.item?.itemCode || '';
+    if (row) { const t = document.createElement('tbody'); t.innerHTML = rowHTML(line); row.replaceWith(t.firstElementChild); }
+  }
+  state.lastAddedKey = newKey;
+  renderSummary();
+}
+
+/* ── One lookup for scanned / typed codes ──────────────
+   Sale-unit barcode → item code (exact) → scale barcode. */
+function lookupCode(code) {
+  const c = String(code || '').trim();
+  if (!c) return null;
+  const lc = c.toLowerCase();
+  const u = state.unitByCode && state.unitByCode.get(lc);
+  if (u) return { rec: u.rec, unit: u.unit, add: () => addItemToCartByRecord(u.rec, u.unit) };
+  const rec = state.itemByCodeExact.get(lc);
+  if (rec) return { rec, unit: null, add: () => addItemToCartByRecord(rec) };
+  const sc = parseScaleBarcode(c);
+  if (sc) return { rec: sc.rec, unit: null, add: () => addItemToCartByRecord(sc.rec, null, { qty: sc.qty }) };
+  return null;
+}
+function findItemByExactCode(code) { return lookupCode(code)?.rec || null; }
+
+/* ── Scale barcodes (EAN-13 printed by a weighing scale) ──
+   2 prefix digits · item code (PLU) · weight or price · check digit */
+function parseScaleBarcode(code) {
+  const sc = posCfg().scale;
+  if (!sc || !sc.enabled || !/^\d{13}$/.test(code)) return null;
+  const prefixes = String(sc.prefixes || '').split(/[\s,]+/).filter(Boolean);
+  if (!prefixes.some(p => code.startsWith(p))) return null;
+  const pl = prefixes.find(p => code.startsWith(p)).length;
+  const n = Number(sc.codeDigits) || 5;
+  const plu = code.substr(pl, n);
+  const val = Number(code.substring(pl + n, 12));
+  const rec = state.itemByCodeExact.get(plu) || state.itemByCodeExact.get(String(Number(plu)));
+  if (!rec || !(val > 0)) return null;
+  const div = Number(sc.divisor) || 1;
+  let qty;
+  if (sc.valueType === 'price') {
+    const price = rec.item?.hasDefaultSalesUnitPrice ? Number(rec.item.defaultSalesUnitPrice) || 0 : 0;
+    if (!(price > 0)) return null;
+    qty = round4((val / div) / price);
+  } else qty = round4(val / div);
+  return { rec, qty };
+}
+
+/* ── Weighed and ask-price items ─────────────────────── */
+function isWeighedItem(k) { return !!posCfg().weighed[k]; }
+function isOpenPriceItem(k) { return !!posCfg().openPrice[k]; }
+let _qp2 = null;
+function openQtyPrompt(rec) {
+  const weighed = isWeighedItem(rec.key), open = isOpenPriceItem(rec.key);
+  const base = rec.item?.hasDefaultSalesUnitPrice ? Number(rec.item.defaultSalesUnitPrice) || 0 : 0;
+  const unit = baseUnitName(rec.key);
+  _qp2 = { rec, weighed, open, mode: weighed && base > 0 ? 'weight' : 'weight', base };
+  const body = ensureModal('qty-prompt-modal', '⚖ ' + (rec.item?.itemName || 'Item'), 'closeQtyPrompt', 420);
+  body.innerHTML = `
+    <div class="add-item-form">
+      <div class="qp2-info">${escapeHtml(rec.item?.itemCode || '')}${base > 0 ? ` · ${fmt(base)} per ${escapeHtml(unit)}` : ''}</div>
+      ${open ? `<label>Price per ${escapeHtml(unit)}</label>
+        <input type="number" id="qp2-price" min="0" step="any" value="${base > 0 ? base : ''}" placeholder="Price" oninput="qp2Calc()">` : ''}
+      ${weighed ? `<div class="seg" style="margin:10px 0 6px">
+          <button type="button" id="qp2-m-weight" class="seg-btn active" onclick="qp2Mode('weight')">${escapeHtml(unit)} / weight</button>
+          <button type="button" id="qp2-m-amount" class="seg-btn" onclick="qp2Mode('amount')">Amount (Rs)</button></div>` : ''}
+      <label id="qp2-label">${weighed ? 'Quantity (' + escapeHtml(unit) + ')' : 'Quantity'}</label>
+      <input type="number" id="qp2-value" min="0" step="any" value="${weighed ? '' : '1'}" placeholder="0" oninput="qp2Calc()">
+      <div id="qp2-calc" class="qp2-calc"></div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn btn-secondary" style="flex:1" onclick="closeQtyPrompt()">Cancel</button>
+        <button class="btn btn-primary" style="flex:2" onclick="qp2Ok()">Add to Sale</button>
+      </div>
+    </div>`;
+  openModalEl('qty-prompt-modal');
+  const first = document.getElementById(open && !(base > 0) ? 'qp2-price' : 'qp2-value');
+  setTimeout(() => { first?.focus(); first?.select?.(); }, 80);
+  body.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); qp2Ok(); } }));
+  qp2Calc();
+}
+function qp2Mode(m) {
+  _qp2.mode = m;
+  document.getElementById('qp2-m-weight')?.classList.toggle('active', m === 'weight');
+  document.getElementById('qp2-m-amount')?.classList.toggle('active', m === 'amount');
+  document.getElementById('qp2-label').textContent = m === 'amount' ? 'Amount (Rs)' : 'Quantity (' + baseUnitName(_qp2.rec.key) + ')';
+  const v = document.getElementById('qp2-value'); v.value = ''; v.focus();
+  qp2Calc();
+}
+function qp2Values() {
+  const price = _qp2.open ? Number(document.getElementById('qp2-price')?.value) || 0 : _qp2.base;
+  const v = Number(document.getElementById('qp2-value')?.value) || 0;
+  const qty = _qp2.mode === 'amount' ? (price > 0 ? round4(v / price) : 0) : v;
+  return { price, qty, amount: _qp2.mode === 'amount' ? v : round2(qty * price) };
+}
+function qp2Calc() {
+  const el = document.getElementById('qp2-calc'); if (!el || !_qp2) return;
+  const { price, qty, amount } = qp2Values();
+  el.textContent = qty > 0 && price > 0 ? `${fmtQty(qty)} ${baseUnitName(_qp2.rec.key)} × ${fmt(price)} = ${fmt(amount)}` : '';
+}
+function qp2Ok() {
+  if (!_qp2) return;
+  const { price, qty } = qp2Values();
+  if (!(qty > 0)) { toast('Enter the quantity' + (_qp2.weighed ? ' / weight or amount' : ''), 'error'); return; }
+  if (_qp2.open && !(price > 0)) { toast('Enter the price', 'error'); return; }
+  const rec = _qp2.rec, open = _qp2.open;
+  closeQtyPrompt();
+  addItemToCartByRecord(rec, null, open ? { qty, price } : { qty });
+}
+function closeQtyPrompt() { document.getElementById('qty-prompt-modal')?.classList.remove('open'); }
+
+/* ── Small modal helper ─────────────────────────────── */
+function ensureModal(id, title, closeFn, maxWidth) {
+  let m = document.getElementById(id);
+  if (!m) {
+    m = document.createElement('div');
+    m.className = 'modal-overlay'; m.id = id; m.dataset.close = closeFn;
+    m.innerHTML = `<div class="modal-content" style="${maxWidth ? `max-width:min(${maxWidth}px,96vw);width:96vw` : ''}">
+      <div class="modal-header"><span class="modal-title"></span><button class="modal-close" onclick="${closeFn}()">×</button></div>
+      <div class="modal-body-x"></div></div>`;
+    document.body.appendChild(m);
+  }
+  m.querySelector('.modal-title').textContent = title;
+  return m.querySelector('.modal-body-x');
+}
+function openModalEl(id) { document.getElementById(id).classList.add('open'); }
+
+/* ══════════════════════════════════════════════════════
+   ITEM SETTINGS — sale units (packs / singles), weighed,
+   ask price, minimum stock, favourites. One window per item.
+══════════════════════════════════════════════════════ */
+let _is = null;
+function openItemSettings(itemKey) {
+  const body = ensureModal('item-settings-modal', '⚙ Item Settings', 'closeItemSettings', 760);
+  body.innerHTML = `
+    <div class="suggest-wrap" style="margin-bottom:10px">
+      <input type="text" id="is-search" class="gate-input" placeholder="Scan or type an item code / name to change its settings…" autocomplete="off">
+      <div class="suggest-list" id="is-suggest"></div>
+    </div>
+    <div id="is-body"></div>`;
+  openModalEl('item-settings-modal');
+  wireItemPicker('is-search', 'is-suggest', rec => isLoad(rec.key));
+  if (itemKey) isLoad(itemKey); else {
+    document.getElementById('is-body').innerHTML = `<div class="muted-note">Choose an item above. Here you can:<ul>
+      <li><strong>Sell loose / in packs</strong>: e.g. stock in <em>Packs</em>, sell a <em>Single</em> (20 per Pack) at its own price, or a <em>Carton</em> (10 Packs).</li>
+      <li>Ask for <strong>weight or amount</strong> (loose items by kg) or <strong>price</strong> each time.</li>
+      <li>Set a <strong>minimum stock</strong> for the Low Stock list, and pin items as <strong>★ favourites</strong>.</li></ul>
+      For many cigarette brands at once use <button class="debug-toggle" onclick="openLooseSetup()">🚬 Loose sale setup (many items)</button></div>`;
+    setTimeout(() => document.getElementById('is-search')?.focus(), 80);
+  }
+}
+function closeItemSettings() { document.getElementById('item-settings-modal')?.classList.remove('open'); }
+function isLoad(itemKey) {
+  const rec = state.itemByKey?.get(itemKey);
+  if (!rec) return;
+  const c = posCfg();
+  _is = { key: itemKey, units: (c.units[itemKey] || []).map(u => ({ ...u })) };
+  const base = rec.item?.hasDefaultSalesUnitPrice ? Number(rec.item.defaultSalesUnitPrice) || 0 : 0;
+  const stock = state.qtyOwned && itemKey in state.qtyOwned ? fmtQty(state.qtyOwned[itemKey]) : '—';
+  const fav = id => (c.favourites || []).includes(id);
+  document.getElementById('is-search').value = '';
+  document.getElementById('is-body').innerHTML = `
+    <div class="is-head"><div><strong>${escapeHtml(rec.item?.itemName || '')}</strong>
+      <span class="muted-note">${escapeHtml(rec.item?.itemCode || 'no code')} · price ${fmt(base)} · in stock ${stock}</span></div>
+      <label class="is-check"><input type="checkbox" id="is-fav-base" ${fav(itemKey) ? 'checked' : ''}> ★ Favourite</label></div>
+    <div class="is-row"><label>Stock unit in Manager</label>
+      <input type="text" id="is-basename" class="gate-input" style="max-width:180px" value="${escapeHtml(c.baseName[itemKey] || rec.item?.unitName || '')}" placeholder="e.g. Pack, Piece, kg">
+      <span class="muted-note">Manager's stock and price are per one of these.</span></div>
+    <h4 style="margin:14px 0 6px">Sale units</h4>
+    <div class="muted-note" style="margin-bottom:6px">Sell this item in other sizes. <strong>Smaller</strong>: e.g. Single, 20 per Pack. <strong>Bigger</strong>: e.g. Carton = 10 Packs. Leave the price empty to use the stock-unit price × size.</div>
+    <table class="is-units"><thead><tr><th>Name</th><th>Size</th><th>Price</th><th>Barcode (optional)</th><th title="Favourite">★</th><th></th></tr></thead>
+      <tbody id="is-units-body"></tbody></table>
+    <div style="display:flex;gap:6px;margin-top:6px">
+      <button class="debug-toggle" onclick="isAddUnit('small')">+ Smaller unit (e.g. Single)</button>
+      <button class="debug-toggle" onclick="isAddUnit('big')">+ Bigger unit (e.g. Carton)</button></div>
+    <h4 style="margin:16px 0 6px">When adding to a sale</h4>
+    <label class="is-check"><input type="checkbox" id="is-weighed" ${c.weighed[itemKey] ? 'checked' : ''}> Sold by weight / loose: ask the quantity or the amount in Rs</label>
+    <label class="is-check"><input type="checkbox" id="is-open" ${c.openPrice[itemKey] ? 'checked' : ''}> Ask the price each time</label>
+    <h4 style="margin:16px 0 6px">Low stock</h4>
+    <div class="is-row"><label>Minimum stock</label>
+      <input type="number" id="is-min" class="gate-input" style="max-width:120px" min="0" step="any" value="${c.minStock[itemKey] ?? ''}" placeholder="none">
+      <span class="muted-note">in ${escapeHtml(baseUnitName(itemKey))}s; at or below this it shows on 📉 Low Stock.</span></div>
+    <div id="is-msg" class="muted-note" style="color:var(--danger);min-height:16px;margin-top:8px"></div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeItemSettings()">Close</button>
+      <button class="btn btn-primary" style="flex:2" onclick="isSave()">Save</button></div>`;
+  isRenderUnits();
+}
+function isRenderUnits() {
+  const tb = document.getElementById('is-units-body'); if (!tb) return;
+  const c = posCfg(), bn = escapeHtml(document.getElementById('is-basename')?.value.trim() || baseUnitName(_is.key));
+  tb.innerHTML = _is.units.map((u, i) => {
+    const small = !!u.per;
+    const id = unitLineId(_is.key, u);
+    return `<tr>
+      <td><input type="text" class="gate-input" value="${escapeHtml(u.name || '')}" placeholder="${small ? 'Single' : 'Carton'}" onchange="_is.units[${i}].name=this.value.trim()"></td>
+      <td style="white-space:nowrap">${small
+        ? `<input type="number" class="gate-input is-num" min="1" step="1" value="${u.per ?? ''}" onchange="_is.units[${i}].per=Number(this.value)"> per ${bn}`
+        : `<input type="number" class="gate-input is-num" min="0" step="any" value="${u.factor ?? ''}" onchange="_is.units[${i}].factor=Number(this.value)"> ${bn}s`}</td>
+      <td><input type="number" class="gate-input is-num" min="0" step="any" value="${u.price ?? ''}" placeholder="auto" onchange="_is.units[${i}].price=this.value===''?null:Number(this.value)"></td>
+      <td><input type="text" class="gate-input" value="${escapeHtml(u.barcode || '')}" placeholder="scan" onchange="_is.units[${i}].barcode=this.value.trim()"></td>
+      <td><input type="checkbox" ${u.name && c.favourites.includes(id) ? 'checked' : ''} onchange="_is.units[${i}]._fav=this.checked"></td>
+      <td><button class="remove-btn" onclick="_is.units.splice(${i},1);isRenderUnits()">×</button></td></tr>`;
+  }).join('') || `<tr><td colspan="6" class="muted-note">No sale units — sold only per ${bn}.</td></tr>`;
+}
+function isAddUnit(kind) {
+  _is.units.push(kind === 'small' ? { name: 'Single', per: 20, price: null, barcode: '' } : { name: 'Carton', factor: 10, price: null, barcode: '' });
+  isRenderUnits();
+}
+function isSave() {
+  const k = _is.key, c = posCfg(), msg = document.getElementById('is-msg');
+  const units = _is.units.map(u => ({ ...u, name: String(u.name || '').trim(), barcode: String(u.barcode || '').trim() }));
+  const names = new Set();
+  for (const u of units) {
+    if (!u.name) { msg.textContent = 'Every sale unit needs a name.'; return; }
+    if (names.has(u.name.toLowerCase())) { msg.textContent = `Two sale units are called "${u.name}".`; return; }
+    names.add(u.name.toLowerCase());
+    if (u.per != null && !(Number(u.per) > 0)) { msg.textContent = `"${u.name}": how many per ${baseUnitName(k)}?`; return; }
+    if (u.per == null && !(Number(u.factor) > 0)) { msg.textContent = `"${u.name}": how many ${baseUnitName(k)}s in it?`; return; }
+    if (u.barcode) {
+      const lc = u.barcode.toLowerCase();
+      const clashItem = state.itemByCodeExact.get(lc);
+      const clashUnit = state.unitByCode?.get(lc);
+      if ((clashItem && clashItem.key !== k) || (clashItem && clashItem.key === k) || (clashUnit && !(clashUnit.rec.key === k && clashUnit.unit.name === u.name))) {
+        msg.textContent = `Barcode ${u.barcode} is already used by ${clashItem ? clashItem.item?.itemName : clashUnit.rec.item?.itemName + ' (' + clashUnit.unit.name + ')'}.`; return;
+      }
+    }
+  }
+  const oldIds = (c.units[k] || []).map(u => unitLineId(k, u));
+  c.favourites = (c.favourites || []).filter(id => !oldIds.includes(id) && id !== k);
+  if (document.getElementById('is-fav-base').checked) c.favourites.push(k);
+  for (const u of units) { if (u._fav) c.favourites.push(unitLineId(k, u)); delete u._fav; if (u.per != null) delete u.factor; else delete u.per; }
+  if (units.length) c.units[k] = units; else delete c.units[k];
+  const bn = document.getElementById('is-basename').value.trim();
+  if (bn) c.baseName[k] = bn; else delete c.baseName[k];
+  if (document.getElementById('is-weighed').checked) c.weighed[k] = true; else delete c.weighed[k];
+  if (document.getElementById('is-open').checked) c.openPrice[k] = true; else delete c.openPrice[k];
+  const min = document.getElementById('is-min').value;
+  if (min !== '' && Number(min) >= 0) c.minStock[k] = Number(min); else delete c.minStock[k];
+  savePosCfg();
+  refreshQuickAdd();
+  state.cart.filter(l => lineItemKey(l) === k).forEach(l => updateCartRowDOM(l, false));
+  toast('✓ Item settings saved', 'success');
+  isLoad(k);
+}
+
+/* Item picker used by several windows: type or scan, pick from the list. */
+function wireItemPicker(inputId, listId, onPick, opts = {}) {
+  const inp = document.getElementById(inputId), list = document.getElementById(listId);
+  if (!inp || !list) return;
+  let matches = [];
+  const pick = m => { list.classList.remove('open'); inp.value = ''; onPick(m.rec, m.unit); };
+  inp.addEventListener('input', () => {
+    const q = inp.value.trim();
+    if (!q) { list.classList.remove('open'); return; }
+    let recs = searchItems(q, 12);
+    if (opts.inventoryOnly) recs = recs.filter(r => r.posType !== 'non-inventory');
+    matches = opts.withUnits ? expandWithUnits(recs).slice(0, 14) : recs.map(r => ({ rec: r, unit: null }));
+    list.innerHTML = matches.map((m, i) => `<div class="suggest-item" data-i="${i}"><span class="si-code">${escapeHtml((m.unit && m.unit.barcode) || m.rec.item?.itemCode || '')}</span>
+      <span class="si-name">${escapeHtml(m.rec.item?.itemName || '')}${m.unit ? ' — ' + escapeHtml(m.unit.name) : ''}</span></div>`).join('')
+      || `<div class="suggest-item"><span class="si-name" style="color:var(--text-mute)">No item found</span></div>`;
+    list.classList.add('open');
+    list.querySelectorAll('.suggest-item[data-i]').forEach(el => el.addEventListener('mousedown', e => { e.preventDefault(); pick(matches[Number(el.dataset.i)]); }));
+  });
+  inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const hit = lookupCode(inp.value);
+    if (hit && (!opts.inventoryOnly || hit.rec.posType !== 'non-inventory')) { pick({ rec: hit.rec, unit: opts.withUnits ? hit.unit : null }); return; }
+    if (matches[0]) pick(matches[0]);
+  });
+  inp.addEventListener('blur', () => setTimeout(() => list.classList.remove('open'), 150));
+  attachScanDetector(inp, v => { const hit = lookupCode(v); if (hit && (!opts.inventoryOnly || hit.rec.posType !== 'non-inventory')) pick({ rec: hit.rec, unit: opts.withUnits ? hit.unit : null }); });
+}
+
+/* ── Loose sale setup: add "Single, 20 per Pack" to many items at once ── */
+let _ls = [];
+function openLooseSetup() {
+  const body = ensureModal('loose-setup-modal', '🚬 Loose Sale Setup (many items)', 'closeLooseSetup', 820);
+  _ls = [];
+  body.innerHTML = `
+    <div class="muted-note" style="margin-bottom:8px">Stock stays in <strong>Packs</strong> in Manager. Each item gets a sale unit you can sell loose; selling 3 Singles posts 0.15 Packs.</div>
+    <div class="is-row" style="flex-wrap:wrap">
+      <label>Unit name</label><input type="text" id="ls-name" class="gate-input" style="max-width:120px" value="Single">
+      <label>per Pack</label><input type="number" id="ls-per" class="gate-input is-num" min="1" step="1" value="20" oninput="lsRender()">
+      <label class="is-check" style="margin:0"><input type="checkbox" id="ls-fav" checked> ★ Add to favourites</label>
+    </div>
+    <div class="is-row" style="flex-wrap:wrap">
+      <input type="text" id="ls-filter" class="gate-input" style="flex:1;min-width:200px" placeholder="Find items, e.g. 'gold leaf' or 'cig' — then tick them">
+      <button class="debug-toggle" onclick="lsFind()">Find</button>
+    </div>
+    <div style="max-height:46vh;overflow:auto;margin-top:8px"><table class="is-units"><thead><tr>
+      <th><input type="checkbox" onchange="_ls.forEach(r=>r.on=this.checked);lsRender()"></th><th>Item</th><th>Pack price</th><th>÷ per</th><th>Single price</th></tr></thead>
+      <tbody id="ls-body"><tr><td colspan="5" class="muted-note">Type part of the names above and press Find.</td></tr></tbody></table></div>
+    <div class="is-row" style="margin-top:8px"><label>Round single price up to</label>
+      <select id="ls-round" class="gate-input" style="max-width:110px" onchange="lsRecalc()"><option value="1">1</option><option value="5" selected>5</option><option value="10">10</option></select>
+      <span class="muted-note">Prices are suggested from the pack price; type your own in any row.</span></div>
+    <div id="ls-msg" class="muted-note" style="min-height:16px"></div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeLooseSetup()">Close</button>
+      <button class="btn btn-primary" style="flex:2" onclick="lsSave()">Save for ticked items</button></div>`;
+  openModalEl('loose-setup-modal');
+  document.getElementById('ls-filter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); lsFind(); } });
+  setTimeout(() => document.getElementById('ls-filter')?.focus(), 80);
+}
+function closeLooseSetup() { document.getElementById('loose-setup-modal')?.classList.remove('open'); }
+function lsSuggest(packPrice) {
+  const per = Number(document.getElementById('ls-per').value) || 20;
+  const r = Number(document.getElementById('ls-round').value) || 1;
+  return packPrice > 0 ? Math.ceil(packPrice / per / r) * r : '';
+}
+function lsFind() {
+  const q = document.getElementById('ls-filter').value.trim().toLowerCase();
+  if (!q) return;
+  const words = q.split(/\s+/);
+  const found = state.items.filter(r => r.posType !== 'non-inventory' && words.every(w => ((r.item?.itemName || '') + ' ' + (r.item?.itemCode || '')).toLowerCase().includes(w))).slice(0, 300);
+  for (const r of found) {
+    if (_ls.some(x => x.key === r.key)) continue;
+    const pp = r.item?.hasDefaultSalesUnitPrice ? Number(r.item.defaultSalesUnitPrice) || 0 : 0;
+    const existing = (posCfg().units[r.key] || []).find(u => u.per);
+    _ls.push({ key: r.key, name: r.item?.itemName || '', pack: pp, price: existing?.price ?? lsSuggest(pp), on: true, had: !!existing });
+  }
+  document.getElementById('ls-msg').textContent = found.length ? `${found.length} item(s) found.` : 'No items found.';
+  lsRender();
+}
+function lsRecalc() { _ls.forEach(r => { if (!r.typed) r.price = lsSuggest(r.pack); }); lsRender(); }
+function lsRender() {
+  const per = Number(document.getElementById('ls-per')?.value) || 20;
+  const tb = document.getElementById('ls-body'); if (!tb) return;
+  tb.innerHTML = _ls.map((r, i) => `<tr>
+    <td><input type="checkbox" ${r.on ? 'checked' : ''} onchange="_ls[${i}].on=this.checked"></td>
+    <td>${escapeHtml(r.name)}${r.had ? ' <span class="muted-note">(already set — will update)</span>' : ''}</td>
+    <td>${fmt(r.pack)}</td><td>${per}</td>
+    <td><input type="number" class="gate-input is-num" min="0" step="any" value="${r.price}" onchange="_ls[${i}].price=Number(this.value);_ls[${i}].typed=true"></td></tr>`).join('')
+    || `<tr><td colspan="5" class="muted-note">Type part of the names above and press Find.</td></tr>`;
+}
+function lsSave() {
+  const name = document.getElementById('ls-name').value.trim() || 'Single';
+  const per = Number(document.getElementById('ls-per').value);
+  const fav = document.getElementById('ls-fav').checked;
+  if (!(per > 0)) { document.getElementById('ls-msg').textContent = 'How many per Pack?'; return; }
+  const c = posCfg(); let n = 0;
+  for (const r of _ls.filter(x => x.on)) {
+    if (!(Number(r.price) > 0)) { document.getElementById('ls-msg').textContent = `Enter the single price for ${r.name}.`; return; }
+  }
+  for (const r of _ls.filter(x => x.on)) {
+    const list = (c.units[r.key] || []).filter(u => String(u.name).toLowerCase() !== name.toLowerCase());
+    list.unshift({ name, per, price: Number(r.price), barcode: '' });
+    c.units[r.key] = list;
+    if (!c.baseName[r.key]) c.baseName[r.key] = 'Pack';
+    const id = r.key + '::' + name;
+    if (fav && !c.favourites.includes(id)) c.favourites.push(id);
+    n++;
+  }
+  savePosCfg(); refreshQuickAdd();
+  toast(`✓ Loose sale set for ${n} item(s)`, 'success');
+  document.getElementById('ls-msg').textContent = `Saved for ${n} item(s).`;
+}
+
+/* ══════════════════════════════════════════════════════
+   FAVOURITES on the Quick Add panel
+══════════════════════════════════════════════════════ */
+state.favEdit = false;
+function favEntries() {
+  return (posCfg().favourites || []).map(id => ({ id, e: lineIdToEntry(id) })).filter(x => x.e);
+}
+function buildFavouritesGridHTML() {
+  const f = (state.quickFilter || '').trim().toLowerCase();
+  const list = favEntries().filter(({ e }) => !f || (e.rec.item?.itemName || '').toLowerCase().includes(f) || (e.rec.item?.itemCode || '').toLowerCase().includes(f));
+  const edit = state.favEdit;
+  if (!list.length) return `<div class="muted-note" style="padding:14px;text-align:center;grid-column:1/-1">No favourites yet. Tap <strong>✎ Edit</strong>, then ☆ on any item in the other tabs — or use ⚙ Item Settings.</div>`;
+  return list.map(({ id, e }, i) => {
+    return `<div class="quick-item fav${edit ? ' editing' : ''}" data-id="${escapeHtml(id)}" onclick="${edit ? '' : 'quickAddId(this.dataset.id)'}" title="${escapeHtml(e.rec.item?.itemName || '')}">
+      <span class="qi-name">${escapeHtml(e.rec.item?.itemName || '')}</span>
+      ${e.unit ? `<span class="qi-unit">${escapeHtml(e.unit.name)}</span>` : ''}
+      <span class="qi-price">${fmt(unitPrice(e.rec, e.unit))}</span>
+      ${edit ? `<span class="qi-edit"><button onclick="event.stopPropagation();favMove(${i},-1)" title="Move left">◀</button><button onclick="event.stopPropagation();favToggle(this.closest('.quick-item').dataset.id)" title="Remove">✕</button><button onclick="event.stopPropagation();favMove(${i},1)" title="Move right">▶</button></span>` : ''}
+    </div>`;
+  }).join('');
+}
+function quickAddId(id) { const e = lineIdToEntry(id); if (e) addItemToCartByRecord(e.rec, e.unit); }
+function favToggle(id) {
+  const c = posCfg();
+  c.favourites = c.favourites.includes(id) ? c.favourites.filter(x => x !== id) : [...c.favourites, id];
+  savePosCfg(); refreshQuickAdd();
+}
+function favMove(i, d) {
+  const c = posCfg(); const ids = favEntries().map(x => x.id);
+  const j = i + d; if (j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  c.favourites = ids; savePosCfg(); refreshQuickAdd();
+}
+function toggleFavEdit() { state.favEdit = !state.favEdit; refreshQuickAdd(); }
+function refreshQuickAdd() {
+  const grid = document.getElementById('quick-add-grid');
+  if (grid) grid.innerHTML = buildQuickAddGridHTML(state.quickAddTab);
+  const cnt = document.getElementById('fav-count'); if (cnt) cnt.textContent = favEntries().length;
+  const eb = document.getElementById('fav-edit-btn'); if (eb) eb.classList.toggle('active', state.favEdit);
+}
+
+/* ══════════════════════════════════════════════════════
+   PRICE CHECK — scan to see price and stock, nothing is added
+══════════════════════════════════════════════════════ */
+function openPriceCheck() {
+  const body = ensureModal('price-check-modal', '🏷 Price Check', 'closePriceCheck', 560);
+  body.innerHTML = `
+    <div class="suggest-wrap"><input type="text" id="pc-search" class="barcode-input" placeholder="Scan or type code / name…" autocomplete="off">
+      <div class="suggest-list" id="pc-suggest"></div></div>
+    <div id="pc-result" class="pc-result"><div class="muted-note" style="text-align:center;padding:24px">Scan an item to see its price and stock.<br>Nothing is added to the sale.</div></div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-secondary" style="flex:1" onclick="closePriceCheck()">Close (Esc)</button></div>`;
+  openModalEl('price-check-modal');
+  wireItemPicker('pc-search', 'pc-suggest', (rec, unit) => showPriceCheck(rec, unit), { withUnits: true });
+  setTimeout(() => document.getElementById('pc-search')?.focus(), 80);
+}
+function closePriceCheck() { document.getElementById('price-check-modal')?.classList.remove('open'); }
+function showPriceCheck(rec, unit) {
+  const k = rec.key, bn = baseUnitName(k);
+  const has = state.qtyOwned && k in state.qtyOwned, st = has ? state.qtyOwned[k] : null;
+  const rows = [{ name: bn, price: unitPrice(rec, null), code: rec.item?.itemCode || '', stock: st, u: null }]
+    .concat(itemUnits(k).map(u => ({ name: `${u.name} (${unitSizeText(k, u)})`, price: unitPrice(rec, u), code: u.barcode || '', stock: st === null ? null : round4(st / u.factor), u })));
+  const main = unit ? rows.find(r => r.u && r.u.name === unit.name) : rows[0];
+  const min = posCfg().minStock[k];
+  const id = unitLineId(k, unit);
+  document.getElementById('pc-result').innerHTML = `
+    <div class="pc-name">${escapeHtml(rec.item?.itemName || '')}</div>
+    <div class="pc-price">${fmt(main.price)}<span> / ${escapeHtml(main.name)}</span></div>
+    <table class="is-units">${rows.map(r => `<tr${r === main ? ' class="pc-main"' : ''}><td>${escapeHtml(r.name)}</td><td style="text-align:right;font-weight:700">${fmt(r.price)}</td>
+      <td class="muted-note">${escapeHtml(r.code)}</td><td style="text-align:right">${r.stock === null ? (rec.posType === 'non-inventory' ? 'no stock' : '—') : fmtQty(r.stock) + ' in stock'}</td></tr>`).join('')}</table>
+    ${has && min != null && st <= min ? `<div style="color:var(--danger);font-weight:600;margin-top:6px">📉 Low stock: minimum is ${fmtQty(min)}</div>` : ''}
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-primary" style="flex:1" data-id="${escapeHtml(id)}" onclick="closePriceCheck();quickAddId(this.dataset.id)">➕ Add to sale</button>
+      <button class="btn btn-secondary" style="flex:1" data-key="${escapeHtml(k)}" onclick="closePriceCheck();openItemSettings(this.dataset.key)">⚙ Item settings</button></div>`;
+  document.getElementById('pc-search')?.focus();
+}
+</script>
+
+<script>
+/* ── Small helpers ─────────────────────────────────── */
+function downloadTextFile(name, text, mime) {
+  const blob = new Blob(['﻿' + text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function csvRow(cells) { return cells.map(c => { const v = c == null ? '' : String(c); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }
+function printHtmlDoc(html) {
+  const old = document.getElementById('pos-print-frame-x'); if (old) old.remove();
+  const fr = document.createElement('iframe');
+  fr.id = 'pos-print-frame-x';
+  fr.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+  document.body.appendChild(fr);
+  fr.contentDocument.open(); fr.contentDocument.write(html); fr.contentDocument.close();
+  const go = () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast('Printing failed: ' + e.message, 'error'); } };
+  if (fr.contentDocument.readyState === 'complete') setTimeout(go, 350); else fr.onload = () => setTimeout(go, 350);
+}
+
+/* ══════════════════════════════════════════════════════
+   LOW STOCK — items at or below their minimum
+══════════════════════════════════════════════════════ */
+function lowStockItems() {
+  const c = posCfg(), def = Number(c.lowStockDefault) || 0, q = state.qtyOwned || {};
+  const out = [];
+  for (const r of state.items) {
+    if (r.posType === 'non-inventory' || !(r.key in q)) continue;
+    const own = c.minStock[r.key];
+    const min = own != null ? Number(own) : (def > 0 ? def : null);
+    if (min == null) continue;
+    const st = Number(q[r.key]) || 0;
+    if (st <= min) out.push({ rec: r, stock: st, min, own: own != null, order: Math.max(Math.ceil(min * 2 - st), 1) });
+  }
+  return out.sort((a, b) => (a.stock - a.min) - (b.stock - b.min));
+}
+function updateLowStockBadge() {
+  const b = document.getElementById('lowstock-count'); if (!b) return;
+  const n = state.items.length && state.qtyOwned ? lowStockItems().length : 0;
+  b.textContent = n ? String(n) : ''; b.style.display = n ? '' : 'none';
+}
+let _lsRows = [];
+function openLowStock() {
+  if (!state.items.length) { toast('Press Load Items & Customers first', 'error'); return; }
+  const c = posCfg();
+  const body = ensureModal('lowstock-modal', '📉 Low Stock', 'closeLowStock', 900);
+  body.innerHTML = `
+    <div class="is-row" style="flex-wrap:wrap">
+      <label>Minimum for items without their own</label>
+      <input type="number" id="lsd-default" class="gate-input is-num" min="0" step="any" value="${c.lowStockDefault || ''}" placeholder="off">
+      <button class="debug-toggle" onclick="lsdSetDefault()">Apply</button>
+      <span class="muted-note">Set a minimum per item in the table, or in ⚙ Item Settings.</span>
+    </div>
+    <div style="max-height:56vh;overflow:auto;margin-top:8px"><table class="is-units" id="lsd-table"></table></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeLowStock()">Close</button>
+      <button class="btn btn-secondary" style="flex:1" onclick="printLowStock()">🖨 Print list</button>
+      <button class="btn btn-primary" style="flex:2" onclick="lowStockToReceive()">📦 Add ticked to Receive Stock</button></div>`;
+  openModalEl('lowstock-modal');
+  renderLowStock();
+}
+function closeLowStock() { document.getElementById('lowstock-modal')?.classList.remove('open'); }
+function lsdSetDefault() {
+  const v = document.getElementById('lsd-default').value;
+  posCfg().lowStockDefault = v === '' ? 0 : Math.max(0, Number(v) || 0);
+  savePosCfg(); renderLowStock(); updateLowStockBadge();
+}
+function lsdSetMin(key, v) {
+  const c = posCfg();
+  if (v === '') delete c.minStock[key]; else c.minStock[key] = Math.max(0, Number(v) || 0);
+  savePosCfg(); renderLowStock(); updateLowStockBadge();
+}
+function renderLowStock() {
+  _lsRows = lowStockItems().map(x => ({ ...x, on: true }));
+  const t = document.getElementById('lsd-table'); if (!t) return;
+  if (!_lsRows.length) {
+    t.innerHTML = `<tr><td class="muted-note" style="padding:20px;text-align:center">Nothing is low. ${Object.keys(posCfg().minStock).length || posCfg().lowStockDefault ? '' : 'No minimums are set yet: set a default above, or per item in ⚙ Item Settings.'}</td></tr>`;
+    return;
+  }
+  t.innerHTML = `<thead><tr><th><input type="checkbox" checked onchange="_lsRows.forEach(r=>r.on=this.checked);document.querySelectorAll('.lsd-on').forEach(c=>c.checked=this.checked)"></th>
+    <th>Item</th><th style="text-align:right">In stock</th><th>Minimum</th><th>Order</th><th></th></tr></thead><tbody>` +
+    _lsRows.map((r, i) => {
+      const k = escapeHtml(r.rec.key), bn = baseUnitName(r.rec.key);
+      const big = itemUnits(r.rec.key).filter(u => u.factor > 1).sort((a, b) => a.factor - b.factor)[0];
+      return `<tr><td><input type="checkbox" class="lsd-on" checked onchange="_lsRows[${i}].on=this.checked"></td>
+        <td>${escapeHtml(r.rec.item?.itemName || '')}<div class="muted-note">${escapeHtml(r.rec.item?.itemCode || '')}</div></td>
+        <td style="text-align:right;color:${r.stock <= 0 ? 'var(--danger)' : 'var(--warn)'};font-weight:700">${fmtQty(r.stock)} <span class="muted-note">${escapeHtml(bn)}</span></td>
+        <td><input type="number" class="gate-input is-num" min="0" step="any" value="${r.own ? r.min : ''}" placeholder="${r.own ? '' : fmtQty(r.min) + ' (default)'}" onchange="lsdSetMin('${k}', this.value)"></td>
+        <td><input type="number" class="gate-input is-num" min="0" step="any" value="${r.order}" onchange="_lsRows[${i}].order=Number(this.value)">
+          ${big ? `<div class="muted-note">≈ ${fmtQty(Math.ceil(r.order / big.factor))} ${escapeHtml(big.name)}</div>` : ''}</td>
+        <td><button class="debug-toggle" onclick="closeLowStock();openItemSettings('${k}')">⚙</button></td></tr>`;
+    }).join('') + '</tbody>';
+}
+function lowStockToReceive() {
+  const pick = _lsRows.filter(r => r.on && r.order > 0);
+  if (!pick.length) { toast('Tick at least one item', 'error'); return; }
+  closeLowStock();
+  for (const r of pick) {
+    const big = itemUnits(r.rec.key).filter(u => u.factor > 1).sort((a, b) => a.factor - b.factor)[0];
+    if (big) rsAddItem(r.rec, big, Math.ceil(r.order / big.factor));
+    else rsAddItem(r.rec, null, r.order);
+  }
+  openReceiveStockModal();
+  toast(`${pick.length} item(s) added to Receive Stock — choose the supplier and check costs`, 'success');
+}
+async function printLowStock() {
+  const bd = await getBusinessDetails().catch(() => ({}));
+  const rows = _lsRows.filter(r => r.on);
+  printHtmlDoc(`<!doctype html><html><head><meta charset="utf-8"><style>
+    @page{size:A4;margin:12mm} body{font:12px Arial,sans-serif;color:#000} h1{font-size:16px;margin:0 0 4px}
+    table{width:100%;border-collapse:collapse;margin-top:10px} th,td{border-bottom:1px solid #bbb;padding:5px;text-align:left} td.n{text-align:right}</style></head><body>
+    <h1>${escapeHtml(bd?.name || 'Business')} — Low Stock / Order List</h1><div>${escapeHtml(todayISO())}</div>
+    <table><tr><th>Item</th><th>Code</th><th class="n">In stock</th><th class="n">Minimum</th><th class="n">Order</th></tr>
+    ${rows.map(r => `<tr><td>${escapeHtml(r.rec.item?.itemName || '')}</td><td>${escapeHtml(r.rec.item?.itemCode || '')}</td><td class="n">${fmtQty(r.stock)}</td><td class="n">${fmtQty(r.min)}</td><td class="n">${fmtQty(r.order)} ${escapeHtml(baseUnitName(r.rec.key))}</td></tr>`).join('')}
+    </table></body></html>`);
+}
+
+/* ══════════════════════════════════════════════════════
+   BARCODE LABELS — EAN-13 for 13-digit codes, Code 128 otherwise
+══════════════════════════════════════════════════════ */
+const C128 = ['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+function code128Modules(text) {
+  const t = String(text);
+  if (!/^[\x20-\x7e]*$/.test(t) || !t) return null;
+  const vals = [];
+  const allDigits = /^\d+$/.test(t);
+  if (allDigits && t.length >= 4) {
+    vals.push(105);
+    const even = t.length - (t.length % 2);
+    for (let i = 0; i < even; i += 2) vals.push(Number(t.substr(i, 2)));
+    if (t.length % 2) { vals.push(100); vals.push(t.charCodeAt(t.length - 1) - 32); }
+  } else {
+    vals.push(104);
+    for (const ch of t) vals.push(ch.charCodeAt(0) - 32);
+  }
+  let sum = vals[0];
+  for (let i = 1; i < vals.length; i++) sum += vals[i] * i;
+  vals.push(sum % 103); vals.push(106);
+  let bits = '';
+  for (const v of vals) { const w = C128[v]; for (let i = 0; i < w.length; i++) bits += (i % 2 ? '0' : '1').repeat(Number(w[i])); }
+  return bits;
+}
+function ean13Valid(c) {
+  if (!/^\d{13}$/.test(c)) return false;
+  let s = 0; for (let i = 0; i < 12; i++) s += Number(c[i]) * (i % 2 ? 3 : 1);
+  return (10 - (s % 10)) % 10 === Number(c[12]);
+}
+function ean13Modules(c) {
+  const L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+  const G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+  const R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+  const P = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+  const par = P[Number(c[0])];
+  let bits = '101';
+  for (let i = 1; i <= 6; i++) bits += (par[i - 1] === 'L' ? L : G)[Number(c[i])];
+  bits += '01010';
+  for (let i = 7; i <= 12; i++) bits += R[Number(c[i])];
+  return bits + '101';
+}
+function barcodeSVG(code, widthMm, heightMm) {
+  const bits = ean13Valid(code) ? ean13Modules(code) : code128Modules(code);
+  if (!bits) return '';
+  const quiet = 10, total = bits.length + quiet * 2;
+  let rects = '', x = quiet;
+  for (let i = 0; i < bits.length; ) {
+    if (bits[i] === '1') { let j = i; while (j < bits.length && bits[j] === '1') j++; rects += `<rect x="${x + i}" y="0" width="${j - i}" height="100"/>`; i = j; }
+    else i++;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} 100" preserveAspectRatio="none" width="${widthMm}mm" height="${heightMm}mm" shape-rendering="crispEdges" fill="#000">${rects}</svg>`;
+}
+const LABEL_SIZES = { '38x25': [38, 25], '40x30': [40, 30], '50x25': [50, 25], '50x30': [50, 30], '58x40': [58, 40], '72x40': [72, 40] };
+let _lb = [];
+function openLabels() {
+  if (!state.items.length) { toast('Press Load Items & Customers first', 'error'); return; }
+  const L = posCfg().labels;
+  const body = ensureModal('labels-modal', '🔖 Barcode Labels', 'closeLabels', 900);
+  body.innerHTML = `
+    <div class="suggest-wrap"><input type="text" id="lb-search" class="gate-input" placeholder="Scan or type items to add labels for…" autocomplete="off">
+      <div class="suggest-list" id="lb-suggest"></div></div>
+    <div style="max-height:40vh;overflow:auto;margin-top:8px"><table class="is-units" id="lb-table"></table></div>
+    <div class="is-row" style="flex-wrap:wrap;margin-top:10px">
+      <label>Label size</label><select id="lb-size" class="gate-input" style="max-width:190px" onchange="lbSaveOpts()">
+        ${Object.keys(LABEL_SIZES).map(k => `<option value="${k}" ${L.size === k ? 'selected' : ''}>${k.replace('x', ' × ')} mm${k === '72x40' ? ' (receipt printer)' : ''}</option>`).join('')}</select>
+      <label class="is-check" style="margin:0"><input type="checkbox" id="lb-shop" ${L.shop ? 'checked' : ''} onchange="lbSaveOpts()"> Shop name</label>
+      <label class="is-check" style="margin:0"><input type="checkbox" id="lb-price" ${L.price ? 'checked' : ''} onchange="lbSaveOpts()"> Price</label>
+      <label class="is-check" style="margin:0"><input type="checkbox" id="lb-code" ${L.code ? 'checked' : ''} onchange="lbSaveOpts()"> Code under barcode</label>
+    </div>
+    <div id="lb-preview" class="lb-preview"></div>
+    <div id="lb-msg" class="muted-note" style="min-height:16px"></div>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeLabels()">Close</button>
+      <button class="btn btn-primary" style="flex:2" onclick="printLabels()">🖨 Print labels</button></div>`;
+  openModalEl('labels-modal');
+  wireItemPicker('lb-search', 'lb-suggest', (rec, unit) => {
+    const id = unitLineId(rec.key, unit);
+    const ex = _lb.find(x => x.id === id);
+    if (ex) ex.copies++; else _lb.push({ id, rec, unit, copies: 1 });
+    lbRender();
+  }, { withUnits: true });
+  lbRender();
+  setTimeout(() => document.getElementById('lb-search')?.focus(), 80);
+}
+function closeLabels() { document.getElementById('labels-modal')?.classList.remove('open'); }
+function lbSaveOpts() {
+  const L = posCfg().labels;
+  L.size = document.getElementById('lb-size').value;
+  L.shop = document.getElementById('lb-shop').checked;
+  L.price = document.getElementById('lb-price').checked;
+  L.code = document.getElementById('lb-code').checked;
+  savePosCfg(); lbRender();
+}
+function lbCode(x) { return (x.unit && x.unit.barcode) || x.rec.item?.itemCode || ''; }
+function lbRender() {
+  const t = document.getElementById('lb-table'); if (!t) return;
+  t.innerHTML = _lb.length ? `<thead><tr><th>Item</th><th>Barcode</th><th>Price</th><th>Copies</th><th></th></tr></thead><tbody>` + _lb.map((x, i) => {
+    const code = lbCode(x);
+    return `<tr><td>${escapeHtml(x.rec.item?.itemName || '')}${x.unit ? ' — ' + escapeHtml(x.unit.name) : ''}</td>
+      <td>${code ? escapeHtml(code) : `<span style="color:var(--danger)">no code</span> <button class="debug-toggle" onclick="lbCreateCode(${i})">Create code</button>`}</td>
+      <td>${fmt(unitPrice(x.rec, x.unit))}</td>
+      <td><input type="number" class="gate-input is-num" min="1" step="1" value="${x.copies}" onchange="_lb[${i}].copies=Math.max(1,Math.round(Number(this.value)||1));lbRender()"></td>
+      <td><button class="remove-btn" onclick="_lb.splice(${i},1);lbRender()">×</button></td></tr>`;
+  }).join('') + '</tbody>' : `<tr><td class="muted-note" style="padding:14px">Scan or search items above. Each scan adds one more copy.</td></tr>`;
+  const p = document.getElementById('lb-preview');
+  if (p) p.innerHTML = _lb.length ? `<div class="muted-note">Preview</div>${labelHTML(_lb[0], true)}` : '';
+}
+let _lbShop = '';
+function labelHTML(x, preview) {
+  const L = posCfg().labels, [w, h] = LABEL_SIZES[L.size] || [38, 25];
+  const code = lbCode(x);
+  const name = (x.rec.item?.itemName || '') + (x.unit ? ' — ' + x.unit.name : '');
+  const bh = Math.max(7, h * 0.36);
+  return `<div class="lbl" style="width:${w}mm;height:${h}mm${preview ? ';border:1px dashed #999;background:#fff;color:#000' : ''}">
+    ${L.shop && _lbShop ? `<div class="lbl-shop">${escapeHtml(_lbShop)}</div>` : ''}
+    <div class="lbl-name">${escapeHtml(name)}</div>
+    ${code ? barcodeSVG(code, w - 4, bh) : '<div class="lbl-name">NO CODE</div>'}
+    ${L.code && code ? `<div class="lbl-code">${escapeHtml(code)}</div>` : ''}
+    ${L.price ? `<div class="lbl-price">Rs ${fmt(unitPrice(x.rec, x.unit))}</div>` : ''}
+  </div>`;
+}
+async function printLabels() {
+  if (!_lb.length) { toast('Add at least one item', 'error'); return; }
+  const missing = _lb.filter(x => !lbCode(x));
+  if (missing.length) { document.getElementById('lb-msg').textContent = `${missing.length} item(s) have no code — use "Create code" or remove them.`; return; }
+  const bd = await getBusinessDetails().catch(() => ({}));
+  _lbShop = bd?.name || '';
+  const L = posCfg().labels, [w, h] = LABEL_SIZES[L.size] || [38, 25];
+  const pages = _lb.flatMap(x => Array.from({ length: x.copies }, () => labelHTML(x))).join('');
+  printHtmlDoc(`<!doctype html><html><head><meta charset="utf-8"><style>
+    @page{size:${w}mm ${h}mm;margin:0} *{box-sizing:border-box;margin:0;padding:0} body{background:#fff;color:#000;font-family:Arial,sans-serif}
+    ${LABEL_CSS} .lbl{page-break-after:always;break-after:page}</style></head><body>${pages}</body></html>`);
+  lbRender();
+}
+const LABEL_CSS = `.lbl{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:1mm 2mm;text-align:center}
+  .lbl-shop{font-size:6.5pt;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;max-width:100%}
+  .lbl-name{font-size:7pt;line-height:1.1;max-height:2.3em;overflow:hidden;max-width:100%}
+  .lbl-code{font:7pt monospace;letter-spacing:.5px;line-height:1.1}
+  .lbl-price{font-size:10pt;font-weight:700;line-height:1.1}
+  .lbl svg{display:block;margin:.4mm auto}`;
+/* Give an item without a code a new in-store EAN-13 (starts with 2, never on retail products). */
+async function lbCreateCode(i) {
+  const x = _lb[i]; if (!x) return;
+  if (x.unit) { toast('Give a sale unit its barcode in ⚙ Item Settings', 'info'); openItemSettings(x.rec.key); return; }
+  let code;
+  for (let n = 0; n < 50; n++) {
+    const body = '20' + String(Date.now() % 1e9).padStart(9, '0').slice(-9) + String(Math.floor(Math.random() * 10));
+    let s = 0; for (let j = 0; j < 12; j++) s += Number(body[j]) * (j % 2 ? 3 : 1);
+    code = body + ((10 - (s % 10)) % 10);
+    if (!state.itemByCodeExact.get(code) && !state.unitByCode?.get(code)) break;
+  }
+  if (!(await posConfirm(`Give "${x.rec.item?.itemName}" the new code ${code}? It is saved on the item in Manager.`, { title: 'Create item code', ok: 'Save code' }))) return;
+  const msg = document.getElementById('lb-msg');
+  msg.textContent = 'Saving code in Manager…';
+  try {
+    const isInv = x.rec.posType !== 'non-inventory';
+    const path = isInv ? '/api4/inventory-item' : '/api4/non-inventory-item';
+    const got = await apiCall('GET', path + '-batch?Keys=' + encodeURIComponent(x.rec.key));
+    const cur = (got?.items || got?.Items || (Array.isArray(got) ? got : []))[0];
+    const value = { ...(cur?.item || cur?.value || x.rec.item) };
+    if (isInv) value.itemCode = code; else value.code = code;
+    await apiCall('PUT', path, { key: x.rec.key, value });
+    const back = await apiCall('GET', path + '-batch?Keys=' + encodeURIComponent(x.rec.key));
+    const b = (back?.items || back?.Items || (Array.isArray(back) ? back : []))[0];
+    const saved = (b?.item || b?.value || {})[isInv ? 'itemCode' : 'code'];
+    if (saved !== code) throw new Error('Manager did not keep the code (read back: ' + (saved || 'empty') + ')');
+    x.rec.item.itemCode = code; if (!isInv) x.rec.item.code = code;
+    buildItemIndexes();
+    msg.textContent = `✓ Code ${code} saved in Manager.`;
+    lbRender();
+  } catch (e) {
+    debugLog('fail', 'Create code failed: ' + e.message);
+    msg.textContent = 'Could not save the code: ' + e.message + ' — add a code to the item in Manager instead.';
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   CUSTOMER BALANCE (udhaar) and credit limit
+   Balance = all of the customer's sales invoices in Manager, net of
+   receipts, returns, adjustments and refunds (same maths as History).
+══════════════════════════════════════════════════════ */
+state.custBal = {};
+function isDefaultCustomerKey(key) { const d = getDefaultCustomer(); return !key || (d && d.key === key); }
+async function customerBalance(key, force) {
+  const hit = state.custBal[key];
+  if (hit && !force && Date.now() - hit.at < 120000) return hit;
+  if (!state.historyData || Date.now() - (state.historyDataAt || 0) > 120000) { await loadHistoryData(true); state.historyDataAt = Date.now(); }
+  const { salesInvoices, allReceipts, creditNotes, journalEntries, payments } = state.historyData;
+  let balance = 0, unpaid = 0;
+  for (const r of salesInvoices) {
+    if (invCustomerKey(r) !== key) continue;
+    const b = invoiceBalance(r.key, invTotal(r), allReceipts, creditNotes, journalEntries, payments).balance;
+    balance += b; if (b > 0.005) unpaid++;
+  }
+  const res = { at: Date.now(), balance: round2(balance), unpaid };
+  state.custBal[key] = res;
+  return res;
+}
+function customerCreditLimit(key) {
+  const c = state.customers.find(x => x.key === key);
+  const m = Number(c?.item?.creditLimit);
+  if (m > 0) return m;
+  return Number(posCfg().creditLimit) || 0;
+}
+let _cbSeq = 0;
+async function refreshCustomerBalance() {
+  const el = document.getElementById('cust-balance');
+  const cust = state.selectedCustomer;
+  if (!el) return;
+  if (!cust || isDefaultCustomerKey(cust.key)) { el.innerHTML = ''; return; }
+  const seq = ++_cbSeq;
+  el.innerHTML = '<span class="muted-note">Checking balance…</span>';
+  try {
+    const b = await customerBalance(cust.key);
+    if (seq !== _cbSeq) return;
+    const lim = customerCreditLimit(cust.key);
+    const over = lim > 0 && b.balance > lim;
+    el.innerHTML = b.balance > 0.005
+      ? `<span class="cb ${over ? 'over' : 'owes'}">Owes ${fmt(b.balance)}${b.unpaid ? ` · ${b.unpaid} unpaid invoice${b.unpaid > 1 ? 's' : ''}` : ''}${lim > 0 ? ` · limit ${fmt(lim)}` : ''}${over ? ' — OVER LIMIT' : ''}</span>`
+      : b.balance < -0.005 ? `<span class="cb ok">Credit ${fmt(-b.balance)} in favour</span>`
+      : `<span class="cb ok">✓ Nothing owed${lim > 0 ? ` · limit ${fmt(lim)}` : ''}</span>`;
+  } catch (e) {
+    if (seq === _cbSeq) el.innerHTML = '<span class="muted-note">Balance not available</span>';
+  }
+}
+async function creditLimitCheck(customer) {
+  if (!customer || isDefaultCustomerKey(customer.key)) return true;
+  const lim = customerCreditLimit(customer.key);
+  if (!(lim > 0)) return true;
+  let b;
+  try { b = await customerBalance(customer.key); } catch { return true; }
+  const after = round2(b.balance + cartTotal());
+  if (after <= lim) return true;
+  return posConfirm(`${customer.name} already owes ${fmt(b.balance)}. If this sale (${fmt(cartTotal())}) is not paid now they will owe ${fmt(after)} — over their limit of ${fmt(lim)}.`,
+                    { title: '⚠ Credit limit', ok: 'Continue sale', danger: true });
+}
+function noteCustomerSale(key) {
+  delete state.custBal[key];
+  state.historyData = null;
+  setTimeout(() => { refreshCustomerBalance(); updateLowStockBadge(); }, 400);
+}
+
+/* ══════════════════════════════════════════════════════
+   END-OF-DAY EXPORT — CSV file and an A4 report (Save as PDF)
+══════════════════════════════════════════════════════ */
+async function collectDayReport() {
+  const dateStr = state.dayRegisterDate;
+  const d = await loadDayRegisterData(dateStr);
+  const { salesInvoices, creditNotes, allReceipts, allJournalEntries, allPayments } = d;
+  const cnAll = state.allCreditNotes || creditNotes, jeAll = state.allJournalEntries || allJournalEntries, payAll = state.allPayments || allPayments;
+  const sum = computeDaySummary(dateStr, { salesInvoices, creditNotes, allReceipts, allPayments });
+  const receipts = dayReceiptsList(dateStr, allReceipts), pays = dayPaymentsList(dateStr, allPayments);
+  const byAcc = {};
+  for (const x of receipts) { const a = byAcc[x.account] || (byAcc[x.account] = { account: x.account, isCash: x.isCash, in: 0, out: 0, n: 0 }); a.in += x.amount; a.n++; }
+  for (const x of pays) { const a = byAcc[x.account] || (byAcc[x.account] = { account: x.account, isCash: x.isCash, in: 0, out: 0, n: 0 }); a.out += x.amount; }
+  const items = {};
+  for (const r of salesInvoices) for (const l of invLines(r)) {
+    const k = l.item || '?'; const it = items[k] || (items[k] = { name: itemNameByKey(k), code: state.itemByKey?.get(k)?.item?.itemCode || '', qty: 0, amount: 0 });
+    it.qty += Number(l.qty) || 0; it.amount += (Number(l.qty) || 0) * (Number(l.salesUnitPrice ?? l.unitPrice) || 0);
+  }
+  const invoices = salesInvoices.map(r => { const t = invTotal(r); const b = invoiceBalance(r.key, t, allReceipts, cnAll, jeAll, payAll); return { ref: invRef(r), customer: customerNameByKey(invCustomerKey(r)), total: t, received: b.rcv, due: b.due, credit: b.credit }; });
+  const returns = creditNotes.map(r => ({ ref: cnRef(r), customer: customerNameByKey(cnCustomerKey(r)), against: invRefByKey(cnSalesInvoice(r)), total: cnTotal(r) }));
+  return { dateStr, sum, receipts, pays, accounts: Object.values(byAcc), items: Object.values(items).sort((a, b) => b.amount - a.amount), invoices, returns };
+}
+async function exportDayCSV() {
+  try {
+    const R = await collectDayReport(), s = R.sum, L = [];
+    L.push(csvRow(['Day Register', R.dateStr]), '');
+    L.push(csvRow(['Summary', 'Amount']));
+    [['Sales invoiced (' + R.invoices.length + ')', s.salesTotal], ['Returns', s.returnsTotal], ['Cash collected', s.cashCollected], ['Bank / card receipts', s.bankReceipts], ['Cash refunds', s.cashRefunds], ['Net cash movement', s.netCashMovement]]
+      .forEach(([a, b]) => L.push(csvRow([a, round2(b)])));
+    L.push('', csvRow(['Account', 'Type', 'Receipts', 'Received', 'Paid out']));
+    R.accounts.forEach(a => L.push(csvRow([a.account, a.isCash ? 'cash' : 'bank', a.n, round2(a.in), round2(a.out)])));
+    L.push('', csvRow(['Item', 'Code', 'Qty sold', 'Amount']));
+    R.items.forEach(i => L.push(csvRow([i.name, i.code, round4(i.qty), round2(i.amount)])));
+    L.push('', csvRow(['Invoice', 'Customer', 'Total', 'Received', 'Due', 'Credit']));
+    R.invoices.forEach(i => L.push(csvRow([i.ref, i.customer, round2(i.total), round2(i.received), round2(i.due), round2(i.credit)])));
+    if (R.returns.length) { L.push('', csvRow(['Return', 'Customer', 'Against', 'Total'])); R.returns.forEach(r => L.push(csvRow([r.ref, r.customer, r.against, round2(r.total)]))); }
+    downloadTextFile(`day-register-${R.dateStr}.csv`, L.join('\r\n'), 'text/csv');
+    toast('⬇ Day register CSV saved', 'success');
+  } catch (e) { toast('Export failed: ' + e.message, 'error'); }
+}
+async function printDayA4() {
+  try {
+    const R = await collectDayReport(), s = R.sum, bd = await getBusinessDetails().catch(() => ({}));
+    const tr = cells => `<tr>${cells.map((c, i) => `<td${i && typeof c === 'number' ? ' class="n"' : ''}>${typeof c === 'number' ? fmt(c) : escapeHtml(c)}</td>`).join('')}</tr>`;
+    printHtmlDoc(`<!doctype html><html><head><meta charset="utf-8"><title>Day Register ${R.dateStr}</title><style>
+      @page{size:A4;margin:12mm} body{font:11px Arial,sans-serif;color:#000} h1{font-size:17px;margin:0} h2{font-size:13px;margin:14px 0 4px}
+      table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #ccc;padding:4px;text-align:left} td.n,th.n{text-align:right}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:8px} .grid div{display:flex;justify-content:space-between;border-bottom:1px dotted #bbb;padding:3px 0}
+      .big{font-weight:700;font-size:13px}</style></head><body>
+      <h1>${escapeHtml(bd?.name || 'Business')} — Day Register</h1><div>${escapeHtml(R.dateStr)} · printed ${escapeHtml(new Date().toLocaleString())}</div>
+      <div class="grid">
+        <div><span>Sales invoiced (${R.invoices.length})</span><b>${fmt(s.salesTotal)}</b></div><div><span>Returns</span><b>${fmt(s.returnsTotal)}</b></div>
+        <div><span>Cash collected</span><b>${fmt(s.cashCollected)}</b></div><div><span>Bank / card receipts</span><b>${fmt(s.bankReceipts)}</b></div>
+        <div><span>Cash refunds</span><b>${fmt(s.cashRefunds)}</b></div><div class="big"><span>Net cash movement</span><b>${fmt(s.netCashMovement)}</b></div></div>
+      <h2>By account</h2><table><tr><th>Account</th><th>Type</th><th class="n">Receipts</th><th class="n">Received</th><th class="n">Paid out</th></tr>
+        ${R.accounts.map(a => `<tr><td>${escapeHtml(a.account)}</td><td>${a.isCash ? 'cash' : 'bank'}</td><td class="n">${a.n}</td><td class="n">${fmt(a.in)}</td><td class="n">${fmt(a.out)}</td></tr>`).join('')}</table>
+      <h2>Items sold</h2><table><tr><th>Item</th><th>Code</th><th class="n">Qty</th><th class="n">Amount</th></tr>
+        ${R.items.map(i => `<tr><td>${escapeHtml(i.name)}</td><td>${escapeHtml(i.code)}</td><td class="n">${fmtQty(i.qty)}</td><td class="n">${fmt(i.amount)}</td></tr>`).join('')}</table>
+      <h2>Invoices</h2><table><tr><th>Invoice</th><th>Customer</th><th class="n">Total</th><th class="n">Received</th><th class="n">Due</th></tr>
+        ${R.invoices.map(i => tr([i.ref, i.customer, i.total, i.received, i.due])).join('')}</table>
+      ${R.returns.length ? `<h2>Returns</h2><table><tr><th>Return</th><th>Customer</th><th>Against</th><th class="n">Total</th></tr>${R.returns.map(r => tr([r.ref, r.customer, r.against, r.total])).join('')}</table>` : ''}
+      </body></html>`);
+  } catch (e) { toast('Report failed: ' + e.message, 'error'); }
+}
+
+/* ══════════════════════════════════════════════════════
+   THIS TILL'S SETTINGS (Setup): export / import, scale, defaults
+══════════════════════════════════════════════════════ */
+function renderTillSettings() {
+  const el = document.getElementById('setup-till'); if (!el) return;
+  const c = posCfg(), sc = c.scale;
+  el.innerHTML = `
+    <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:6px">Items: packs, loose, weight, favourites</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn btn-secondary" onclick="closeSetupModal();openItemSettings()">⚙ Item Settings</button>
+      <button class="btn btn-secondary" onclick="closeSetupModal();openLooseSetup()">🚬 Loose sale setup</button></div>
+    <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:4px">Weighing-scale barcodes</div>
+    <label class="is-check"><input type="checkbox" id="sc-on" ${sc.enabled ? 'checked' : ''}> Read price/weight barcodes printed by a scale</label>
+    <div class="is-row" style="flex-wrap:wrap">
+      <label>Starts with</label><input type="text" id="sc-prefixes" class="gate-input" style="max-width:200px" value="${escapeHtml(sc.prefixes)}">
+      <label>Item-code digits</label><input type="number" id="sc-digits" class="gate-input is-num" min="3" max="7" value="${sc.codeDigits}">
+      <label>Value is</label><select id="sc-type" class="gate-input" style="max-width:150px">
+        <option value="weight" ${sc.valueType === 'weight' ? 'selected' : ''}>weight</option><option value="price" ${sc.valueType === 'price' ? 'selected' : ''}>price</option></select>
+      <label>÷</label><input type="number" id="sc-div" class="gate-input is-num" min="1" value="${sc.divisor}">
+    </div>
+    <div class="muted-note" style="margin-bottom:12px">Example 21 <b>00123</b> <b>01250</b> 7 → item code 00123, 1250 ÷ 1000 = 1.25 kg.</div>
+    <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:4px">Customer credit limit</div>
+    <div class="is-row"><label>Default limit</label><input type="number" id="cl-default" class="gate-input is-num" min="0" step="any" value="${c.creditLimit || ''}" placeholder="off">
+      <span class="muted-note">Warns before a sale takes a customer over it (a limit set on the customer in Manager is used first).</span></div>
+    <div style="display:flex;gap:6px;margin:8px 0 12px"><button class="btn btn-primary" onclick="saveTillSettings()">Save these settings</button></div>
+    <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:4px">Copy to another till</div>
+    <div class="muted-note" style="margin-bottom:6px">These settings are kept in this browser. Export them to a file and Import on another till (or after clearing the browser).</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="exportTillSettings()">⬇ Export settings</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('cfg-import').click()">⬆ Import settings</button>
+      <input type="file" id="cfg-import" accept=".json,application/json" style="display:none" onchange="importTillSettings(this.files[0]);this.value=''"></div>`;
+}
+function saveTillSettings() {
+  const c = posCfg();
+  c.scale = { enabled: document.getElementById('sc-on').checked, prefixes: document.getElementById('sc-prefixes').value.trim(),
+              codeDigits: Number(document.getElementById('sc-digits').value) || 5, valueType: document.getElementById('sc-type').value,
+              divisor: Number(document.getElementById('sc-div').value) || 1 };
+  const cl = document.getElementById('cl-default').value;
+  c.creditLimit = cl === '' ? 0 : Math.max(0, Number(cl) || 0);
+  savePosCfg(); state.custBal = {}; refreshCustomerBalance();
+  toast('✓ Till settings saved', 'success');
+}
+function exportTillSettings() {
+  const settings = JSON.parse(JSON.stringify(posCfg()));
+  if (settings.helper) settings.helper.token = '';      // each till pairs with its own helper
+  downloadTextFile(`pos-settings-${todayISO()}.json`, JSON.stringify({ app: 'manager-pos', version: APP_VERSION, settings }, null, 2), 'application/json');
+}
+function importTillSettings(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = async () => {
+    try {
+      const j = JSON.parse(String(rd.result).replace(/^﻿/, ''));
+      const st = j && j.settings;
+      if (!st || typeof st !== 'object' || typeof st.units !== 'object') throw new Error('not a POS settings file');
+      if (!(await posConfirm('Replace this till\'s settings (packs, favourites, minimums, scale, labels) with the ones in the file?', { title: 'Import settings', ok: 'Import' }))) return;
+      const keepHelper = posCfg().helper;
+      if (keepHelper) st.helper = { ...(st.helper || {}), token: keepHelper.token, enabled: keepHelper.enabled };
+      _cfg = null; cfgStore().setItem(POS_CONFIG_KEY, JSON.stringify(st)); posCfg(); savePosCfg();
+      refreshQuickAdd(); renderTillSettings(); updateLowStockBadge();
+      toast('✓ Settings imported', 'success');
+    } catch (e) { toast('Import failed: ' + e.message, 'error'); }
+  };
+  rd.readAsText(file);
+}
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   TILL HELPER — the small Windows program on the till PC
+   (github: pos-till-helper). It listens on http://127.0.0.1:17777 and
+   prints receipts with a guaranteed paper cut, opens the cash drawer and
+   talks to the card machine. A browser must be PAIRED once with a
+   6-digit code from the helper's tray menu; the token is kept with this
+   till's settings (never exported).
+══════════════════════════════════════════════════════ */
+function helperCfg() {
+  const c = posCfg();
+  const d = { enabled: false, port: 17777, token: '', print: true, drawerOnCash: true, cardAccount: '' };
+  if (!c.helper || typeof c.helper !== 'object') c.helper = d;
+  else for (const k in d) if (!(k in c.helper)) c.helper[k] = d[k];
+  return c.helper;
+}
+function helperOn() { const h = helperCfg(); return h.enabled && !!h.token; }
+function helperBase() { return 'http://127.0.0.1:' + (Number(helperCfg().port) || 17777); }
+function helperUnreachableMsg() {
+  const inFrame = (typeof isEmbeddedInManager !== 'undefined' && isEmbeddedInManager) && !(typeof POS_POPOUT !== 'undefined' && POS_POPOUT);
+  return inFrame
+    ? 'Can\'t reach the Till Helper from inside Manager (Chrome blocks it here). Use ↗ Open in New Tab and click Allow if Chrome asks.'
+    : 'Can\'t reach the Till Helper. Is it running (receipt icon in the tray)? If Chrome asked to access apps on this device, click Allow.';
+}
+async function helperFetch(method, path, body, timeoutMs) {
+  const h = helperCfg();
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (h.token) headers['X-Pos-Token'] = h.token;
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs || 15000);
+  let res;
+  try {
+    res = await fetch(helperBase() + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined, signal: ctl.signal, cache: 'no-store' });
+  } catch (e) {
+    const err = new Error(helperUnreachableMsg()); err.unreachable = true; throw err;
+  } finally { clearTimeout(t); }
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    const err = new Error(res.status === 401 ? 'This browser is not paired with the Till Helper — pair it in ⚙ Setup.'
+      : res.status === 403 && path !== '/pair' ? 'The Till Helper does not allow this website — add it in the helper\'s Settings → allowed websites.'
+      : (data && data.error) || ('Till Helper error ' + res.status));
+    err.status = res.status; err.data = data; throw err;
+  }
+  return data;
+}
+async function helperPair(code) {
+  const h = helperCfg();
+  const r = await helperFetch('POST', '/pair', { code: String(code || '').trim() });
+  if (!r || !r.token) throw new Error('The helper did not return a token');
+  h.token = r.token; h.enabled = true; savePosCfg();
+  return true;
+}
+
+/* ── Receipt → PNG (576 px wide) for the helper ───────── */
+let _fontCssCache = {};
+async function embeddedFontCss(text) {
+  const fams = ['Roboto+Mono:wght@400;500;600;700'];
+  if (/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]/.test(text)) fams.push('Noto+Nastaliq+Urdu:wght@400;600');
+  let out = '';
+  for (const f of fams) {
+    if (_fontCssCache[f] !== undefined) { out += _fontCssCache[f]; continue; }
+    let css = '';
+    try {
+      css = await (await fetch('https://fonts.googleapis.com/css2?family=' + f + '&display=block')).text();
+      const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]))];
+      for (const u of urls) {
+        const buf = await (await fetch(u)).arrayBuffer();
+        let bin = ''; const bytes = new Uint8Array(buf);
+        for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        css = css.split(u).join('data:font/woff2;base64,' + btoa(bin));
+      }
+    } catch (e) { debugLog('info', 'Receipt fonts not embedded (' + e.message + ') — system fonts used'); css = ''; }
+    _fontCssCache[f] = css; out += css;
+  }
+  return out;
+}
+async function receiptToPng() {
+  const receipt = document.getElementById('thermal-receipt');
+  if (!receipt) throw new Error('No receipt to print');
+  const host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:-10000px;top:0;background:#fff;color:#000;font-family:\'Roboto Mono\',monospace;display:inline-block;font-size:16px;line-height:normal;letter-spacing:normal;font-feature-settings:normal;box-sizing:border-box';
+  // Not the on-screen id/classes: the preview's page styles must not change the size.
+  host.innerHTML = receipt.outerHTML.replace('id="thermal-receipt"', 'id="thermal-receipt-print"') + '<div style="height:2mm"></div>';
+  document.body.appendChild(host);
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  const w = Math.ceil(Math.max(host.scrollWidth, host.offsetWidth)), h = Math.ceil(Math.max(host.scrollHeight, host.offsetHeight));
+  const fontCss = await embeddedFontCss(host.textContent);
+  host.style.position = 'static'; host.style.left = '0';
+  const xhtml = new XMLSerializer().serializeToString(host);
+  host.remove();
+  const scale = 576 / w;
+  // Same base rules as the browser print page (receiptPrintHTML): border-box sizing.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><style>${fontCss.replace(/<\//g, '<\\/')} *{box-sizing:border-box;margin:0;padding:0}</style>` +
+              `<foreignObject x="0" y="0" width="${w}" height="${h}">${xhtml}</foreignObject></svg>`;
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  const c = document.createElement('canvas');
+  c.width = 576; c.height = Math.ceil(h * scale);
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}
+async function helperPrintReceipt(openDrawer) {
+  const image = await receiptToPng();
+  return helperFetch('POST', '/print', { image, cut: true, openDrawer: !!openDrawer, copies: 1, feedLines: 4 }, 30000);
+}
+/* Called by printReceipt(): true = the helper printed it (no browser dialog). */
+async function tryHelperPrint() {
+  if (!helperOn() || !helperCfg().print) return false;
+  const sale = state.lastSubmittedSale;
+  const openDrawer = !!(sale && sale.drawerPending);
+  try {
+    await helperPrintReceipt(openDrawer);
+    if (sale) sale.drawerPending = false;
+    toast('🖨 Receipt sent to the printer', 'success');
+    return true;
+  } catch (e) {
+    debugLog('fail', 'Till Helper print failed: ' + e.message);
+    toast('Till Helper: ' + e.message + ' — using the browser print instead', 'error');
+    return false;
+  }
+}
+async function helperOpenDrawer(quiet) {
+  if (!helperOn()) { if (!quiet) toast('Pair the Till Helper in ⚙ Setup first', 'error'); return false; }
+  try { await helperFetch('POST', '/drawer'); if (!quiet) toast('🗄 Drawer opened', 'success'); return true; }
+  catch (e) { toast('Drawer: ' + e.message, 'error'); return false; }
+}
+
+/* ── Card machine ─────────────────────────────────────
+   Quick Pay with the card-machine account sends the amount to the
+   machine through the helper, waits for approved / declined, and only
+   then records the payment in Manager. */
+const PENDING_CARD_KEY = 'pos.pendingCard';
+function isCardMachineAccount(key) { const h = helperCfg(); return helperOn() && !!h.cardAccount && h.cardAccount === key; }
+function savePendingCard(p) { try { if (p) cfgStore().setItem(PENDING_CARD_KEY, JSON.stringify(p)); else cfgStore().removeItem(PENDING_CARD_KEY); } catch {} }
+function loadPendingCard() { try { return JSON.parse(cfgStore().getItem(PENDING_CARD_KEY) || 'null'); } catch { return null; } }
+let _cardCancel = null;
+function cardWaitUI(html) {
+  const panel = document.getElementById('quick-pay-panel'); if (!panel) return;
+  let box = document.getElementById('card-wait');
+  if (!box) { box = document.createElement('div'); box.id = 'card-wait'; box.className = 'card-wait'; panel.prepend(box); }
+  box.innerHTML = html;
+}
+function cardWaitClear() { document.getElementById('card-wait')?.remove(); }
+async function cardMachineCharge(sale, amount) {
+  const ref = sale.reference || 'POS';
+  if (!sale.cardKey || sale.cardKeyAmount !== amount) { sale.cardKey = crypto.randomUUID(); sale.cardKeyAmount = amount; }
+  const waiting = (msg) => cardWaitUI(`<div class="cw-title">💳 ${fmt(amount)}</div><div class="cw-msg">${msg}</div>
+      <button class="btn btn-secondary" id="cw-cancel" onclick="_cardCancel && _cardCancel()">Cancel on machine</button>`);
+  waiting('Sending to the card machine…');
+  let txnId;
+  try {
+    const r = await helperFetch('POST', '/card/sale', { amount: round2(amount), currency: 'PKR', reference: ref, idempotencyKey: sale.cardKey });
+    txnId = r.txnId;
+  } catch (e) {
+    if (e.status === 409 && e.data && e.data.txnId) txnId = e.data.txnId;   // a payment is already running: follow it
+    else { cardWaitClear(); return { state: 'error', message: e.message, notSent: true }; }
+  }
+  savePendingCard({ txnId, key: sale.cardKey, amount, reference: ref, invoiceKey: sale.invoiceKey, at: Date.now() });
+  waiting('Ask the customer to <b>tap or insert the card</b> on the machine…');
+  let cancelAsked = false;
+  _cardCancel = async () => {
+    cancelAsked = true;
+    const b = document.getElementById('cw-cancel'); if (b) { b.disabled = true; b.textContent = 'Cancelling…'; }
+    try { await helperFetch('POST', '/card/cancel/' + encodeURIComponent(txnId)); }
+    catch (e) { toast('Cancel: ' + e.message, 'error'); if (b) { b.disabled = false; b.textContent = 'Cancel on machine'; } }
+  };
+  let st = null, misses = 0;
+  const started = Date.now();
+  while (true) {
+    await new Promise(r => setTimeout(r, 1000));
+    try { st = await helperFetch('GET', '/card/status/' + encodeURIComponent(txnId)); misses = 0; }
+    catch (e) {
+      if (++misses >= 10) { st = { state: 'error', message: 'Lost contact with the Till Helper: ' + e.message, unknown: true }; break; }
+      continue;
+    }
+    if (st.state !== 'pending') break;
+    if (Date.now() - started > 200000) { st = { state: 'timeout', message: 'No answer from the card machine', unknown: true }; break; }
+  }
+  _cardCancel = null; cardWaitClear();
+  if (st.state !== 'error' && st.state !== 'timeout') savePendingCard(null);
+  if (st.state === 'declined' || st.state === 'cancelled') sale.cardKey = null;   // a new attempt may start fresh
+  return st;
+}
+/* After a reload: tell the cashier about a card payment that was running. */
+async function checkPendingCardOnStart() {
+  const p = loadPendingCard();
+  if (!p || !helperOn()) return;
+  try {
+    const st = await helperFetch('GET', '/card/status/' + encodeURIComponent(p.txnId));
+    if (st.state === 'pending') return;
+    if (st.state === 'approved') {
+      toast(`⚠ Card payment ${fmt(p.amount)} for ${p.reference} was APPROVED (auth ${st.approvalCode || '—'}) — check it is recorded in Manager (Register → Receipt).`, 'error');
+    }
+    savePendingCard(null);
+  } catch {}
+}
+setTimeout(checkPendingCardOnStart, 4000);
+
+/* ── Setup section ───────────────────────────────────── */
+function renderHelperSetup() {
+  const el = document.getElementById('setup-helper'); if (!el) return;
+  const h = helperCfg();
+  const acc = (state.paymentAccounts || []).map(a => `<option value="${escapeHtml(a.key)}" ${a.key === h.cardAccount ? 'selected' : ''}>${escapeHtml(a.item?.name || 'Account')}</option>`).join('');
+  el.innerHTML = `
+    <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:4px">🖨 Till Helper (printer cut, cash drawer, card machine)</div>
+    <div class="muted-note" style="margin-bottom:6px">The small program on this till PC. Use the POS in <b>↗ Open in New Tab</b> mode — Chrome blocks it inside Manager's frame.</div>
+    <div id="helper-status" class="helper-status muted-note">Checking…</div>
+    <div class="is-row" style="flex-wrap:wrap">
+      <label>Pairing code</label>
+      <input type="text" id="helper-code" class="gate-input" style="max-width:120px;letter-spacing:.2em;font-family:'IBM Plex Mono'" maxlength="6" inputmode="numeric" placeholder="123456">
+      <button class="btn btn-primary" onclick="helperPairUI()">Pair</button>
+      <span class="muted-note">Tray icon → <b>Show pairing code</b></span></div>
+    <label class="is-check"><input type="checkbox" id="helper-enabled" ${h.enabled ? 'checked' : ''} onchange="helperSaveOpts()"> Use the Till Helper on this till</label>
+    <label class="is-check"><input type="checkbox" id="helper-print" ${h.print ? 'checked' : ''} onchange="helperSaveOpts()"> Print receipts through it (cuts the paper, no print window)</label>
+    <label class="is-check"><input type="checkbox" id="helper-drawer" ${h.drawerOnCash ? 'checked' : ''} onchange="helperSaveOpts()"> Open the cash drawer after a cash payment</label>
+    <div class="is-row" style="flex-wrap:wrap"><label>Card machine account</label>
+      <select id="helper-card" class="gate-input" style="max-width:240px" onchange="helperSaveOpts()"><option value="">— no card machine —</option>${acc}</select>
+      <span class="muted-note">Paying with this account in Quick Pay charges the card machine first.</span></div>
+    <div class="is-row"><label>Port</label><input type="number" id="helper-port" class="gate-input is-num" value="${Number(h.port) || 17777}" onchange="helperSaveOpts()"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+      <button class="btn btn-secondary" onclick="helperStatusUI()">↻ Check</button>
+      <button class="btn btn-secondary" onclick="helperTestPrint()">🧾 Test print</button>
+      <button class="btn btn-secondary" onclick="helperOpenDrawer()">🗄 Open drawer</button>
+      <button class="btn btn-secondary" onclick="helperCardTest()">💳 Card machine test</button>
+      <button class="btn btn-secondary" onclick="helperForget()">Forget pairing</button></div>`;
+  document.getElementById('helper-code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); helperPairUI(); } });
+  helperStatusUI();
+}
+function helperSaveOpts() {
+  const h = helperCfg();
+  h.enabled = document.getElementById('helper-enabled').checked;
+  h.print = document.getElementById('helper-print').checked;
+  h.drawerOnCash = document.getElementById('helper-drawer').checked;
+  h.cardAccount = document.getElementById('helper-card').value;
+  h.port = Number(document.getElementById('helper-port').value) || 17777;
+  savePosCfg();
+}
+async function helperStatusUI() {
+  const el = document.getElementById('helper-status'); if (!el) return;
+  el.textContent = 'Checking…';
+  try {
+    const s = await helperFetch('GET', '/status', undefined, 5000);
+    const p = s.printer || {}, c = s.card || {};
+    el.innerHTML = `<span style="color:var(--success)">● Connected</span> · v${escapeHtml(s.version || '')} ·
+      ${s.paired ? '<span style="color:var(--success)">paired</span>' : '<span style="color:var(--danger)">not paired — enter a code</span>'} ·
+      printer ${p.found ? escapeHtml(p.name || '') + (p.online === false ? ' (offline)' : '') : '<span style="color:var(--danger)">not found</span>'} ·
+      card machine: ${escapeHtml(c.adapter || 'none')}${c.adapter === 'mock' ? ' (TEST machine)' : ''}${c.ready ? '' : ' — not ready'}`;
+    if (!s.paired && helperCfg().token) { helperCfg().token = ''; savePosCfg(); }
+  } catch (e) {
+    el.innerHTML = `<span style="color:var(--danger)">● ${escapeHtml(e.message)}</span>`;
+  }
+}
+async function helperPairUI() {
+  const code = document.getElementById('helper-code').value.replace(/\D/g, '');
+  if (code.length !== 6) { toast('Enter the 6-digit code from the Till Helper', 'error'); return; }
+  try {
+    await helperPair(code);
+    document.getElementById('helper-code').value = '';
+    toast('✓ Paired with the Till Helper', 'success');
+    renderHelperSetup();
+  } catch (e) {
+    toast(e.status === 403 ? 'Wrong or expired code — show a new code in the helper and try again' : e.status === 429 ? 'Too many tries — wait a minute' : 'Pairing failed: ' + e.message, 'error');
+  }
+}
+async function helperTestPrint() {
+  try {
+    await helperFetch('POST', '/print', { text: 'POS TEST PRINT\n' + new Date().toLocaleString() + '\nIf the paper is cut below this line,\nthe Till Helper works.\n', cut: true });
+    toast('🧾 Test print sent', 'success');
+  } catch (e) { toast('Test print: ' + e.message, 'error'); }
+}
+async function helperCardTest() {
+  try { const r = await helperFetch('POST', '/card/test'); toast(`💳 ${r.adapter}: ${r.message}`, r.ok ? 'success' : 'error'); }
+  catch (e) { toast('Card machine: ' + e.message, 'error'); }
+}
+async function helperForget() {
+  const h = helperCfg(); h.token = ''; savePosCfg();
+  toast('Pairing removed on this till', 'info'); renderHelperSetup();
+}
+</script>
+
 </body>
 </html>

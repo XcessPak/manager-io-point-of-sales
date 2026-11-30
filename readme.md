@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v3.5** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
+**Current version: v3.6** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
 
 > 🍴 This is the **[XcessPak](https://github.com/XcessPak)** fork of the original [POS extension by ksl1816](https://github.com/ksl1816/manager-io-point-of-sales), maintained by Uzair Saeed.
 
@@ -98,6 +98,24 @@ Once installed inside Manager.io:
 11. Toggle 🌙/☀️ to switch between dark and light themes at any time
 
 ---
+
+## 🚬 Packs, Loose Items & Stock Tools (v3.6)
+
+- **Sale units:** Manager keeps stock in one unit per item (e.g. **Pack**). In **⚙ Setup → Item Settings** add a smaller unit (**Single, 20 per Pack**, own price) or a bigger one (**Carton = 10 Packs**, optional barcode). Selling 3 Singles posts **0.15 Packs** at the price that matches the Singles' total. **🚬 Loose sale setup** adds Singles to many brands at once. Receive Stock also takes Packs / Cartons.
+- **Weighed / ask-price items** and **weighing-scale barcodes** (prefix, item-code digits, weight or price).
+- **★ Favourites** tab, **🏷 Price Check** (`?`), **📉 Low Stock** (minimum per item or a default; adds to Receive Stock), **🔖 Labels** (EAN-13 / Code 128, sizes 38×25 to 72×40 mm).
+- **Customer balance** (from all their invoices, receipts, returns and adjustments) with a **credit-limit** warning.
+- **Day Register export:** CSV and an A4 report (Save as PDF).
+- These settings live in the browser of each till; **Setup → Export / Import settings** copies them.
+
+## 🖨 Till Helper (paper cut, cash drawer, card machine)
+
+The companion Windows program **POS Till Helper** runs on the till PC (`http://127.0.0.1:17777`). In **⚙ Setup → 🖨 Till Helper** enter the 6-digit code from its tray icon → **Pair**. Then:
+- receipts are sent as an image and printed with a **guaranteed cut** (no print window); the browser print is the fallback;
+- the **cash drawer** opens after cash payments;
+- choose the **card machine account**: Quick Pay charges the card machine first and records the payment in Manager only when **approved** (card last 4 + approval code saved on the Receipt and printed).
+
+Chrome only lets the POS reach the helper in **↗ Open in New Tab** mode (it blocks it inside Manager's frame).
 
 ## ⌨️ Keyboard Shortcuts
 
