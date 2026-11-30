@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v3.4** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
+**Current version: v3.5** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
 
 > 🍴 This is the **[XcessPak](https://github.com/XcessPak)** fork of the original [POS extension by ksl1816](https://github.com/ksl1816/manager-io-point-of-sales), maintained by Uzair Saeed.
 
@@ -98,6 +98,27 @@ Once installed inside Manager.io:
 11. Toggle 🌙/☀️ to switch between dark and light themes at any time
 
 ---
+
+## ⌨️ Keyboard Shortcuts
+
+The cursor always returns to the scan field. Press **F1** (or **⌨ Shortcuts** in the top bar) to see this list in the POS.
+
+| Key | Action |
+|---|---|
+| F1 | Shortcut list |
+| F2 | Scan / search field |
+| F3 | Change customer |
+| F4 | Complete Sale |
+| F6 / F10 | Hold Sale / Recall |
+| F7 / F9 | New Customer / New Item |
+| F8 | Print last receipt |
+| Esc | Close window, or back to the scan field |
+| `+` / `−` (empty scan field) | Last item quantity +1 / −1 |
+| `3*` | Set last item quantity to 3 |
+| Delete / Shift+Delete | Remove last item / clear sale |
+| `10%` | 10% bill discount |
+| `/` | Next payment method |
+| Enter (Sale Complete) | Pay & Print |
 
 ## ⏪ Going Back to an Older Version
 

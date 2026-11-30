@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -1210,6 +1210,11 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 .ver-date{font:500 11px/1.3 'IBM Plex Mono',monospace;color:var(--text-mute);margin-left:auto}
 .ver-tag{font:700 10px/1 'IBM Plex Sans';text-transform:uppercase;letter-spacing:.04em;color:var(--accent);border:1px solid var(--accent-glow);border-radius:999px;padding:3px 7px}
 .guide-body .ver-entry ul{margin-bottom:0}
+kbd.key-hint{font:600 10px/1 'IBM Plex Mono',monospace;padding:2px 5px;border-radius:4px;border:1px solid currentColor;opacity:.6;margin-left:4px;vertical-align:1px;text-transform:none;letter-spacing:0}
+.sc-table{width:100%;border-collapse:collapse;margin:0 0 12px}
+.sc-table td{padding:6px 8px;border-bottom:1px solid var(--border);font:400 12.5px/1.45 'IBM Plex Sans';color:var(--text-mute);vertical-align:top}
+.sc-table td:first-child{white-space:nowrap;width:150px}
+.sc-table kbd{font:600 11.5px/1 'IBM Plex Mono',monospace;color:var(--text);background:var(--input-bg);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:3px 7px;margin-right:3px;display:inline-block}
 .btn.ver-use-btn{margin-top:8px;padding:6px 12px;min-height:0;font-size:11.5px;text-transform:none;letter-spacing:0}
 
 /* ─────────── QUICK ADD INVENTORY MODAL ─────────── */
@@ -1482,11 +1487,11 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.4</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.5</span></div>
     </div>
   </div>
   <div class="app-badges">
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.4</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.5</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
     <span class="app-badge b-green">
       <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
@@ -1526,6 +1531,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
   <button class="debug-toggle" id="touch-btn" onclick="toggleTouchMode()" title="Touch Mode: big buttons and an on-screen number pad for touchscreens">👆 Touch</button>
   <button class="debug-toggle" id="fullscreen-btn" onclick="toggleFullscreen()" title="Full screen">⛶ Full Screen</button>
   <button class="debug-toggle" id="popout-btn" onclick="openPosInNewTab()" title="Open the POS in its own browser tab (keep the Manager page open)">↗ Open in New Tab</button>
+  <button class="debug-toggle" onclick="openShortcutsModal()" title="Keyboard shortcuts (F1)">⌨ Shortcuts</button>
   <button class="debug-toggle" onclick="toggleDebug()">Debug</button>
 </div>
 <div class="debug-log" id="debug-log"></div>
@@ -1593,7 +1599,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.4</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.5</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1607,7 +1613,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
         <li><strong>⛶ Full Screen</strong> for a dedicated till screen. Inside Manager, full screen may be blocked — use <strong>↗ Open in New Tab</strong> first.</li>
         <li><strong>Quick Pay:</strong> after <strong>Complete Sale</strong> the Sale Complete window shows the amount due with the checkout payment method selected and <strong>Amount Tendered already filled in</strong>. Exact payment = one tap on <strong>✓ Pay &amp; Print</strong> (or press Enter). If the customer hands over more, tap a quick-cash button (e.g. 500 / 1,000) or the Tendered box and the change is shown in large digits. Less than due posts a part payment. Card/bank methods have no change. <strong>💰 Split / Advanced</strong> still splits a payment across accounts or changes the receipt date.</li>
         <li><strong>📦 Receive Stock</strong> (top bar): pick the supplier (or <strong>+ New Supplier</strong>), scan or search items, enter quantity received and unit cost (pre-filled from the last purchase price), choose <strong>On Credit</strong> or <strong>Paid Now</strong> from a cash/bank account, then <strong>Save Stock Received</strong>. This posts a <strong>Purchase Invoice</strong> in Manager (which adds the stock), plus a <strong>Payment</strong> to the supplier when paid now. Unknown barcodes can be created on the spot.</li>
-        <li>Shortcuts: F2 search · F4 complete sale · Enter pay &amp; print · F7 new customer · F8 print · F9 new item.</li>
+        <li>Shortcuts: press <strong>F1</strong> (or <strong>⌨ Shortcuts</strong> in the top bar) for the full list — F2 scan field · F3 customer · F4 complete sale · F6 hold · F10 recall · F7 new customer · F8 print · F9 new item · Enter pay &amp; print. In the empty scan field: <strong>+ / −</strong> change the last item's quantity, <strong>3*</strong> sets it to 3, <strong>Delete</strong> removes it, <strong>10%</strong> gives a 10% bill discount, <strong>/</strong> changes the payment method.</li>
       </ul>
 
       <h3>1. First-time setup</h3>
@@ -1676,12 +1682,26 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.4</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.5</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
     <div style="display:flex;gap:8px;margin-top:14px">
       <button class="btn btn-secondary" style="flex:1" onclick="closeVersionModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Keyboard Shortcuts Modal (filled from POS_SHORTCUTS) -->
+<div class="modal-overlay" id="shortcuts-modal" data-close="closeShortcutsModal">
+  <div class="modal-content guide-modal-content">
+    <div class="modal-header">
+      <span class="modal-title">⌨ Keyboard Shortcuts</span>
+      <button class="modal-close" onclick="closeShortcutsModal()">×</button>
+    </div>
+    <div class="guide-body" id="shortcuts-body"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeShortcutsModal()">Close</button>
     </div>
   </div>
 </div>
@@ -1940,8 +1960,13 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.5';
 const VERSION_HISTORY = [
+  { v: '3.5', date: '2026-12-01', title: 'Scan field focus & shortcut keys', changes: [
+    'The cursor <strong>always returns to the scan field</strong> after any click, closed window or finished edit on the sale screen.',
+    'New shortcut keys: <strong>F1</strong> shortcut list, <strong>F3</strong> customer, <strong>F6</strong> hold, <strong>F10</strong> recall; in the empty scan field <strong>+ / −</strong> quantity, <strong>3*</strong> set quantity, <strong>Delete</strong> remove last item, <strong>10%</strong> bill discount, <strong>/</strong> payment method.',
+    'New <strong>⌨ Shortcuts</strong> window (F1) lists every key; key hints are shown on the main buttons.'
+  ]},
   { v: '3.4', date: '2026-11-30', title: 'Auto-add scanned items', changes: [
     'A barcode scan that <strong>exactly matches</strong> an item code adds it to the cart straight away; no click needed, even if the scanner does not press Enter.',
     'Works in <strong>📦 Receive Stock</strong> too.',
@@ -4239,6 +4264,7 @@ function searchItems(needle, limit = 12) {
 function addItemToCartByRecord(rec) {
   if (!rec) return false;
   const key = rec.key;
+  state.lastAddedKey = key;
   const existing = state.cart.find(l => l.key === key);
   if (existing) {
     existing.qty = (Number(existing.qty) || 0) + 1;
@@ -6679,7 +6705,7 @@ function render() {
 
           <div class="form-row">
             <div class="form-field full suggest-wrap">
-              <label style="display:flex;justify-content:space-between;align-items:center">Customer
+              <label style="display:flex;justify-content:space-between;align-items:center"><span>Customer <kbd class="key-hint">F3</kbd></span>
                 <button type="button" class="debug-toggle" onclick="openAddCustomerModal(document.getElementById('cust-search')?.value || '')" style="font-size:9px;padding:3px 8px" title="Create a new customer in Manager (F7)">+ New Customer</button>
               </label>
               <input type="text" id="cust-search" placeholder="Type to change customer…" autocomplete="off" />
@@ -6724,13 +6750,13 @@ function render() {
           </div>
 
           <div class="actions-2">
-            <button class="btn btn-hold" onclick="holdCurrentSale()" title="Park this sale and start a new one">⏸ Hold Sale</button>
-            <button class="btn btn-secondary" id="recall-btn" onclick="openHeldSalesModal()" title="Bring back a held sale">▶ Recall <span id="held-count"></span></button>
+            <button class="btn btn-hold" onclick="holdCurrentSale()" title="Park this sale and start a new one (F6)">⏸ Hold Sale <kbd class="key-hint">F6</kbd></button>
+            <button class="btn btn-secondary" id="recall-btn" onclick="openHeldSalesModal()" title="Bring back a held sale (F10)">▶ Recall <span id="held-count"></span> <kbd class="key-hint">F10</kbd></button>
           </div>
           <div class="actions">
-            <button class="btn btn-secondary" onclick="clearCart()">Clear</button>
-            <button class="btn btn-print" onclick="showReceiptModal()" title="Print last receipt">🖨 Print</button>
-            <button class="btn btn-primary" id="submit-btn" onclick="submitSale()">Complete Sale</button>
+            <button class="btn btn-secondary" onclick="clearCart()" title="Clear the sale (Shift+Delete)">Clear</button>
+            <button class="btn btn-print" onclick="showReceiptModal()" title="Print last receipt (F8)">🖨 Print</button>
+            <button class="btn btn-primary" id="submit-btn" onclick="submitSale()" title="Complete Sale (F4)">Complete Sale <kbd class="key-hint">F4</kbd></button>
           </div>
         </div>
       </div>
@@ -7190,42 +7216,185 @@ function toggleTheme() {
 /* ══════════════════════════════════════════════════════
    Keyboard Shortcuts (Feature #4: POS optimized)
 ══════════════════════════════════════════════════════ */
+/* List shown in the ⌨ Shortcuts window (F1). Keep in step with the handler below. */
+const POS_SHORTCUTS = [
+  { group: 'Anywhere on the sale screen', items: [
+    ['F1', 'Show this list of shortcuts'],
+    ['F2', 'Go to the scan / search field'],
+    ['F3', 'Change customer (customer search)'],
+    ['F4', 'Complete Sale'],
+    ['F6', 'Hold Sale (park it and start a new one)'],
+    ['F10', 'Recall a held sale'],
+    ['F7', 'New Customer'],
+    ['F8', 'Print the last receipt'],
+    ['F9', 'New Item'],
+    ['Esc', 'Close the open window; otherwise back to the scan field'],
+  ]},
+  { group: 'In the scan field (when it is empty)', items: [
+    ['+', 'Last item: quantity +1'],
+    ['−', 'Last item: quantity −1'],
+    ['3 *', 'Type a number then * — set the last item\'s quantity (here 3)'],
+    ['Delete', 'Remove the last item'],
+    ['Shift+Delete', 'Clear the whole sale (asks first)'],
+    ['10 %', 'Type a number then % — bill discount of that percent'],
+    ['/', 'Next payment method'],
+    ['↑↓ Enter', 'Pick from the search results while typing'],
+  ]},
+  { group: 'Sale Complete window', items: [
+    ['Enter', 'Pay & Print (exact amount)'],
+    ['Esc', 'Close'],
+  ]},
+];
+function renderShortcuts() {
+  const body = document.getElementById('shortcuts-body');
+  if (!body) return;
+  const keys = k => k.split(/\s+/).filter(Boolean).map(x => `<kbd>${escapeHtml(x)}</kbd>`).join(' ');
+  body.innerHTML = `<div class="guide-note"><p>The cursor always returns to the <strong>scan field</strong>, so you can scan or use these keys at any time. Inside Manager, click once on the POS first so the keys reach it.</p></div>` +
+    POS_SHORTCUTS.map(g => `<h3>${escapeHtml(g.group)}</h3><table class="sc-table">${
+      g.items.map(([k, d]) => `<tr><td>${keys(k)}</td><td>${escapeHtml(d)}</td></tr>`).join('')}</table>`).join('');
+}
+function openShortcutsModal() { renderShortcuts(); document.getElementById('shortcuts-modal').classList.add('open'); }
+function closeShortcutsModal() { document.getElementById('shortcuts-modal').classList.remove('open'); }
+
+/* ── Keep the cursor in the scan field ──────────────────────────────
+   On the sale screen, after any click, closed window or finished edit,
+   the cursor goes back to the scan field. Typing in another field
+   (qty, price, customer, discount…) is left alone until you leave it
+   or press Enter. Nothing happens while a window or the number pad is open. */
+function scanFocusBlocked() {
+  const b = document.getElementById('barcode');
+  if (!b || b.offsetParent === null) return true;
+  if (document.querySelector('.modal-overlay.open, #numpad.open, .popout-overlay.show')) return true;
+  const inst = document.getElementById('installOverlay');
+  if (inst && inst.style.display !== 'none' && inst.offsetParent !== null) return true;
+  return false;
+}
+function isTypingField(el) {
+  if (!el || el === document.body) return false;
+  if (el.isContentEditable || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+  return el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|range|color|file)$/i.test(el.type);
+}
+function focusScanField() {
+  if (scanFocusBlocked()) return;
+  const b = document.getElementById('barcode');
+  if (document.activeElement !== b) b.focus({ preventScroll: true });
+}
+(function attachScanFocusKeeper() {
+  let before = null;
+  document.addEventListener('pointerdown', () => { before = document.activeElement; }, true);
+  document.addEventListener('click', (e) => {
+    setTimeout(() => {
+      if (scanFocusBlocked()) return;
+      if (isTypingField(e.target) || e.target.closest?.('label')?.querySelector('input:not([type=checkbox]):not([type=radio]), select, textarea')) return;
+      const a = document.activeElement;
+      if (isTypingField(a) && a !== before && a.id !== 'barcode') return;  // the button chose a field on purpose
+      if (window.getSelection && String(window.getSelection()).length) return; // user is selecting text
+      focusScanField();
+    }, 0);
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => { if (!isTypingField(document.activeElement)) focusScanField(); }, 0);
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.tagName === 'SELECT' || e.target.type === 'date') setTimeout(focusScanField, 0);
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (e.key !== 'Enter' || !isTypingField(t) || t.id === 'barcode' || t.tagName === 'TEXTAREA') return;
+    setTimeout(() => {
+      if (scanFocusBlocked() || document.activeElement !== t) return;
+      if (t.id === 'cust-search' && document.getElementById('cust-suggest')?.classList.contains('open')) return;
+      t.dispatchEvent(new Event('change', { bubbles: true }));
+      focusScanField();
+    }, 30);
+  });
+  // A window closing, or the page/tab getting focus back.
+  let wasBlocked = true;
+  new MutationObserver(() => {
+    const blocked = scanFocusBlocked();
+    if (wasBlocked && !blocked) setTimeout(focusScanField, 60);
+    wasBlocked = blocked;
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  window.addEventListener('focus', () => setTimeout(focusScanField, 0));
+  // Safety net: if the cursor ends up nowhere, bring it back.
+  setInterval(() => {
+    const a = document.activeElement;
+    if ((!a || a === document.body || a === document.documentElement) && document.hasFocus()) focusScanField();
+  }, 700);
+})();
+
+/* Scan-field keys: work only when the scan field is empty (or holds just a number
+   for * and %), so they never interfere with scanning or searching. */
+function lastCartLine() {
+  return state.cart.find(l => l.key === state.lastAddedKey) || state.cart[state.cart.length - 1] || null;
+}
+function handleScanFieldKey(e) {
+  const b = e.target;
+  if (b.id !== 'barcode' || e.ctrlKey || e.metaKey || e.altKey) return false;
+  const v = b.value.trim();
+  const num = /^\d+(\.\d+)?$/.test(v) ? Number(v) : null;
+  const line = lastCartLine();
+  const needLine = () => { if (!line) toast('Cart is empty — scan an item first', 'error'); return !!line; };
+  if (v === '' && (e.key === '+' || e.key === '-')) {
+    if (needLine()) {
+      if (e.key === '-' && (Number(line.qty) || 0) <= 1) toast('Quantity is already 1 — press Delete to remove the item', 'info');
+      else stepCartQty(line.key, e.key === '+' ? 1 : -1);
+    }
+    return true;
+  }
+  if (e.key === '*' && num !== null) {
+    if (num <= 0) { toast('Quantity must be more than 0', 'error'); return true; }
+    if (needLine()) { updateCartQty(line.key, num); toast(`${line.itemName}: quantity ${fmtQty(num)}`, 'success'); }
+    b.value = ''; return true;
+  }
+  if (e.key === '%' && num !== null) {
+    const d = document.getElementById('bill-discount'), pct = document.getElementById('bill-discount-pct');
+    if (d && pct) { d.value = String(num); pct.checked = true; updateBillDiscount(); toast(num ? `Bill discount ${num}%` : 'Bill discount removed', 'success'); }
+    b.value = ''; return true;
+  }
+  if (v === '' && e.key === 'Delete') {
+    if (e.shiftKey) { clearCart(); return true; }
+    if (needLine()) { removeFromCart(line.key); toast(`Removed ${line.itemName}`, 'info'); }
+    return true;
+  }
+  if (v === '' && e.key === '/') {
+    const sel = document.getElementById('payment-method');
+    if (sel && sel.options.length > 1) {
+      sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      toast('Payment method: ' + sel.options[sel.selectedIndex].text, 'success');
+    }
+    return true;
+  }
+  return false;
+}
+
 document.addEventListener('keydown', (e) => {
-  // F2: Focus barcode scanner
-  if (e.key === 'F2') {
-    e.preventDefault();
-    const b = document.getElementById('barcode');
-    if (b) b.focus();
+  const modalOpen = !!topOpenModal();
+  if (!modalOpen && handleScanFieldKey(e)) { e.preventDefault(); return; }
+  const onSaleScreen = !modalOpen && !document.querySelector('#numpad.open');
+  switch (e.key) {
+    case 'F1': e.preventDefault(); if (onSaleScreen || modalOpen) openShortcutsModal(); return;
+    case 'F2': e.preventDefault(); if (!modalOpen) { const b = document.getElementById('barcode'); if (b) { b.focus(); b.select(); } } return;
+    case 'F3': e.preventDefault(); if (onSaleScreen) { const c = document.getElementById('cust-search'); if (c) { c.focus(); c.select(); } } return;
+    case 'F4': e.preventDefault(); if (onSaleScreen) submitSale(); return;
+    case 'F6': e.preventDefault(); if (onSaleScreen) holdCurrentSale(); return;
+    case 'F10': e.preventDefault(); if (onSaleScreen) openHeldSalesModal(); return;
+    case 'F8': e.preventDefault(); if (onSaleScreen) showReceiptModal(); return;
+    case 'F7': e.preventDefault(); if (onSaleScreen) openAddCustomerModal(''); return;
+    case 'F9': e.preventDefault(); if (onSaleScreen) openAddItemModal(''); return;
   }
-  // F4: Complete sale
-  if (e.key === 'F4') {
-    e.preventDefault();
-    submitSale();
-  }
-  // F8: Print last receipt
-  if (e.key === 'F8') {
-    e.preventDefault();
-    showReceiptModal();
-  }
-  // F7: New customer
-  if (e.key === 'F7') {
-    e.preventDefault();
-    openAddCustomerModal('');
-  }
-  // F9: New item
-  if (e.key === 'F9') {
-    e.preventDefault();
-    openAddItemModal('');
-  }
-  // Escape: close whichever modal is currently open (checked in DOM order;
-  // closeGenericModal/closeReturnsSearchModal etc. are all reachable via
-  // data-close, so this doesn't need updating every time a modal is added).
+  // Escape: close the top-most open window; with none open, back to the scan field.
   if (e.key === 'Escape') {
     const openModal = topOpenModal();
     if (openModal) {
       const fn = openModal.dataset.close;
       if (fn && typeof window[fn] === 'function') window[fn]();
       else openModal.classList.remove('open');
+    } else if (!document.querySelector('#numpad.open')) {
+      const b = document.getElementById('barcode');
+      if (b && document.activeElement === b) b.value = '';
+      focusScanField();
     }
   }
 });
