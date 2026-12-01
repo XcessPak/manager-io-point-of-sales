@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -1254,6 +1254,11 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 .cb{font:700 11.5px 'IBM Plex Sans'}
 .cb.owes{color:var(--warn)} .cb.over{color:var(--danger)} .cb.ok{color:var(--success)}
 .lb-preview{margin-top:10px}
+.lb-sheet-wrap{overflow:hidden;border:1px solid var(--border);background:#fff;margin-top:6px}
+.lb-sheet-wrap .lbl-sheet{position:relative;width:210mm;height:297mm;background:#fff;color:#000;font-family:Arial,sans-serif}
+.lb-sheet-wrap .lbl{position:absolute;outline:0.3mm dashed #bbb}
+.lbl-empty{outline:0.3mm dashed #ddd;color:#bbb;font:9pt Arial;display:flex;align-items:center;justify-content:center}
+.lb-preview .lbl-small .lbl-name{font-size:6pt;max-height:1.15em}.lb-preview .lbl-small .lbl-price{font-size:8pt}
 .lb-preview .lbl{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:1mm 2mm;text-align:center;font-family:Arial,sans-serif}
 .lb-preview .lbl-shop{font-size:6.5pt;font-weight:700}.lb-preview .lbl-name{font-size:7pt;line-height:1.1;max-height:2.3em;overflow:hidden}
 .lb-preview .lbl-code{font:7pt monospace}.lb-preview .lbl-price{font-size:10pt;font-weight:700}.lb-preview svg{display:block;margin:.4mm auto}
@@ -1534,11 +1539,11 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.6</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.6.1</span></div>
     </div>
   </div>
   <div class="app-badges">
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.6</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.6.1</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
     <span class="app-badge b-green">
       <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
@@ -1652,7 +1657,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.1</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1662,7 +1667,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
         <li><strong>Packs and loose:</strong> ⚙ Setup → <strong>⚙ Item Settings</strong> (one item) or <strong>🚬 Loose sale setup</strong> (many). Stock stays in Packs; a Single (20 per Pack) sells at its own price and posts 1/20 of a Pack. In the cart, the <strong>size menu</strong> under the item name switches Pack / Single / Carton.</li>
         <li><strong>Weight / price items:</strong> tick "Sold by weight" or "Ask the price" in Item Settings; adding the item asks for kg or the Rs amount. Scale barcodes: Setup → Weighing-scale barcodes.</li>
         <li><strong>★ Favourites:</strong> the first Quick Add tab. Tap <strong>✎ Edit</strong>, then ☆ on tiles to add, ◀ ▶ to order, ✕ to remove.</li>
-        <li><strong>🏷 Price Check</strong> (or <strong>?</strong>): scan to see price and stock without selling. <strong>📉 Low Stock</strong>: items at or below their minimum, tick and add to Receive Stock. <strong>🔖 Labels</strong>: scan items, choose label size, print; "Create code" gives an item without a barcode a new one.</li>
+        <li><strong>🏷 Price Check</strong> (or <strong>?</strong>): scan to see price and stock without selling. <strong>📉 Low Stock</strong>: items at or below their minimum, tick and add to Receive Stock. <strong>🔖 Labels</strong>: scan items, print on a label printer or on <strong>A4 sticker sheets</strong> (21–65 per page, plain A4, or custom; "Start at label #" for part-used sheets); "Create code" gives an item without a barcode a new one.</li>
         <li><strong>Customer balance:</strong> picking a customer shows what they owe; a credit limit (Setup, or the customer's own in Manager) warns before the sale.</li>
         <li><strong>Till Helper:</strong> Setup → 🖨 Till Helper → enter the pairing code from the tray icon → Pair. Then receipts print and cut by themselves, the drawer opens for cash, and choosing the card-machine account in Quick Pay sends the amount to the card machine. Works in <strong>↗ Open in New Tab</strong> mode.</li>
         <li><strong>Register:</strong> ⬇ Export CSV and 📄 Full Report (PDF).</li>
@@ -1746,7 +1751,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.1</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -2024,8 +2029,13 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.6';
+const APP_VERSION = '3.6.1';
 const VERSION_HISTORY = [
+  { v: '3.6.1', date: '2026-12-01', title: 'Labels on A4 sheets', changes: [
+    '<strong>🔖 Labels → 📄 A4 sheet</strong>: many labels per page — 21, 24, 40 or 65 per sheet sticker sheets, plain A4 with cut lines, or a custom sheet (across, down, size, margins, gaps).',
+    '<strong>Start at label #</strong> uses up a part-used sheet; after printing it tells you the next free label.',
+    'Page preview before printing. Print at <strong>Scale 100%</strong>, <strong>Margins: None</strong>.'
+  ]},
   { v: '3.6', date: '2026-12-01', title: 'Packs & loose, Till Helper, stock tools', changes: [
     '<strong>Packs and loose singles</strong>: stock stays in Packs in Manager; sell a <em>Single</em> (20 per Pack) at its own price, or a Carton / Crate. Choose the size in the cart, scan its barcode, or tap it in Favourites. <strong>🚬 Loose sale setup</strong> does many brands at once.',
     '<strong>Till Helper</strong> (Setup): pair once with a 6-digit code; receipts print with a <strong>paper cut</strong> and no print window, the <strong>cash drawer</strong> opens on cash payments, and the <strong>card machine</strong> is charged from Quick Pay (approved payments only are recorded). Use ↗ Open in New Tab mode.',
@@ -8333,18 +8343,58 @@ function barcodeSVG(code, widthMm, heightMm) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} 100" preserveAspectRatio="none" width="${widthMm}mm" height="${heightMm}mm" shape-rendering="crispEdges" fill="#000">${rects}</svg>`;
 }
 const LABEL_SIZES = { '38x25': [38, 25], '40x30': [40, 30], '50x25': [50, 25], '50x30': [50, 30], '58x40': [58, 40], '72x40': [72, 40] };
+/* A4 sheets: label size, grid and the sheet's top/left margins and gaps (mm). */
+const A4_SHEETS = {
+  'a4-21':    { name: '21 per sheet · 63.5 × 38.1 mm (3 × 7, e.g. Avery L7160)', cols: 3, rows: 7,  w: 63.5, h: 38.1, left: 7.25, top: 15.15, hgap: 2.5, vgap: 0 },
+  'a4-24':    { name: '24 per sheet · 63.5 × 33.9 mm (3 × 8, e.g. Avery L7159)', cols: 3, rows: 8,  w: 63.5, h: 33.9, left: 7.25, top: 12.9,  hgap: 2.5, vgap: 0 },
+  'a4-40':    { name: '40 per sheet · 52.5 × 29.7 mm (4 × 10, no gaps)',         cols: 4, rows: 10, w: 52.5, h: 29.7, left: 0,    top: 0,     hgap: 0,   vgap: 0 },
+  'a4-65':    { name: '65 per sheet · 38.1 × 21.2 mm (5 × 13, e.g. Avery L7651)', cols: 5, rows: 13, w: 38.1, h: 21.2, left: 4.75, top: 10.7,  hgap: 2.5, vgap: 0 },
+  'a4-plain': { name: 'Plain A4 paper · 36 per sheet, cut along the lines (4 × 9)', cols: 4, rows: 9, w: 48, h: 30, left: 9, top: 13.5, hgap: 0, vgap: 0, lines: true },
+  'custom':   { name: 'Custom sheet…' },
+};
+function sheetSpec() {
+  const L = posCfg().labels;
+  if (L.sheet !== 'custom') return A4_SHEETS[L.sheet] || A4_SHEETS['a4-21'];
+  const c = L.custom || {};
+  return { cols: c.cols || 3, rows: c.rows || 7, w: c.w || 63.5, h: c.h || 38.1, left: c.left ?? 7, top: c.top ?? 15, hgap: c.hgap ?? 2.5, vgap: c.vgap ?? 0 };
+}
 let _lb = [];
 function openLabels() {
   if (!state.items.length) { toast('Press Load Items & Customers first', 'error'); return; }
   const L = posCfg().labels;
-  const body = ensureModal('labels-modal', '🔖 Barcode Labels', 'closeLabels', 900);
+  L.mode = L.mode || 'roll'; L.sheet = L.sheet || 'a4-21'; L.start = L.start || 1;
+  const c = L.custom || {};
+  const num = (id, v, step, lbl) => `<label>${lbl}</label><input type="number" id="${id}" class="gate-input is-num" min="0" step="${step}" value="${v ?? ''}" onchange="lbSaveOpts()">`;
+  const body = ensureModal('labels-modal', '🔖 Barcode Labels', 'closeLabels', 920);
   body.innerHTML = `
     <div class="suggest-wrap"><input type="text" id="lb-search" class="gate-input" placeholder="Scan or type items to add labels for…" autocomplete="off">
       <div class="suggest-list" id="lb-suggest"></div></div>
-    <div style="max-height:40vh;overflow:auto;margin-top:8px"><table class="is-units" id="lb-table"></table></div>
+    <div style="max-height:32vh;overflow:auto;margin-top:8px"><table class="is-units" id="lb-table"></table></div>
     <div class="is-row" style="flex-wrap:wrap;margin-top:10px">
+      <label>Print on</label>
+      <div class="seg" style="min-width:320px">
+        <button type="button" class="seg-btn ${L.mode === 'roll' ? 'active' : ''}" onclick="lbSetMode('roll')">🏷 Label printer (one per label)</button>
+        <button type="button" class="seg-btn ${L.mode === 'sheet' ? 'active' : ''}" onclick="lbSetMode('sheet')">📄 A4 sheet (many per page)</button></div>
+    </div>
+    <div class="is-row" style="flex-wrap:wrap;${L.mode === 'roll' ? '' : 'display:none'}">
       <label>Label size</label><select id="lb-size" class="gate-input" style="max-width:190px" onchange="lbSaveOpts()">
         ${Object.keys(LABEL_SIZES).map(k => `<option value="${k}" ${L.size === k ? 'selected' : ''}>${k.replace('x', ' × ')} mm${k === '72x40' ? ' (receipt printer)' : ''}</option>`).join('')}</select>
+    </div>
+    <div style="${L.mode === 'sheet' ? '' : 'display:none'}">
+      <div class="is-row" style="flex-wrap:wrap">
+        <label>Sheet</label><select id="lb-sheet" class="gate-input" style="max-width:420px" onchange="lbSaveOpts()">
+          ${Object.entries(A4_SHEETS).map(([k, v]) => `<option value="${k}" ${L.sheet === k ? 'selected' : ''}>${escapeHtml(v.name)}</option>`).join('')}</select>
+        <label>Start at label #</label><input type="number" id="lb-start" class="gate-input is-num" min="1" step="1" value="${L.start}" onchange="lbSaveOpts()" title="Skip labels already used on a part-used sheet (counted left to right, top to bottom)">
+      </div>
+      <div class="is-row" style="flex-wrap:wrap;${L.sheet === 'custom' ? '' : 'display:none'}">
+        ${num('lbc-cols', c.cols ?? 3, 1, 'Across')}${num('lbc-rows', c.rows ?? 7, 1, 'Down')}
+        ${num('lbc-w', c.w ?? 63.5, 'any', 'Label W mm')}${num('lbc-h', c.h ?? 38.1, 'any', 'H mm')}
+        ${num('lbc-left', c.left ?? 7, 'any', 'Left margin')}${num('lbc-top', c.top ?? 15, 'any', 'Top margin')}
+        ${num('lbc-hgap', c.hgap ?? 2.5, 'any', 'Gap across')}${num('lbc-vgap', c.vgap ?? 0, 'any', 'Gap down')}
+      </div>
+      <div class="muted-note">In the print window choose <b>Paper A4</b>, <b>Margins: None</b> and <b>Scale 100%</b> (not "Fit to page"), or the labels won't line up.</div>
+    </div>
+    <div class="is-row" style="flex-wrap:wrap">
       <label class="is-check" style="margin:0"><input type="checkbox" id="lb-shop" ${L.shop ? 'checked' : ''} onchange="lbSaveOpts()"> Shop name</label>
       <label class="is-check" style="margin:0"><input type="checkbox" id="lb-price" ${L.price ? 'checked' : ''} onchange="lbSaveOpts()"> Price</label>
       <label class="is-check" style="margin:0"><input type="checkbox" id="lb-code" ${L.code ? 'checked' : ''} onchange="lbSaveOpts()"> Code under barcode</label>
@@ -8361,19 +8411,31 @@ function openLabels() {
     if (ex) ex.copies++; else _lb.push({ id, rec, unit, copies: 1 });
     lbRender();
   }, { withUnits: true });
+  getBusinessDetails().then(bd => { _lbShop = bd?.name || ''; lbRender(); }).catch(() => {});
   lbRender();
   setTimeout(() => document.getElementById('lb-search')?.focus(), 80);
 }
 function closeLabels() { document.getElementById('labels-modal')?.classList.remove('open'); }
+function lbSetMode(m) { posCfg().labels.mode = m; savePosCfg(); openLabels(); }
 function lbSaveOpts() {
-  const L = posCfg().labels;
-  L.size = document.getElementById('lb-size').value;
-  L.shop = document.getElementById('lb-shop').checked;
-  L.price = document.getElementById('lb-price').checked;
-  L.code = document.getElementById('lb-code').checked;
-  savePosCfg(); lbRender();
+  const L = posCfg().labels, v = id => document.getElementById(id);
+  const sheetBefore = L.sheet;
+  if (v('lb-size')) L.size = v('lb-size').value;
+  if (v('lb-sheet')) L.sheet = v('lb-sheet').value;
+  if (v('lb-start')) L.start = Math.max(1, Math.round(Number(v('lb-start').value) || 1));
+  if (v('lbc-cols')) {
+    const n = id => Number(v(id).value);
+    L.custom = { cols: Math.max(1, Math.round(n('lbc-cols') || 1)), rows: Math.max(1, Math.round(n('lbc-rows') || 1)),
+                 w: n('lbc-w') || 50, h: n('lbc-h') || 30, left: n('lbc-left') || 0, top: n('lbc-top') || 0, hgap: n('lbc-hgap') || 0, vgap: n('lbc-vgap') || 0 };
+  }
+  L.shop = v('lb-shop').checked;
+  L.price = v('lb-price').checked;
+  L.code = v('lb-code').checked;
+  savePosCfg();
+  if (L.sheet !== sheetBefore) openLabels(); else lbRender();
 }
 function lbCode(x) { return (x.unit && x.unit.barcode) || x.rec.item?.itemCode || ''; }
+function lbAllLabels() { return _lb.flatMap(x => Array.from({ length: x.copies }, () => x)); }
 function lbRender() {
   const t = document.getElementById('lb-table'); if (!t) return;
   t.innerHTML = _lb.length ? `<thead><tr><th>Item</th><th>Barcode</th><th>Price</th><th>Copies</th><th></th></tr></thead><tbody>` + _lb.map((x, i) => {
@@ -8384,22 +8446,49 @@ function lbRender() {
       <td><input type="number" class="gate-input is-num" min="1" step="1" value="${x.copies}" onchange="_lb[${i}].copies=Math.max(1,Math.round(Number(this.value)||1));lbRender()"></td>
       <td><button class="remove-btn" onclick="_lb.splice(${i},1);lbRender()">×</button></td></tr>`;
   }).join('') + '</tbody>' : `<tr><td class="muted-note" style="padding:14px">Scan or search items above. Each scan adds one more copy.</td></tr>`;
-  const p = document.getElementById('lb-preview');
-  if (p) p.innerHTML = _lb.length ? `<div class="muted-note">Preview</div>${labelHTML(_lb[0], true)}` : '';
+  const p = document.getElementById('lb-preview'); if (!p) return;
+  const L = posCfg().labels;
+  if (L.mode === 'sheet') {
+    const S = sheetSpec(), per = S.cols * S.rows, n = lbAllLabels().length, start = Math.min(L.start || 1, per);
+    const pages = Math.max(1, Math.ceil((start - 1 + n) / per));
+    const sc = 0.42;
+    p.innerHTML = `<div class="muted-note">Page 1 of ${pages} · ${per} labels per sheet · ${n} label${n === 1 ? '' : 's'}${start > 1 ? ` · starting at #${start}` : ''}${(start - 1 + n) % per ? ` · next free label afterwards: #${((start - 1 + n) % per) + 1}` : ''}</div>
+      <div class="lb-sheet-wrap" style="width:${210 * sc}mm;height:${297 * sc}mm"><div style="transform:scale(${sc});transform-origin:0 0">${sheetPageHTML(0, true)}</div></div>`;
+  } else {
+    p.innerHTML = _lb.length ? `<div class="muted-note">Preview</div>${labelHTML(_lb[0], true)}` : '';
+  }
 }
 let _lbShop = '';
-function labelHTML(x, preview) {
-  const L = posCfg().labels, [w, h] = LABEL_SIZES[L.size] || [38, 25];
+function labelHTML(x, preview, wIn, hIn, extraStyle) {
+  const L = posCfg().labels;
+  const [w, h] = wIn ? [wIn, hIn] : (LABEL_SIZES[L.size] || [38, 25]);
   const code = lbCode(x);
   const name = (x.rec.item?.itemName || '') + (x.unit ? ' — ' + x.unit.name : '');
-  const bh = Math.max(7, h * 0.36);
-  return `<div class="lbl" style="width:${w}mm;height:${h}mm${preview ? ';border:1px dashed #999;background:#fff;color:#000' : ''}">
-    ${L.shop && _lbShop ? `<div class="lbl-shop">${escapeHtml(_lbShop)}</div>` : ''}
+  const small = h < 25;
+  const bh = Math.max(6, h * (small ? 0.33 : 0.36));
+  return `<div class="lbl${small ? ' lbl-small' : ''}" style="width:${w}mm;height:${h}mm${preview && !extraStyle ? ';border:1px dashed #999;background:#fff;color:#000' : ''}${extraStyle || ''}">
+    ${L.shop && _lbShop && !small ? `<div class="lbl-shop">${escapeHtml(_lbShop)}</div>` : ''}
     <div class="lbl-name">${escapeHtml(name)}</div>
-    ${code ? barcodeSVG(code, w - 4, bh) : '<div class="lbl-name">NO CODE</div>'}
+    ${code ? barcodeSVG(code, Math.min(w - 4, 60), bh) : '<div class="lbl-name">NO CODE</div>'}
     ${L.code && code ? `<div class="lbl-code">${escapeHtml(code)}</div>` : ''}
     ${L.price ? `<div class="lbl-price">Rs ${fmt(unitPrice(x.rec, x.unit))}</div>` : ''}
   </div>`;
+}
+/* One A4 page of a sheet: labels placed at their exact positions. */
+function sheetPageHTML(pageNo, preview) {
+  const L = posCfg().labels, S = sheetSpec(), per = S.cols * S.rows;
+  const start = Math.min(L.start || 1, per) - 1;
+  const all = lbAllLabels();
+  let cells = '';
+  for (let pos = 0; pos < per; pos++) {
+    const slot = pageNo * per + pos, i = slot - start;
+    const r = Math.floor(pos / S.cols), c = pos % S.cols;
+    const st = `;position:absolute;left:${S.left + c * (S.w + S.hgap)}mm;top:${S.top + r * (S.h + S.vgap)}mm`;
+    if (i >= 0 && i < all.length) cells += labelHTML(all[i], preview, S.w, S.h, st + (S.lines ? ';outline:0.2mm dashed #888' : ''));
+    else if (preview) cells += `<div class="lbl-empty" style="width:${S.w}mm;height:${S.h}mm${st}">${slot < start ? 'used' : ''}</div>`;
+    else if (S.lines) cells += `<div style="width:${S.w}mm;height:${S.h}mm${st};outline:0.2mm dashed #888"></div>`;
+  }
+  return `<div class="lbl-sheet">${cells}</div>`;
 }
 async function printLabels() {
   if (!_lb.length) { toast('Add at least one item', 'error'); return; }
@@ -8407,11 +8496,24 @@ async function printLabels() {
   if (missing.length) { document.getElementById('lb-msg').textContent = `${missing.length} item(s) have no code — use "Create code" or remove them.`; return; }
   const bd = await getBusinessDetails().catch(() => ({}));
   _lbShop = bd?.name || '';
-  const L = posCfg().labels, [w, h] = LABEL_SIZES[L.size] || [38, 25];
-  const pages = _lb.flatMap(x => Array.from({ length: x.copies }, () => labelHTML(x))).join('');
-  printHtmlDoc(`<!doctype html><html><head><meta charset="utf-8"><style>
-    @page{size:${w}mm ${h}mm;margin:0} *{box-sizing:border-box;margin:0;padding:0} body{background:#fff;color:#000;font-family:Arial,sans-serif}
-    ${LABEL_CSS} .lbl{page-break-after:always;break-after:page}</style></head><body>${pages}</body></html>`);
+  const L = posCfg().labels;
+  if (L.mode === 'sheet') {
+    const S = sheetSpec(), per = S.cols * S.rows, start = Math.min(L.start || 1, per);
+    const used = start - 1 + lbAllLabels().length, pages = Math.ceil(used / per);
+    const html = Array.from({ length: pages }, (_, i) => sheetPageHTML(i, false)).join('');
+    printHtmlDoc(`<!doctype html><html><head><meta charset="utf-8"><style>
+      @page{size:A4 portrait;margin:0} *{box-sizing:border-box;margin:0;padding:0} body{background:#fff;color:#000;font-family:Arial,sans-serif}
+      ${LABEL_CSS} .lbl-sheet{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page}
+      .lbl-sheet:last-child{page-break-after:auto;break-after:auto}</style></head><body>${html}</body></html>`);
+    const next = (used % per) + 1;
+    document.getElementById('lb-msg').textContent = `${pages} page(s) sent to print.` + (used % per ? ` On the last sheet, labels from #${next} are still free — set "Start at label #" to ${next} next time.` : '');
+  } else {
+    const [w, h] = LABEL_SIZES[L.size] || [38, 25];
+    const pages = lbAllLabels().map(x => labelHTML(x)).join('');
+    printHtmlDoc(`<!doctype html><html><head><meta charset="utf-8"><style>
+      @page{size:${w}mm ${h}mm;margin:0} *{box-sizing:border-box;margin:0;padding:0} body{background:#fff;color:#000;font-family:Arial,sans-serif}
+      ${LABEL_CSS} .lbl{page-break-after:always;break-after:page}</style></head><body>${pages}</body></html>`);
+  }
   lbRender();
 }
 const LABEL_CSS = `.lbl{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:1mm 2mm;text-align:center}
@@ -8419,7 +8521,8 @@ const LABEL_CSS = `.lbl{display:flex;flex-direction:column;align-items:center;ju
   .lbl-name{font-size:7pt;line-height:1.1;max-height:2.3em;overflow:hidden;max-width:100%}
   .lbl-code{font:7pt monospace;letter-spacing:.5px;line-height:1.1}
   .lbl-price{font-size:10pt;font-weight:700;line-height:1.1}
-  .lbl svg{display:block;margin:.4mm auto}`;
+  .lbl svg{display:block;margin:.4mm auto}
+  .lbl-small{padding:.6mm 1.2mm}.lbl-small .lbl-name{font-size:6pt;max-height:1.15em}.lbl-small .lbl-code{font-size:6pt}.lbl-small .lbl-price{font-size:8pt}`;
 /* Give an item without a code a new in-store EAN-13 (starts with 2, never on retail products). */
 async function lbCreateCode(i) {
   const x = _lb[i]; if (!x) return;
