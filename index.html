@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -503,6 +503,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}
+#app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#app > .pos-grid{flex:1 1 auto;min-height:0}
+#app > .warning-banner,#app > .error-box{flex:0 0 auto}
+.debug-log{flex:0 0 auto}
 body{
   font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
   font-feature-settings:"tnum","ss01","ss02";
@@ -525,8 +530,8 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 
 /* ─────────── APP HEADER ─────────── */
 .app-header{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:10px 14px;margin:8px 8px 6px;
+  display:flex;align-items:center;gap:12px;flex-wrap:nowrap;flex:0 0 auto;position:relative;z-index:50;
+  padding:7px 10px;margin:8px 8px 6px;
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:var(--radius-lg);
@@ -584,13 +589,19 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 
 /* ─────────── TOP BAR ─────────── */
 .topbar{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:8px 12px;margin:0 8px 6px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  flex:1 1 auto;min-width:0;padding:0;margin:0;
+  background:none;border:0;box-shadow:none;
 }
+.topbar > *{flex-shrink:0}
+.topbar .progress-wrap{flex:0 1 60px;min-width:24px}
+.topbar .status-text{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-brand .app-ver-badge{margin-left:2px}
+.more-wrap{position:relative}
+.more-menu{display:none;position:fixed;right:8px;top:60px;z-index:400;flex-direction:column;gap:4px;min-width:210px;
+  padding:8px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.more-menu.open{display:flex}
+.more-menu .debug-toggle{justify-content:flex-start;text-align:left;width:100%}
 .load-btn{
   padding:7px 14px;border:none;border-radius:var(--radius-sm);
   cursor:pointer;font:600 11px/1 'IBM Plex Sans',sans-serif;
@@ -642,10 +653,11 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 
 /* ─────────── POS LAYOUT ─────────── */
 .pos-grid{
-  display:grid;grid-template-columns:1fr 380px;gap:8px;
-  height:calc(100vh - 110px);
+  display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:8px;
+  height:auto;min-height:0;
   padding:0 8px 8px;
 }
+.pos-grid > .panel{min-height:0}
 @media(max-width:980px){
   .pos-grid{grid-template-columns:1fr;height:auto;overflow-y:auto}
 }
@@ -1345,13 +1357,13 @@ body.touch{touch-action:manipulation}
 body.touch button,body.touch .quick-item,body.touch .suggest-item{user-select:none;-webkit-user-select:none}
 body.touch .debug-toggle,body.touch .icon-btn,body.touch .load-btn{min-height:44px;padding:10px 14px;font-size:11px}
 body.touch .icon-btn{width:44px}
-body.touch .topbar{gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.touch .topbar{gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;scrollbar-width:none}
 body.touch .topbar::-webkit-scrollbar{display:none}
 body.touch .topbar > *{flex-shrink:0}
 body.touch .progress-wrap{flex:1 1 40px;min-width:40px}
-body.touch .status-text{max-width:200px}
+body.touch .status-text{max-width:none}
 body.touch .app-header{padding-top:6px;padding-bottom:6px}
-body.touch .pos-grid{grid-template-columns:minmax(0,1fr) clamp(340px,28vw,420px);height:calc(100vh - 128px)}
+body.touch .pos-grid{grid-template-columns:minmax(0,1fr) clamp(340px,26vw,400px)}
 body.touch .cart-split{grid-template-columns:clamp(250px,24vw,400px) minmax(0,1fr)}
 body.touch .cart-table th:first-child,body.touch .cart-table .code-cell{display:none}
 body.touch input[type=number]{-moz-appearance:textfield;appearance:textfield}
@@ -1380,6 +1392,23 @@ body.touch .summary-row{font-size:14px;padding:4px 0}
 body.touch .summary-row.grand .v{font-size:34px}
 body.touch .btn{min-height:60px;font-size:13px}
 body.touch #submit-btn{min-height:76px;font-size:18px}
+/* One-row header in Touch Mode: finger-sized but not wider than the screen */
+body.touch .app-header .debug-toggle,body.touch .app-header .load-btn{min-height:42px;padding:8px 11px;font-size:11.5px;letter-spacing:0;text-transform:none}
+body.touch .app-header .app-sub{display:none}
+body.touch .form-field label .debug-toggle{min-height:30px;padding:4px 9px}
+/* Shorter screens (a 900-px monitor in a browser window, 768-px laptops) */
+@media (max-height:860px){
+  body.touch .form-field input,body.touch .form-field select{min-height:40px;font-size:14px}
+  body.touch .form-row{margin-bottom:6px}
+  body.touch .btn{min-height:48px}
+  body.touch #submit-btn{min-height:58px;font-size:16px}
+  body.touch .summary-row{padding:2px 0;font-size:13px}
+  body.touch .summary-row.grand .v{font-size:28px}
+  body.touch .barcode-input{min-height:48px;font-size:16px}
+  body.touch .quick-item{min-height:76px;padding:10px 8px}
+  .panel{padding:10px 12px}
+  .app-header{margin:6px 8px 5px}
+}
 body.touch .stat .val{font-size:24px}
 body.touch .modal-close{width:44px;height:44px;font-size:22px}
 body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
@@ -1539,56 +1568,40 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.6.1</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.6.2</span></div>
+    </div>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.6.2</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+  </div>
+
+  <!-- TOP BAR (inside the header: one row) -->
+  <div class="topbar">
+    <button class="load-btn" id="load-btn" onclick="loadAllRecords()">Load Items &amp; Customers</button>
+    <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+    <span class="status-text" id="status-text" title="">Press Load to fetch data from Manager</span>
+    <button class="debug-toggle" id="register-badge-btn" onclick="toggleRegisterModal()" title="Open/close the day's cash register">🗄 Register</button>
+    <button class="debug-toggle" onclick="toggleHistoryModal()" title="Browse previous sales invoices">🕘 History</button>
+    <button class="debug-toggle" onclick="toggleReturnsSearchModal()" title="Search any invoice to record a return">↩ Returns</button>
+    <button class="debug-toggle" onclick="openReceiveStockModal()" title="Record stock received from a supplier (Purchase Invoice)">📦 Receive Stock</button>
+    <button class="debug-toggle" onclick="openPriceCheck()" title="Scan to see price and stock without selling (? in the scan field)">🏷 Price Check</button>
+    <button class="debug-toggle" onclick="openLowStock()" title="Items at or below their minimum stock">📉 Low Stock <span id="lowstock-count" class="tb-badge" style="display:none"></span></button>
+    <button class="debug-toggle" onclick="openLabels()" title="Print barcode / price labels">🔖 Labels</button>
+    <button class="debug-toggle" id="fullscreen-btn" onclick="toggleFullscreen()" title="Full screen">⛶ Full Screen</button>
+    <div class="more-wrap">
+      <button class="debug-toggle" id="more-btn" onclick="toggleMoreMenu(event)" title="More: Analysis, Setup, Touch Mode, Shortcuts, User Guide…">☰ More</button>
+      <div class="more-menu" id="more-menu" onclick="closeMoreMenu()">
+        <button class="debug-toggle" onclick="toggleAnalysisModal()" title="Sales analysis & top items">📈 Analysis</button>
+        <button class="debug-toggle" onclick="toggleSetupModal()" title="Default customer, till settings, Till Helper">⚙ Setup</button>
+        <button class="debug-toggle" id="touch-btn" onclick="toggleTouchMode()" title="Touch Mode: big buttons and an on-screen number pad for touchscreens">👆 Touch</button>
+        <button class="debug-toggle" id="popout-btn" onclick="openPosInNewTab()" title="Open the POS in its own browser tab (keep the Manager page open)">↗ Open in New Tab</button>
+        <button class="debug-toggle" onclick="openShortcutsModal()" title="Keyboard shortcuts (F1)">⌨ Shortcuts</button>
+        <button class="debug-toggle" id="user-guide-btn" onclick="toggleGuideModal()">📖 User Guide</button>
+        <button class="debug-toggle" id="whats-new-btn" onclick="openVersionModal()" title="Version history">🆕 What's New</button>
+        <button class="debug-toggle" onclick="toggleTheme()" title="Light / dark">◐ Light / Dark <span id="theme-btn" style="display:none"></span></button>
+        <button class="debug-toggle" onclick="toggleDebug()">🐞 Debug</button>
+      </div>
     </div>
   </div>
-  <div class="app-badges">
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.6.1</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
-    <span class="app-badge b-green">
-      <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
-      </svg>
-      READ + WRITE
-    </span>
-    <span class="app-badge b-purple">
-      <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-      </svg>
-      Secure
-    </span>
-  </div>
-  <button class="app-cta" id="user-guide-btn" style="background:var(--accent-soft);color:var(--accent);border-color:rgba(79,140,255,.35)" onclick="toggleGuideModal()">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-    </svg>
-    User Guide
-  </button>
-  <button class="app-cta" id="whats-new-btn" style="background:var(--accent-soft);color:var(--accent);border-color:rgba(79,140,255,.35)" onclick="openVersionModal()" title="Version history">
-    🆕 What's New
-  </button>
 </header>
-
-<!-- TOP BAR -->
-<div class="topbar">
-  <button class="load-btn" id="load-btn" onclick="loadAllRecords()">Load Items &amp; Customers</button>
-  <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
-  <span class="status-text" id="status-text">Press Load to fetch data from Manager</span>
-  <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
-  <button class="debug-toggle" id="register-badge-btn" onclick="toggleRegisterModal()" title="Open/close the day's cash register">🗄 Register</button>
-  <button class="debug-toggle" onclick="toggleHistoryModal()" title="Browse previous sales invoices">🕘 History</button>
-  <button class="debug-toggle" onclick="toggleAnalysisModal()" title="Sales analysis & top items">📈 Analysis</button>
-  <button class="debug-toggle" onclick="toggleReturnsSearchModal()" title="Search any invoice to record a return">↩ Returns</button>
-  <button class="debug-toggle" onclick="openReceiveStockModal()" title="Record stock received from a supplier (Purchase Invoice)">📦 Receive Stock</button>
-  <button class="debug-toggle" onclick="openPriceCheck()" title="Scan to see price and stock without selling (? in the scan field)">🏷 Price Check</button>
-  <button class="debug-toggle" onclick="openLowStock()" title="Items at or below their minimum stock">📉 Low Stock <span id="lowstock-count" class="tb-badge" style="display:none"></span></button>
-  <button class="debug-toggle" onclick="openLabels()" title="Print barcode / price labels">🔖 Labels</button>
-  <button class="debug-toggle" onclick="toggleSetupModal()" title="Default customer & custom fields setup">⚙ Setup</button>
-  <button class="debug-toggle" id="touch-btn" onclick="toggleTouchMode()" title="Touch Mode: big buttons and an on-screen number pad for touchscreens">👆 Touch</button>
-  <button class="debug-toggle" id="fullscreen-btn" onclick="toggleFullscreen()" title="Full screen">⛶ Full Screen</button>
-  <button class="debug-toggle" id="popout-btn" onclick="openPosInNewTab()" title="Open the POS in its own browser tab (keep the Manager page open)">↗ Open in New Tab</button>
-  <button class="debug-toggle" onclick="openShortcutsModal()" title="Keyboard shortcuts (F1)">⌨ Shortcuts</button>
-  <button class="debug-toggle" onclick="toggleDebug()">Debug</button>
-</div>
 <div class="debug-log" id="debug-log"></div>
 
 <div id="app"></div>
@@ -1657,7 +1670,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.1</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.2</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1751,7 +1764,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.1</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.2</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -2029,8 +2042,13 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.6.1';
+const APP_VERSION = '3.6.2';
 const VERSION_HISTORY = [
+  { v: '3.6.2', date: '2026-12-02', title: 'Fits a 1600 × 900 screen', changes: [
+    'Header and top bar are now <strong>one row</strong>; less-used buttons (Analysis, Setup, Touch, Open in New Tab, Shortcuts, User Guide, What\'s New, Light/Dark, Debug) are in <strong>☰ More</strong>.',
+    'The sale screen fills the window exactly — <strong>no page scrolling</strong> at 1600 × 900 (full screen or browser window), in normal and Touch Mode; only a long cart list scrolls inside its box.',
+    'Touch Mode uses slightly smaller fields and buttons on shorter screens.'
+  ]},
   { v: '3.6.1', date: '2026-12-01', title: 'Labels on A4 sheets', changes: [
     '<strong>🔖 Labels → 📄 A4 sheet</strong>: many labels per page — 21, 24, 40 or 65 per sheet sticker sheets, plain A4 with cut lines, or a custom sheet (across, down, size, margins, gaps).',
     '<strong>Start at label #</strong> uses up a part-used sheet; after printing it tells you the next free label.',
@@ -6493,6 +6511,15 @@ function toggleTouchMode() {
   applyTouchMode(saved === null ? touchScreen : saved === '1');
 })();
 
+function toggleMoreMenu(e) {
+  e && e.stopPropagation();
+  const m = document.getElementById('more-menu'), r = document.getElementById('more-btn').getBoundingClientRect();
+  m.style.top = Math.round(r.bottom + 6) + 'px';
+  m.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + 'px';
+  m.classList.toggle('open');
+}
+function closeMoreMenu() { document.getElementById('more-menu')?.classList.remove('open'); }
+document.addEventListener('click', e => { if (!e.target.closest?.('.more-wrap')) closeMoreMenu(); });
 function toggleFullscreen() {
   if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
   const req = document.documentElement.requestFullscreen?.();
