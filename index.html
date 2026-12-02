@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.6.2': 'versions/v3.6.2/', '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.7': 'versions/v3.7/', '3.6.2': 'versions/v3.6.2/', '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -1262,6 +1262,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 .pc-price span{font:600 13px 'IBM Plex Sans';color:var(--text-mute)}
 .pc-main td{background:var(--accent-soft)}
 .cust-balance{margin-top:4px}
+.ls-new td{background:var(--accent-soft);transition:background 1s}
 .helper-status{margin:4px 0 8px;font-weight:600}
 .card-wait{border:2px solid var(--accent);border-radius:12px;padding:14px;margin-bottom:10px;text-align:center;background:var(--accent-soft)}
 .card-wait .cw-title{font:700 26px 'IBM Plex Mono';color:var(--text)}
@@ -1571,9 +1572,9 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.7</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.7.1</span></div>
     </div>
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.7</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.7.1</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
   </div>
 
   <!-- TOP BAR (inside the header: one row) -->
@@ -1674,7 +1675,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7.1</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1777,7 +1778,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7.1</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -2055,8 +2056,12 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.7';
+const APP_VERSION = '3.7.1';
 const VERSION_HISTORY = [
+  { v: '3.7.1', date: '2026-12-02', title: 'Scan into Loose sale setup', changes: [
+    '<strong>🚬 Loose sale setup</strong>: scanning a pack adds it straight away (with its suggested single price) and the cursor waits for the next pack. Typing shows matches — Enter or tap adds one; <strong>+ Add all matching</strong> adds every item with the typed words.',
+    'Newest item goes to the top and is highlighted; scanning one already in the list just highlights it.'
+  ]},
   { v: '3.7', date: '2026-12-02', title: 'Fast on slow internet (works offline)', changes: [
     '<strong>Opens instantly</strong> from a copy of items, customers, accounts and stock kept on this till, then refreshes from Manager in the background (and every 20 minutes while idle). No need to press Load each time.',
     '<strong>Complete Sale and Pay no longer wait for the internet</strong>: the sale and payment are saved on the till, the receipt prints at once, and they upload to Manager in the background — retrying until the internet is back.',
@@ -8076,13 +8081,15 @@ function openLooseSetup() {
       <label>per Pack</label><input type="number" id="ls-per" class="gate-input is-num" min="1" step="1" value="20" oninput="lsRender()">
       <label class="is-check" style="margin:0"><input type="checkbox" id="ls-fav" checked> ★ Add to favourites</label>
     </div>
-    <div class="is-row" style="flex-wrap:wrap">
-      <input type="text" id="ls-filter" class="gate-input" style="flex:1;min-width:200px" placeholder="Find items, e.g. 'gold leaf' or 'cig' — then tick them">
-      <button class="debug-toggle" onclick="lsFind()">Find</button>
+    <div class="is-row" style="flex-wrap:wrap;align-items:flex-start">
+      <div class="suggest-wrap" style="flex:1;min-width:240px">
+        <input type="text" id="ls-filter" class="barcode-input" style="padding-left:14px" placeholder="Scan a pack, or type a name…" autocomplete="off">
+        <div class="suggest-list" id="ls-suggest"></div></div>
+      <button class="debug-toggle" style="margin-top:6px" onclick="lsFind()" title="Add every item whose name contains the typed words">+ Add all matching</button>
     </div>
     <div style="max-height:46vh;overflow:auto;margin-top:8px"><table class="is-units"><thead><tr>
       <th><input type="checkbox" onchange="_ls.forEach(r=>r.on=this.checked);lsRender()"></th><th>Item</th><th>Pack price</th><th>÷ per</th><th>Single price</th></tr></thead>
-      <tbody id="ls-body"><tr><td colspan="5" class="muted-note">Type part of the names above and press Find.</td></tr></tbody></table></div>
+      <tbody id="ls-body"><tr><td colspan="5" class="muted-note">Scan each pack (or type a name and press Enter). Each one is added here at once.</td></tr></tbody></table></div>
     <div class="is-row" style="margin-top:8px"><label>Round single price up to</label>
       <select id="ls-round" class="gate-input" style="max-width:110px" onchange="lsRecalc()"><option value="1">1</option><option value="5" selected>5</option><option value="10">10</option></select>
       <span class="muted-note">Prices are suggested from the pack price; type your own in any row.</span></div>
@@ -8091,7 +8098,8 @@ function openLooseSetup() {
       <button class="btn btn-secondary" style="flex:1" onclick="closeLooseSetup()">Close</button>
       <button class="btn btn-primary" style="flex:2" onclick="lsSave()">Save for ticked items</button></div>`;
   openModalEl('loose-setup-modal');
-  document.getElementById('ls-filter').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); lsFind(); } });
+  // Scan → added straight away; typing shows matches (Enter / tap adds one).
+  wireItemPicker('ls-filter', 'ls-suggest', rec => lsAdd(rec), { inventoryOnly: true });
   setTimeout(() => document.getElementById('ls-filter')?.focus(), 80);
 }
 function closeLooseSetup() { document.getElementById('loose-setup-modal')?.classList.remove('open'); }
@@ -8100,6 +8108,21 @@ function lsSuggest(packPrice) {
   const r = Number(document.getElementById('ls-round').value) || 1;
   return packPrice > 0 ? Math.ceil(packPrice / per / r) * r : '';
 }
+function lsRow(r) {
+  const pp = r.item?.hasDefaultSalesUnitPrice ? Number(r.item.defaultSalesUnitPrice) || 0 : 0;
+  const existing = (posCfg().units[r.key] || []).find(u => u.per);
+  return { key: r.key, name: r.item?.itemName || '', pack: pp, price: existing?.price ?? lsSuggest(pp), on: true, had: !!existing };
+}
+let _lsLast = null;
+function lsAdd(rec) {
+  const msg = document.getElementById('ls-msg');
+  const i = _ls.findIndex(x => x.key === rec.key);
+  if (i >= 0) { _ls[i].on = true; _ls.unshift(_ls.splice(i, 1)[0]); msg.textContent = `${rec.item?.itemName} is already in the list.`; }
+  else { _ls.unshift(lsRow(rec)); msg.textContent = `Added ${rec.item?.itemName} — ${_ls.length} item(s). Scan the next pack.`; }
+  _lsLast = rec.key;
+  lsRender();
+  document.getElementById('ls-filter')?.focus();
+}
 function lsFind() {
   const q = document.getElementById('ls-filter').value.trim().toLowerCase();
   if (!q) return;
@@ -8107,23 +8130,22 @@ function lsFind() {
   const found = state.items.filter(r => r.posType !== 'non-inventory' && words.every(w => ((r.item?.itemName || '') + ' ' + (r.item?.itemCode || '')).toLowerCase().includes(w))).slice(0, 300);
   for (const r of found) {
     if (_ls.some(x => x.key === r.key)) continue;
-    const pp = r.item?.hasDefaultSalesUnitPrice ? Number(r.item.defaultSalesUnitPrice) || 0 : 0;
-    const existing = (posCfg().units[r.key] || []).find(u => u.per);
-    _ls.push({ key: r.key, name: r.item?.itemName || '', pack: pp, price: existing?.price ?? lsSuggest(pp), on: true, had: !!existing });
+    _ls.push(lsRow(r));
   }
   document.getElementById('ls-msg').textContent = found.length ? `${found.length} item(s) found.` : 'No items found.';
+  const f = document.getElementById('ls-filter'); f.value = ''; document.getElementById('ls-suggest')?.classList.remove('open'); f.focus();
   lsRender();
 }
 function lsRecalc() { _ls.forEach(r => { if (!r.typed) r.price = lsSuggest(r.pack); }); lsRender(); }
 function lsRender() {
   const per = Number(document.getElementById('ls-per')?.value) || 20;
   const tb = document.getElementById('ls-body'); if (!tb) return;
-  tb.innerHTML = _ls.map((r, i) => `<tr>
+  tb.innerHTML = _ls.map((r, i) => `<tr class="${r.key === _lsLast ? 'ls-new' : ''}">
     <td><input type="checkbox" ${r.on ? 'checked' : ''} onchange="_ls[${i}].on=this.checked"></td>
     <td>${escapeHtml(r.name)}${r.had ? ' <span class="muted-note">(already set — will update)</span>' : ''}</td>
     <td>${fmt(r.pack)}</td><td>${per}</td>
     <td><input type="number" class="gate-input is-num" min="0" step="any" value="${r.price}" onchange="_ls[${i}].price=Number(this.value);_ls[${i}].typed=true"></td></tr>`).join('')
-    || `<tr><td colspan="5" class="muted-note">Type part of the names above and press Find.</td></tr>`;
+    || `<tr><td colspan="5" class="muted-note">Scan each pack (or type a name and press Enter). Each one is added here at once.</td></tr>`;
 }
 function lsSave() {
   const name = document.getElementById('ls-name').value.trim() || 'Single';

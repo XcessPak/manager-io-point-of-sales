@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v3.7** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
+**Current version: v3.7.1** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
 
 > 🍴 This is the **[XcessPak](https://github.com/XcessPak)** fork of the original [POS extension by ksl1816](https://github.com/ksl1816/manager-io-point-of-sales), maintained by Uzair Saeed.
 
@@ -111,7 +111,7 @@ Once installed inside Manager.io:
 
 ## 🚬 Packs, Loose Items & Stock Tools (v3.6)
 
-- **Sale units:** Manager keeps stock in one unit per item (e.g. **Pack**). In **⚙ Setup → Item Settings** add a smaller unit (**Single, 20 per Pack**, own price) or a bigger one (**Carton = 10 Packs**, optional barcode). Selling 3 Singles posts **0.15 Packs** at the price that matches the Singles' total. **🚬 Loose sale setup** adds Singles to many brands at once. Receive Stock also takes Packs / Cartons.
+- **Sale units:** Manager keeps stock in one unit per item (e.g. **Pack**). In **⚙ Setup → Item Settings** add a smaller unit (**Single, 20 per Pack**, own price) or a bigger one (**Carton = 10 Packs**, optional barcode). Selling 3 Singles posts **0.15 Packs** at the price that matches the Singles' total. **🚬 Loose sale setup** adds Singles to many brands at once — scan each pack (it's added instantly) or use *Add all matching*. Receive Stock also takes Packs / Cartons.
 - **Weighed / ask-price items** and **weighing-scale barcodes** (prefix, item-code digits, weight or price).
 - **★ Favourites** tab, **🏷 Price Check** (`?`), **📉 Low Stock** (minimum per item or a default; adds to Receive Stock), **🔖 Labels** (EAN-13 / Code 128) on a label printer (38×25 to 72×40 mm) or on **A4 sheets** — 21/24/40/65 per sheet, plain A4 with cut lines, or custom; *Start at label #* for part-used sheets.
 - **Customer balance** (from all their invoices, receipts, returns and adjustments) with a **credit-limit** warning.
