@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v3.6.2** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
+**Current version: v3.7** (tap the version badge or **🆕 What's New** in the app for the full version history) · the previous version is kept at [`/v2.5/`](https://xcesspak.github.io/manager-io-point-of-sales/v2.5/) and tagged `v2.5-backup`
 
 > 🍴 This is the **[XcessPak](https://github.com/XcessPak)** fork of the original [POS extension by ksl1816](https://github.com/ksl1816/manager-io-point-of-sales), maintained by Uzair Saeed.
 
@@ -98,6 +98,15 @@ Once installed inside Manager.io:
 11. Toggle 🌙/☀️ to switch between dark and light themes at any time
 
 ---
+
+## ⚡ Fast on Slow Internet / Offline (v3.7)
+
+- **Local copy:** items, customers, payment accounts, stock and last costs are kept in the till's browser (IndexedDB), per Manager business. The POS opens from it instantly and refreshes from Manager in the background (on open, every 20 minutes while idle, or **↻ Refresh**).
+- **Upload queue:** **Complete Sale** and **Pay** save the sales invoice and receipt(s) on the till (localStorage) and return at once; a background worker posts them to Manager in order (invoice first, then its receipts), retrying with back-off.
+- **No duplicates:** if a reply from Manager is lost (timeout), the item is looked up by its reference before it is sent again. References are unique per till.
+- **☁ status** in the top bar opens the queue (status, errors, Retry, Delete for unsent sales).
+- Only one tab uploads at a time (a short lease), including in ↗ New Tab mode. A queued sale only uploads to the business it was made in.
+- Register, History and Returns read Manager directly, so they show a sale once it has uploaded.
 
 ## 🚬 Packs, Loose Items & Stock Tools (v3.6)
 

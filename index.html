@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.6.2': 'versions/v3.6.2/', '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -598,6 +598,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .topbar .status-text{flex:1 1 120px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .app-brand .app-ver-badge{margin-left:2px}
 .more-wrap{position:relative}
+.sync-btn.sync-ok{color:var(--success);border-color:rgba(16,185,129,.35)}
+.sync-btn.sync-wait{color:#f59e0b;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.08)}
+.sync-btn.sync-bad{color:#fff;background:var(--danger);border-color:var(--danger)}
 .more-menu{display:none;position:fixed;right:8px;top:60px;z-index:400;flex-direction:column;gap:4px;min-width:210px;
   padding:8px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
 .more-menu.open{display:flex}
@@ -1568,9 +1571,9 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.6.2</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.7</span></div>
     </div>
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.6.2</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.7</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
   </div>
 
   <!-- TOP BAR (inside the header: one row) -->
@@ -1578,6 +1581,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     <button class="load-btn" id="load-btn" onclick="loadAllRecords()">Load Items &amp; Customers</button>
     <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
     <span class="status-text" id="status-text" title="">Press Load to fetch data from Manager</span>
+    <button class="debug-toggle sync-btn sync-ok" id="sync-btn" onclick="openSyncWindow()" title="Upload queue">☁ Synced</button>
     <button class="debug-toggle" id="register-badge-btn" onclick="toggleRegisterModal()" title="Open/close the day's cash register">🗄 Register</button>
     <button class="debug-toggle" onclick="toggleHistoryModal()" title="Browse previous sales invoices">🕘 History</button>
     <button class="debug-toggle" onclick="toggleReturnsSearchModal()" title="Search any invoice to record a return">↩ Returns</button>
@@ -1670,10 +1674,18 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.2</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
+
+      <h3>New in v3.7 — fast on slow internet</h3>
+      <ul>
+        <li>The POS opens straight away from a copy kept on this till and refreshes from Manager in the background (↻ Refresh does it on demand).</li>
+        <li><strong>Complete Sale</strong> and <strong>Pay</strong> are instant: they are saved on the till and uploaded to Manager in the background. The <strong>☁</strong> button in the top bar shows <em>Synced</em>, <em>⏳ uploading</em> or <em>⚠ problem</em>; tap it to see the queue, retry, or read the error.</li>
+        <li>If the internet is down, keep selling — everything uploads when it is back. Keep the POS open (or open it again later) so it can finish. Don't clear the browser's data while sales are waiting.</li>
+        <li>A sale appears in Register / History / Returns once uploaded; Apply Credit works after upload.</li>
+      </ul>
 
       <h3>New in v3.6 — packs &amp; loose, Till Helper, stock tools</h3>
       <ul>
@@ -1764,7 +1776,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.6.2</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -2042,8 +2054,15 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.6.2';
+const APP_VERSION = '3.7';
 const VERSION_HISTORY = [
+  { v: '3.7', date: '2026-12-02', title: 'Fast on slow internet (works offline)', changes: [
+    '<strong>Opens instantly</strong> from a copy of items, customers, accounts and stock kept on this till, then refreshes from Manager in the background (and every 20 minutes while idle). No need to press Load each time.',
+    '<strong>Complete Sale and Pay no longer wait for the internet</strong>: the sale and payment are saved on the till, the receipt prints at once, and they upload to Manager in the background — retrying until the internet is back.',
+    '<strong>☁ status button</strong> in the top bar: ☁ Synced · ⏳ uploading · ⚠ problem. Tap it for the upload queue, errors, Retry and Refresh.',
+    'No duplicates: anything that may already have reached Manager is looked up by its reference before being sent again. Sales waiting to upload stay deducted from stock.',
+    'Register, History, Returns and Apply Credit show a sale once it has uploaded.'
+  ]},
   { v: '3.6.2', date: '2026-12-02', title: 'Fits a 1600 × 900 screen', changes: [
     'Header and top bar are now <strong>one row</strong>; less-used buttons (Analysis, Setup, Touch, Open in New Tab, Shortcuts, User Guide, What\'s New, Light/Dark, Debug) are in <strong>☰ More</strong>.',
     'The sale screen fills the window exactly — <strong>no page scrolling</strong> at 1600 × 900 (full screen or browser window), in normal and Touch Mode; only a long cart list scrolls inside its box.',
@@ -2581,23 +2600,34 @@ function buildItemIndexes() {
   debugLog('ok', `Indexed ${items.length.toLocaleString()} items`);
 }
 
+let _lastRefs = [];
 function generateReference() {
   const d = new Date();
   const pad = n => String(n).padStart(2, '0');
-  return `POS-${pad(d.getFullYear()%100)}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  let ref = `POS-${pad(d.getFullYear()%100)}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  // Always unique (the upload queue finds sales in Manager by reference).
+  if (_lastRefs.includes(ref)) { let n = 2; while (_lastRefs.includes(ref + '-' + n)) n++; ref += '-' + n; }
+  _lastRefs = [..._lastRefs.slice(-20), ref];
+  return ref;
 }
 
 /* ══════════════════════════════════════════════════════
    Load
 ══════════════════════════════════════════════════════ */
-async function loadAllRecords() {
+let _loadingNow = false;
+async function loadAllRecords(opts) {
   const btn = document.getElementById('load-btn');
   const bar = document.getElementById('prog-bar');
   const status = document.getElementById('status-text');
   const app = document.getElementById('app');
+  // With data already on screen (this till's copy), refresh quietly behind the sale screen.
+  const background = !!(opts && opts.background) || state.items.length > 0;
+  if (_loadingNow) return;
+  _loadingNow = true;
+  const keepCustomer = state.selectedCustomer, keepRef = state.reference;
 
-  btn.disabled = true; btn.textContent = 'Loading…';
-  bar.style.width = '0%'; app.innerHTML = '';
+  btn.disabled = true; btn.textContent = background ? '↻ Refreshing…' : 'Loading…';
+  bar.style.width = '0%'; if (!background) app.innerHTML = '';
 
   try {
     status.textContent = 'Fetching items & customers…';
@@ -2638,16 +2668,17 @@ async function loadAllRecords() {
     state.items = [...items, ...nonInventoryItems]; state.customers = customers;
     // Inactive Cash & Bank accounts shouldn't be offered as a payment method.
     state.paymentAccounts = (paymentAccounts || []).filter(a => !a.item?.inactive);
-    getBusinessDetails().catch(() => {}); // don't block startup on this — used for business name/address on receipts
+    getBusinessDetails(true).then(bd => { if (bd && bd.name) { _bizConfirmed = true; syncKick(); } }).catch(() => {}); // business name/address for receipts; confirms which business
     status.textContent = `Indexing ${items.length.toLocaleString()} items…`;
     bar.style.width = '38%';
     await yieldToUI();
     buildItemIndexes();
 
     bar.style.width = '50%';
-    const { qtyMap, errors } = await computeQtyOwned(msg => { status.textContent = msg; });
-    state.qtyOwned = qtyMap;
+    const { qtyMap, errors } = await computeQtyOwned(msg => { status.textContent = (background ? '↻ ' : '') + msg; });
+    state.qtyOwned = applyPendingStock(qtyMap);    // sales still uploading are not in Manager yet
     bar.style.width = '100%';
+    if (!bizKey()) { const bd = await getBusinessDetails(true).catch(() => null); if (bd?.name) _bizConfirmed = true; _bizKey = 'biz:' + (bd?.name || '?'); }
 
     const ownedCount = Object.keys(qtyMap).length;
     if (errors.length) {
@@ -2655,14 +2686,18 @@ async function loadAllRecords() {
     } else {
       status.textContent = `✓ ${items.length.toLocaleString()} items · ${customers.length.toLocaleString()} customers · stock for ${ownedCount.toLocaleString()}`;
     }
-    btn.textContent = '↻ Reload'; btn.disabled = false;
+    btn.textContent = '↻ Refresh'; btn.disabled = false;
+    if (background) status.textContent += ' · up to date ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     const def = getDefaultCustomer();
-    if (def) state.selectedCustomer = { key: def.key, name: def.item?.name || 'POS', code: def.item?.code || '999' };
-    state.reference = generateReference();
+    if (background && keepCustomer && state.customers.some(c => c.key === keepCustomer.key)) state.selectedCustomer = keepCustomer;
+    else if (def) state.selectedCustomer = { key: def.key, name: def.item?.name || 'POS', code: def.item?.code || '999' };
+    state.reference = background && keepRef ? keepRef : generateReference();
 
-    render();
+    if (background && document.querySelector('.pos-grid')) applyFreshDataQuietly(); else render();
     updateLowStockBadge();
+    saveDataCache();
+    syncKick();
     findMobileCustomField(true); // background: enables search by mobile number
 
     if (errors.length) {
@@ -2672,9 +2707,16 @@ async function loadAllRecords() {
       app.insertBefore(banner, app.firstChild);
     }
   } catch (err) {
-    status.textContent = '⚠ ' + err.message;
-    btn.textContent = '↻ Retry'; btn.disabled = false;
-    app.innerHTML = `<div class="error-box">⚠ ${err.message}<br><small>Make sure this extension is running inside Manager.io</small></div>`;
+    if (background && document.querySelector('.pos-grid')) {
+      status.textContent = '⚠ Could not refresh from Manager (' + err.message + ') — using this till\'s copy';
+      btn.textContent = '↻ Refresh'; btn.disabled = false;
+    } else {
+      status.textContent = '⚠ ' + err.message;
+      btn.textContent = '↻ Retry'; btn.disabled = false;
+      app.innerHTML = `<div class="error-box">⚠ ${err.message}<br><small>Make sure this extension is running inside Manager.io</small></div>`;
+    }
+  } finally {
+    _loadingNow = false;
   }
 }
 
@@ -2783,6 +2825,7 @@ async function getBusinessDetails(force) {
   } catch (e) {
     debugLog('fail', 'Could not fetch business details: ' + e.message);
     state.businessDetails = state.businessDetails || {};
+    if (force) return null;          // a forced check must not pass off the old copy as fresh
   }
   return state.businessDetails;
 }
@@ -4610,10 +4653,12 @@ async function submitSale() {
       }
     };
 
-    debugLog('info', 'Submitting invoice…');
-    const result = await apiCall('POST', '/api4/sales-invoice', payload);
-    debugLog('ok', 'Invoice saved: ' + result);
-    toast(`✓ Sale saved · ${reference}`, 'success');
+    // Saved on this till first; uploaded to Manager in the background (upload queue).
+    const job = enqueueSale(payload.value, customer, reference,
+                            postedLines.map(p => ({ item: lineItemKey(p.l), qty: p.postQty })), cartTotal());
+    const result = null;
+    debugLog('ok', 'Sale queued for upload: ' + reference);
+    toast(`✓ Sale saved · ${reference} · uploading to Manager`, 'success');
 
     // If the invoice was posted against the generic default POS/walk-in
     // customer account, show the walk-in name typed at checkout on the
@@ -4632,6 +4677,7 @@ async function submitSale() {
     state.lastSubmittedSale = {
       reference, issueDate,
       invoiceKey: result,
+      pendingId: job.id,
       customerKey: customer.key,
       customerName: displayCustomerName,
       customerCode: customer.code || '',
@@ -4728,9 +4774,10 @@ function updateRecordPaymentButton() {
       note.style.display = 'block';
       note.textContent = sale.paymentReceiptKey === 'covered-by-credit'
         ? 'This invoice was fully settled by applied credit — no separate payment was needed.'
+        : sale.paymentReceiptKey === 'queued' ? 'Payment saved on this till — it uploads to Manager with the invoice (see ☁ in the top bar).'
         : 'Payment has been recorded against this invoice in Manager.';
     }
-  } else if (!sale.invoiceKey) {
+  } else if (!sale.invoiceKey && !sale.pendingId) {
     btn.disabled = true;
     btn.textContent = '💰 Split / Advanced';
     if (note) { note.style.display = 'none'; }
@@ -5069,47 +5116,23 @@ async function submitCheckoutPayments() {
 // Shared by the Split/Advanced panel and Quick Pay: posts one Manager
 // Receipt per row against the sale's invoice. Returns { posted, failed }.
 async function postSalePayments(sale, rows, receiptDate, resultEl, remaining) {
-  resultEl.textContent = 'Posting…';
-  const arAccount = await resolveARAccountForCustomer(sale.customerKey);
-  if (!arAccount) {
-    resultEl.textContent = 'Could not resolve the Accounts Receivable account — nothing was posted. Record this receipt manually in Manager.';
-    return { posted: 0, failed: rows.length };
-  }
+  resultEl.textContent = 'Saving…';
 
   let posted = 0, failed = 0, postedTotal = 0, cashTendered = 0, changeGiven = 0;
+  // Payments are saved on this till and uploaded with (after) the sale's invoice.
+  const queued = [];
   for (let i = 0; i < rows.length; i++) {
     const l = rows[i];
-    // Not gated on Manager's isCashAccount flag — see note above. If the
-    // cashier typed a Tendered amount, respect it regardless of how that
-    // account happens to be flagged in this business's Chart of Accounts.
     const lineChange = (l.tendered > l.amount) ? (l.tendered - l.amount) : 0;
-    // Persist the cash-handling detail on the Receipt itself (Manager's
-    // Description field). Manager has no native "change given" concept, so
-    // this plain-text record is the durable place to keep tendered/change —
-    // it survives regardless of custom-field setup and never breaks.
     const parts = [`POS ${sale.reference}`, `Applied ${fmt(l.amount)}`];
     if (l.tendered > 0) parts.push(`Tendered ${fmt(l.tendered)}`, `Change ${fmt(lineChange)}`);
     if (l.note) parts.push(l.note);
-    const description = parts.join(' · ');
-    try {
-      const payload = { value: {
-        date: receiptDate + 'T00:00:00',
-        reference: rows.length > 1 ? `${sale.reference}-P${i + 1}` : sale.reference,
-        description,
-        paidBy: 1, // Customer
-        customer: sale.customerKey,
-        receivedIn: l.account,
-        lines: [{ account: arAccount, accountsReceivableCustomer: sale.customerKey, accountsReceivableSalesInvoice: sale.invoiceKey, amount: l.amount }]
-      }};
-      const key = await postReceiptSafe(payload);
-      posted++; postedTotal += l.amount;
-      if (l.tendered > 0) { cashTendered += l.tendered; changeGiven += lineChange; }
-      if (posted === 1) sale.paymentReceiptKey = key; // keep at least one real key on the sale record
-    } catch (e) {
-      failed++;
-      debugLog('fail', 'Checkout payment line failed: ' + e.message);
-    }
+    queued.push({ account: l.account, amount: round2(l.amount), date: receiptDate, description: parts.join(' · ') });
+    posted++; postedTotal += l.amount;
+    if (l.tendered > 0) { cashTendered += l.tendered; changeGiven += lineChange; }
   }
+  if (queued.length) enqueuePayments(sale, queued);
+  if (posted && !sale.paymentReceiptKey) sale.paymentReceiptKey = 'queued';
 
   // Record the cash-handling summary on the sale so the receipt/bill can show
   // TENDERED PAYMENT and CHANGE (accumulates if Post is used more than once).
@@ -5126,8 +5149,8 @@ async function postSalePayments(sale, rows, receiptDate, resultEl, remaining) {
   if (failed) {
     resultEl.textContent = `${posted} of ${rows.length} payment line(s) posted (${fmt(postedTotal)}). ${failed} failed — check amounts and try again for the rest.`;
   } else {
-    resultEl.textContent = `✓ ${posted} payment line(s) posted, ${fmt(postedTotal)} total.`;
-    toast('✓ Payment recorded in Manager — please verify it looks right', 'success');
+    resultEl.textContent = `✓ ${posted} payment line(s) saved, ${fmt(postedTotal)} total — uploading to Manager.`;
+    toast('✓ Payment saved — uploading to Manager in the background', 'success');
     if (postedTotal + 0.01 >= remaining) sale.paymentReceiptKey = sale.paymentReceiptKey || 'covered'; // fully paid
   }
   updateRecordPaymentButton();
@@ -5167,7 +5190,7 @@ function showQuickPay() {
   const layout = document.getElementById('receipt-layout');
   const content = document.getElementById('receipt-modal-content');
   const due = qpDue(sale);
-  const canPay = sale && sale.invoiceKey && !sale.paymentReceiptKey && due > 0.004 && (state.paymentAccounts || []).length;
+  const canPay = sale && (sale.invoiceKey || sale.pendingId) && !sale.paymentReceiptKey && due > 0.004 && (state.paymentAccounts || []).length;
   const showPanel = !!(sale && (canPay || sale.quickPayDone));
   panel.style.display = showPanel ? '' : 'none';
   layout.classList.toggle('with-pay', showPanel);
@@ -5331,6 +5354,7 @@ async function findCustomerCreditInvoices(customerKey, excludeKey) {
 
 async function openApplyCreditToSaleModal() {
   const sale = state.lastSubmittedSale;
+  if (sale && !sale.invoiceKey && sale.pendingId) { toast('This sale is still uploading to Manager — Apply Credit is available once it is uploaded (☁ in the top bar).', 'info'); return; }
   if (!sale || !sale.invoiceKey) { toast('No current sale to apply credit to.', 'error'); return; }
   if (sale.paymentReceiptKey) { toast('This invoice is already settled.', 'error'); return; }
 
@@ -9066,6 +9090,355 @@ async function helperForget() {
   const h = helperCfg(); h.token = ''; savePosCfg();
   toast('Pairing removed on this till', 'info'); renderHelperSetup();
 }
+</script>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   OFFLINE-FIRST: local copy + upload queue
+   1. A copy of items, customers, accounts and stock is kept on this till
+      (IndexedDB). The POS opens from it instantly and refreshes from
+      Manager in the background.
+   2. Sales and payments are saved to an upload queue on this till and the
+      receipt is ready at once; a background worker posts them to Manager,
+      retrying until the internet is back. Before re-sending anything that
+      may already have reached Manager it looks it up by reference, so
+      nothing is posted twice.
+══════════════════════════════════════════════════════ */
+const OUTBOX_KEY = 'pos.outbox.v1';
+const SYNC_LEASE_KEY = 'pos.syncLease';
+const SYNC_ID = Math.random().toString(36).slice(2);
+let _bizKey = null;          // which Manager business this till is talking to
+state.cacheInfo = null;      // { savedAt, key }
+
+function bizKey() {
+  const ep = window.managerAppContext && window.managerAppContext.apiEndpoint;
+  if (ep) return 'ep:' + ep;
+  return _bizKey;
+}
+/* The business is "confirmed" once Manager itself told us which one it is this session. */
+let _bizConfirmed = false;
+function currentBiz() { return { ep: (window.managerAppContext && window.managerAppContext.apiEndpoint) || null, name: _bizConfirmed ? (state.businessDetails?.name || null) : null }; }
+function jobMatches(j) {
+  const c = currentBiz();
+  if (j.ep && c.ep) return j.ep === c.ep;
+  if (j.bizName && c.name) return j.bizName === c.name;
+  return false;
+}
+
+/* ── IndexedDB key/value ─────────────────────────────── */
+let _idb = null;
+function idb() {
+  if (_idb) return _idb;
+  _idb = new Promise((res, rej) => {
+    const r = indexedDB.open('pos-cache', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return _idb;
+}
+async function idbGet(k) {
+  const db = await idb();
+  return new Promise((res, rej) => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); });
+}
+async function idbSet(k, v) {
+  const db = await idb();
+  return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); });
+}
+
+/* ── Local copy of Manager data ──────────────────────── */
+async function saveDataCache() {
+  const key = bizKey(); if (!key) return;
+  try {
+    await idbSet('data:' + key, {
+      savedAt: Date.now(), items: state.items, customers: state.customers, paymentAccounts: state.paymentAccounts,
+      qtyOwned: { ...state.qtyOwned }, lastCost: { ...state.lastCost }, purchasePriceField: state.purchasePriceField,
+      businessDetails: state.businessDetails, suppliers: state.suppliers || null, arDefault: cachedDefaultARAccount ?? null,
+    });
+    await idbSet('lastKey', key);
+    state.cacheInfo = { savedAt: Date.now(), key };
+  } catch (e) { debugLog('fail', 'Could not save the local copy: ' + e.message); }
+}
+/* Stock in Manager does not yet include sales still waiting in the queue. */
+function applyPendingStock(qtyMap) {
+  for (const j of loadOutbox()) {
+    if (j.invoiceKey || !(jobMatches(j) || (!j.ep && !j.bizName) || j.bizKey === bizKey())) continue;
+    for (const l of j.lines || []) if (l.item && l.item in qtyMap) qtyMap[l.item] -= Number(l.qty) || 0;
+  }
+  return qtyMap;
+}
+async function bootFromCache() {
+  if (state.items.length) return;                          // already loaded
+  // Which business: Manager's context if it says; else the business this till used last
+  // (checked against Manager in the background — a different business reloads fresh data).
+  let key = bizKey();
+  let unconfirmed = false;
+  if (!key) { try { key = await idbGet('lastKey'); } catch {} if (key) { _bizKey = key; unconfirmed = key.startsWith('biz:'); } }
+  if (!key) { loadAllRecords(); return; }
+  let c = null;
+  try { c = await idbGet('data:' + key); } catch {}
+  if (!c || !c.items || !c.items.length) { loadAllRecords(); return; }
+  state.items = c.items; state.customers = c.customers || []; state.paymentAccounts = c.paymentAccounts || [];
+  state.qtyOwned = applyPendingStock(Object.assign(Object.create(null), c.qtyOwned || {}));
+  state.lastCost = Object.assign(Object.create(null), c.lastCost || {});
+  if (c.purchasePriceField) state.purchasePriceField = c.purchasePriceField;
+  if (c.businessDetails && !state.businessDetails) state.businessDetails = c.businessDetails;
+  if (c.suppliers) state.suppliers = c.suppliers;
+  if (c.arDefault) cachedDefaultARAccount = c.arDefault;
+  state.cacheInfo = { savedAt: c.savedAt, key };
+  buildItemIndexes();
+  const def = getDefaultCustomer();
+  if (def) state.selectedCustomer = { key: def.key, name: def.item?.name || 'POS', code: def.item?.code || '999' };
+  state.reference = generateReference();
+  render();
+  updateLowStockBadge();
+  const status = document.getElementById('status-text');
+  if (status) status.textContent = `⚡ Ready (this till's copy from ${new Date(c.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}) · refreshing from Manager…`;
+  const btn = document.getElementById('load-btn'); if (btn) btn.textContent = '↻ Refresh';
+  if (unconfirmed) {
+    apiCall('GET', '/api4/business-details').then(bd => {
+      if (bd && bd.name) _bizConfirmed = true;
+      if (!bd || !bd.name || 'biz:' + bd.name === key) { if (bd) state.businessDetails = bd; return; }
+      // Another business than last time: drop the copy and load this one.
+      debugLog('info', 'Different business than this till\'s copy — loading fresh');
+      _bizKey = 'biz:' + bd.name; state.businessDetails = bd;
+      state.items = []; state.cart = []; loadAllRecords();
+    }).catch(() => {});
+  }
+  syncKick();
+  setTimeout(() => loadAllRecords({ background: true }), 300);
+}
+/* Fresh data arrived while the sale screen is in use: update without disturbing the cashier. */
+function applyFreshDataQuietly() {
+  buildItemIndexes();
+  const busy = state.cart.length || topOpenModal() || (document.getElementById('barcode')?.value || '').trim();
+  if (!busy) { const keepCust = state.selectedCustomer; render(); if (keepCust) { state.selectedCustomer = keepCust; renderCustomerField(); } return; }
+  for (const l of state.cart) {
+    const ik = lineItemKey(l);
+    l.qtyOwned = state.qtyOwned && ik in state.qtyOwned ? state.qtyOwned[ik] : null;
+    updateCartRowDOM(l, false);
+  }
+  refreshQuickAdd();
+}
+setInterval(() => {   // refresh quietly every 20 minutes while the till is idle
+  if (state.items.length && !state.cart.length && !topOpenModal() && !_loadingNow) loadAllRecords({ background: true });
+}, 20 * 60 * 1000);
+
+/* ── Upload queue ────────────────────────────────────── */
+function loadOutbox() { try { return JSON.parse(cfgStore().getItem(OUTBOX_KEY) || '[]'); } catch { return []; } }
+function saveOutbox(list) {
+  // keep every unfinished job, and the last 40 finished ones for the record
+  const open = list.filter(j => j.status !== 'done'), done = list.filter(j => j.status === 'done').slice(-40);
+  try { cfgStore().setItem(OUTBOX_KEY, JSON.stringify([...open, ...done].sort((a, b) => a.created - b.created))); }
+  catch (e) { toast('Could not save the upload queue on this till: ' + e.message, 'error'); }
+  setTimeout(updateSyncBadge, 0);
+}
+function updateJob(id, fn) {
+  const list = loadOutbox(); const j = list.find(x => x.id === id);
+  if (!j) return null; fn(j); saveOutbox(list); return j;
+}
+function enqueueSale(value, customer, reference, lines, total) {
+  const job = {
+    id: 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: 'sale', created: Date.now(), bizKey: bizKey(),
+    ep: currentBiz().ep, bizName: state.businessDetails?.name || null,
+    reference, customerKey: customer.key, customerName: customer.name || '', total: round2(total),
+    payload: value, lines: lines.map(l => ({ item: l.item, qty: l.qty })), invoiceKey: null,
+    payments: [], status: 'pending', attempts: 0, nextTry: 0, lastError: '',
+  };
+  const list = loadOutbox(); list.push(job); saveOutbox(list);
+  syncKick();
+  return job;
+}
+/* Payments for a sale join its queue entry; posted once the invoice is in Manager. */
+function enqueuePayments(sale, rows) {
+  let list = loadOutbox();
+  let job = list.find(j => j.id === sale.pendingId);
+  if (!job) {             // older sale already in Manager: a queue entry just for its payments
+    job = { id: 'S' + Date.now().toString(36), type: 'sale', created: Date.now(), bizKey: bizKey(), ep: currentBiz().ep, bizName: state.businessDetails?.name || null, reference: sale.reference,
+            customerKey: sale.customerKey, customerName: sale.customerName || '', total: sale.total, payload: null, lines: [],
+            invoiceKey: sale.invoiceKey, payments: [], status: 'pending', attempts: 0, nextTry: 0, lastError: '' };
+    list.push(job); sale.pendingId = job.id;
+  }
+  const already = job.payments.length;
+  rows.forEach((r, i) => job.payments.push({ ...r, id: job.id + 'P' + (already + i + 1),
+    reference: (already + rows.length) > 1 ? `${sale.reference}-P${already + i + 1}` : sale.reference, receiptKey: null }));
+  job.status = 'pending'; job.nextTry = 0;
+  saveOutbox(list);
+  syncKick();
+}
+function outboxCounts() {
+  const mine = loadOutbox().filter(j => jobMatches(j) || j.bizKey === bizKey() || !bizKey());
+  const open = mine.filter(j => j.status !== 'done');
+  return { waiting: open.length, problems: open.filter(j => j.status === 'problem').length, all: mine };
+}
+
+/* ── Background worker (one per till, even with a pop-out tab) ── */
+function haveLease() {
+  try {
+    const st = cfgStore(), now = Date.now();
+    const l = JSON.parse(st.getItem(SYNC_LEASE_KEY) || 'null');
+    if (l && l.owner !== SYNC_ID && l.until > now) return false;
+    st.setItem(SYNC_LEASE_KEY, JSON.stringify({ owner: SYNC_ID, until: now + 15000 }));
+    return JSON.parse(st.getItem(SYNC_LEASE_KEY)).owner === SYNC_ID;
+  } catch { return true; }
+}
+let _syncing = false, _syncTimer = null;
+function syncKick() { clearTimeout(_syncTimer); _syncTimer = setTimeout(syncTick, 150); }
+setInterval(syncTick, 5000);
+window.addEventListener('online', syncKick);
+async function syncTick() {
+  updateSyncBadge();
+  if (_syncing || !(currentBiz().ep || currentBiz().name) || !haveLease()) return;   // wait until Manager confirms the business
+  // In the Manager page while a pop-out tab is open, the tab does the uploading.
+  if (typeof posPopout !== 'undefined' && posPopout && !posPopout.closed && !POS_POPOUT) return;
+  _syncing = true;
+  try {
+    const now = Date.now();
+    for (const j of loadOutbox()) {
+      if (j.status === 'done' || (j.nextTry || 0) > now) continue;
+      if (!j.ep && !j.bizName) { updateJob(j.id, x => { x.ep = currentBiz().ep; x.bizName = currentBiz().name; }); }   // made before the business was known
+      else if (!jobMatches(j)) continue;                                                                               // another business's sale
+      await processJob(j.id);
+      haveLease();
+    }
+  } finally { _syncing = false; updateSyncBadge(); }
+}
+function isTimeoutErr(e) { return /timeout|timed out|disconnected/i.test(String(e && e.message)); }
+function jobFailed(id, e, what) {
+  updateJob(id, j => {
+    j.attempts = (j.attempts || 0) + 1;
+    j.lastError = `${what}: ${e.message}`;
+    j.nextTry = Date.now() + Math.min(120000, 5000 * Math.pow(2, Math.min(j.attempts, 5)));
+    if (j.attempts >= 3) j.status = 'problem';
+  });
+  debugLog('fail', `Upload ${what} failed: ${e.message}`);
+}
+async function findByReference(endpoint, ref) {
+  const list = await getBatchEndpoint(endpoint);
+  const hit = list.find(r => (r.item?.reference || r.reference) === ref);
+  return hit ? hit.key : null;
+}
+async function processJob(id) {
+  let j = loadOutbox().find(x => x.id === id); if (!j) return;
+  // 1. the sales invoice
+  if (!j.invoiceKey) {
+    if (j.uncertainInvoice) {
+      try { const k = await findByReference('/api4/sales-invoice-batch', j.reference); if (k) j = updateJob(id, x => { x.invoiceKey = k; x.uncertainInvoice = false; }); }
+      catch (e) { jobFailed(id, e, 'checking the invoice'); return; }
+    }
+    if (!j.invoiceKey) {
+      try {
+        const r = await apiCall('POST', '/api4/sales-invoice', { value: j.payload });
+        const key = Array.isArray(r) ? r[0] : r;
+        if (!key || typeof key !== 'string') throw new Error('Manager did not return the invoice key');
+        j = updateJob(id, x => { x.invoiceKey = key; x.uncertainInvoice = false; x.attempts = 0; x.lastError = ''; x.uploadedAt = Date.now(); });
+      } catch (e) {
+        if (isTimeoutErr(e)) updateJob(id, x => { x.uncertainInvoice = true; });
+        jobFailed(id, e, 'invoice'); return;
+      }
+    }
+    onInvoiceUploaded(j);
+  }
+  // 2. its payments
+  for (const p of j.payments) {
+    if (p.receiptKey) continue;
+    let ar;
+    try { ar = await resolveARAccountForCustomer(j.customerKey); } catch {}
+    if (!ar) { jobFailed(id, new Error('could not find the Accounts Receivable account'), 'payment'); return; }
+    try {
+      if (p.uncertain) {
+        const k = await findByReference('/api4/receipt-batch', p.reference);
+        if (k) { j = updateJob(id, x => { const q = x.payments.find(y => y.id === p.id); q.receiptKey = k; q.uncertain = false; }); continue; }
+      }
+      const payload = { value: {
+        date: (p.date || todayISO()) + 'T00:00:00', reference: p.reference, description: p.description || null,
+        paidBy: 1, customer: j.customerKey, receivedIn: p.account,
+        lines: [{ account: ar, accountsReceivableCustomer: j.customerKey, accountsReceivableSalesInvoice: j.invoiceKey, amount: p.amount }] } };
+      // Not postReceiptSafe(): after a timeout it would post again at once (duplicate risk).
+      let key;
+      try { key = await apiCall('POST', '/api4/receipt', payload); }
+      catch (e1) {
+        if (isTimeoutErr(e1) || !payload.value.description) throw e1;
+        const { description, ...rest } = payload.value;            // Manager rejected it: try once without the description
+        key = await apiCall('POST', '/api4/receipt', { value: rest });
+      }
+      j = updateJob(id, x => { const q = x.payments.find(y => y.id === p.id); q.receiptKey = key || 'posted'; q.uncertain = false; x.attempts = 0; x.lastError = ''; });
+    } catch (e) {
+      if (isTimeoutErr(e)) updateJob(id, x => { const q = x.payments.find(y => y.id === p.id); if (q) q.uncertain = true; });
+      jobFailed(id, e, 'payment ' + fmt(p.amount)); return;
+    }
+  }
+  updateJob(id, x => { if (x.invoiceKey && x.payments.every(p => p.receiptKey)) { x.status = 'done'; x.doneAt = Date.now(); } });
+  state.dayRegisterData = null; state.historyData = null;
+}
+function onInvoiceUploaded(j) {
+  const sale = state.lastSubmittedSale;
+  if (sale && sale.pendingId === j.id) { sale.invoiceKey = j.invoiceKey; try { updateRecordPaymentButton(); } catch {} }
+}
+
+/* ── Status button + window ───────────────────────────── */
+function updateSyncBadge() {
+  const b = document.getElementById('sync-btn'); if (!b) return;
+  const { waiting, problems } = outboxCounts();
+  const off = navigator.onLine === false;
+  b.classList.toggle('sync-ok', !waiting); b.classList.toggle('sync-wait', waiting > 0 && !problems); b.classList.toggle('sync-bad', problems > 0);
+  b.textContent = problems ? `⚠ ${problems} not uploaded` : waiting ? `${off ? '📴' : '⏳'} ${waiting} uploading` : '☁ Synced';
+  b.title = waiting ? `${waiting} sale(s) saved on this till and waiting to upload to Manager` : 'Everything is uploaded to Manager';
+  const w = document.getElementById('sync-modal'); if (w && w.classList.contains('open')) renderSyncWindow();
+}
+function openSyncWindow() {
+  ensureModal('sync-modal', '☁ Upload Queue', 'closeSyncWindow', 860);
+  openModalEl('sync-modal'); renderSyncWindow();
+}
+function closeSyncWindow() { document.getElementById('sync-modal')?.classList.remove('open'); }
+function renderSyncWindow() {
+  const body = document.querySelector('#sync-modal .modal-body-x'); if (!body) return;
+  const { waiting, problems, all } = outboxCounts();
+  const rows = [...all].reverse().slice(0, 60).map(j => {
+    const pays = j.payments.length ? `${j.payments.filter(p => p.receiptKey).length}/${j.payments.length} payment(s)` : 'no payment';
+    const st = j.status === 'done' ? '<span style="color:var(--success)">✓ uploaded</span>'
+             : j.status === 'problem' ? '<span style="color:var(--danger)">⚠ problem</span>' : '<span style="color:var(--warn)">⏳ waiting</span>';
+    return `<tr><td>${escapeHtml(j.reference || '')}<div class="muted-note">${new Date(j.created).toLocaleString()}</div></td>
+      <td>${escapeHtml(j.customerName || '')}</td><td style="text-align:right">${fmt(j.total)}</td>
+      <td>${j.invoiceKey ? 'invoice ✓' : 'invoice …'} · ${pays}</td><td>${st}${j.lastError && j.status !== 'done' ? `<div class="muted-note" style="color:var(--danger)">${escapeHtml(j.lastError)}</div>` : ''}</td>
+      <td>${j.status !== 'done' ? `<button class="debug-toggle" onclick="syncRetry('${j.id}')">Retry</button>${!j.invoiceKey ? ` <button class="debug-toggle" onclick="syncDelete('${j.id}')">Delete</button>` : ''}` : ''}</td></tr>`;
+  }).join('');
+  const ci = state.cacheInfo;
+  body.innerHTML = `
+    <div class="guide-note"><p>Sales and payments are saved on this till first, so the till never waits for the internet. They upload to Manager in the background and retry automatically.
+      ${waiting ? `<b>${waiting}</b> waiting${problems ? `, <b style="color:var(--danger)">${problems}</b> with a problem` : ''}. Keep this POS open (in any tab) until they finish — or they continue next time it opens.` : 'Everything is uploaded.'}
+      Register, History and Returns show a sale once it is uploaded.</p></div>
+    <div style="max-height:52vh;overflow:auto"><table class="is-units"><thead><tr><th>Reference</th><th>Customer</th><th style="text-align:right">Total</th><th>Uploaded</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="6" class="muted-note" style="padding:14px">No sales yet.</td></tr>'}</tbody></table></div>
+    <div class="muted-note" style="margin-top:8px">Items, customers and stock: ${ci ? 'copy on this till from ' + new Date(ci.savedAt).toLocaleString() : 'no copy on this till yet'}.</div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeSyncWindow()">Close</button>
+      <button class="btn btn-secondary" style="flex:1" onclick="closeSyncWindow();loadAllRecords({ background: true })">↻ Refresh items &amp; stock now</button>
+      <button class="btn btn-primary" style="flex:1" onclick="syncRetry()">⟳ Upload now</button></div>`;
+}
+function syncRetry(id) {
+  const list = loadOutbox();
+  for (const j of list) if ((!id || j.id === id) && j.status !== 'done') { j.nextTry = 0; if (j.status === 'problem') j.status = 'pending'; }
+  saveOutbox(list); syncKick(); toast('Uploading…', 'info');
+}
+async function syncDelete(id) {
+  const j = loadOutbox().find(x => x.id === id); if (!j) return;
+  if (!(await posConfirm(`Delete sale ${j.reference} (${fmt(j.total)}) from the upload queue? It will NOT be recorded in Manager. Only do this if it was entered in Manager another way.`, { title: 'Delete unsent sale', ok: 'Delete', danger: true }))) return;
+  saveOutbox(loadOutbox().filter(x => x.id !== id));
+  for (const l of j.lines || []) if (state.qtyOwned && l.item in state.qtyOwned) state.qtyOwned[l.item] += Number(l.qty) || 0;
+  renderSyncWindow(); updateSyncBadge();
+}
+function releaseLease() {
+  try { const st = cfgStore(), l = JSON.parse(st.getItem(SYNC_LEASE_KEY) || 'null'); if (l && l.owner === SYNC_ID) st.removeItem(SYNC_LEASE_KEY); } catch {}
+}
+window.addEventListener('pagehide', releaseLease);
+window.addEventListener('beforeunload', e => {
+  if (outboxCounts().waiting) { e.preventDefault(); e.returnValue = 'Some sales are still uploading to Manager.'; }
+});
+document.addEventListener('DOMContentLoaded', updateSyncBadge);
+setTimeout(updateSyncBadge, 500);
+// Open from this till's copy as soon as the page is ready (after Manager's context arrives).
+setTimeout(() => { if (typeof isEmbeddedInManager !== 'undefined' && !isEmbeddedInManager && !(typeof POS_POPOUT !== 'undefined' && POS_POPOUT)) return; bootFromCache(); }, 500);
 </script>
 
 </body>
