@@ -102,6 +102,7 @@ Once installed inside Manager.io:
 ## ⚡ Fast on Slow Internet / Offline (v3.7)
 
 - **Local copy:** items, customers, payment accounts, stock and last costs are kept in the till's browser (IndexedDB), per Manager business. The POS opens from it instantly and refreshes from Manager in the background (on open, every 20 minutes while idle, or **↻ Refresh**).
+- **Manager edits appear automatically:** a light check of items, prices, customers and accounts runs every 90 s while the POS is visible and whenever you return to it; stock is recounted every 10 minutes while idle.
 - **Upload queue:** **Complete Sale** and **Pay** save the sales invoice and receipt(s) on the till (localStorage) and return at once; a background worker posts them to Manager in order (invoice first, then its receipts), retrying with back-off.
 - **No duplicates:** if a reply from Manager is lost (timeout), the item is looked up by its reference before it is sent again. References are unique per till.
 - **☁ status** in the top bar opens the queue (status, errors, Retry, Delete for unsent sales).

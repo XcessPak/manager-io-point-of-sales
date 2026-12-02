@@ -1685,6 +1685,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
         <li><strong>Complete Sale</strong> and <strong>Pay</strong> are instant: they are saved on the till and uploaded to Manager in the background. The <strong>☁</strong> button in the top bar shows <em>Synced</em>, <em>⏳ uploading</em> or <em>⚠ problem</em>; tap it to see the queue, retry, or read the error.</li>
         <li>If the internet is down, keep selling — everything uploads when it is back. Keep the POS open (or open it again later) so it can finish. Don't clear the browser's data while sales are waiting.</li>
         <li>A sale appears in Register / History / Returns once uploaded; Apply Credit works after upload.</li>
+        <li>Edits made in Manager (prices, new items, customers, accounts) appear within 90 seconds, or straight away when you switch back to the POS. A sale already in the cart keeps its prices.</li>
       </ul>
 
       <h3>New in v3.6 — packs &amp; loose, Till Helper, stock tools</h3>
@@ -2061,7 +2062,8 @@ const VERSION_HISTORY = [
     '<strong>Complete Sale and Pay no longer wait for the internet</strong>: the sale and payment are saved on the till, the receipt prints at once, and they upload to Manager in the background — retrying until the internet is back.',
     '<strong>☁ status button</strong> in the top bar: ☁ Synced · ⏳ uploading · ⚠ problem. Tap it for the upload queue, errors, Retry and Refresh.',
     'No duplicates: anything that may already have reached Manager is looked up by its reference before being sent again. Sales waiting to upload stay deducted from stock.',
-    'Register, History, Returns and Apply Credit show a sale once it has uploaded.'
+    'Register, History, Returns and Apply Credit show a sale once it has uploaded.',
+    '<strong>Changes made in Manager show up by themselves</strong>: prices, new items, customers and accounts are checked every 90 seconds and as soon as you come back to the POS; stock is recounted every 10 minutes while idle (or after 3+ minutes away).'
   ]},
   { v: '3.6.2', date: '2026-12-02', title: 'Fits a 1600 × 900 screen', changes: [
     'Header and top bar are now <strong>one row</strong>; less-used buttons (Analysis, Setup, Touch, Open in New Tab, Shortcuts, User Guide, What\'s New, Light/Dark, Debug) are in <strong>☰ More</strong>.',
@@ -2698,6 +2700,7 @@ async function loadAllRecords(opts) {
     updateLowStockBadge();
     saveDataCache();
     syncKick();
+    _lastFull = _lastLight = Date.now();
     findMobileCustomField(true); // background: enables search by mobile number
 
     if (errors.length) {
@@ -9220,9 +9223,77 @@ function applyFreshDataQuietly() {
   }
   refreshQuickAdd();
 }
-setInterval(() => {   // refresh quietly every 20 minutes while the till is idle
-  if (state.items.length && !state.cart.length && !topOpenModal() && !_loadingNow) loadAllRecords({ background: true });
-}, 20 * 60 * 1000);
+/* ── Keep up with changes made in Manager ─────────────────
+   Light check (items, prices, customers, payment accounts) every 90 s while
+   the POS is on screen and when you come back to it; full refresh with
+   stock every 10 minutes while idle, or on return after 3+ minutes away. */
+let _lastFull = Date.now(), _lastLight = Date.now(), _hiddenAt = 0, _lightBusy = false;
+function catalogSig(list, f) { let h = 0; const str = list.map(f).join('|'); for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return list.length + ':' + h; }
+const itemSig = r => [r.key, r.item?.itemCode, r.item?.itemName, r.item?.defaultSalesUnitPrice, r.item?.hasDefaultSalesUnitPrice, r.item?.inactive, r.item?.unitName].join('~');
+const custSig = c => [c.key, c.item?.name, c.item?.code, c.item?.inactive, c.item?.creditLimit, JSON.stringify(c.item?.customFields2 || '')].join('~');
+const accSig = a => [a.key, a.item?.name, a.item?.inactive].join('~');
+async function refreshLight(reason) {
+  if (_lightBusy || _loadingNow || !state.items.length) return;
+  _lightBusy = true; _lastLight = Date.now();
+  try {
+    const [items, nonInv, customers, accounts] = await Promise.all([
+      getBatchEndpoint('/api4/inventory-item-batch'),
+      getBatchEndpoint('/api4/non-inventory-item-batch').catch(() => null),
+      getBatchEndpoint('/api4/customer-batch'),
+      getBatchEndpoint('/api4/bank-or-cash-account-batch').catch(() => null),
+    ]);
+    for (const r of items) r.posType = r.posType || 'inventory';
+    for (const r of nonInv || []) {
+      r.posType = 'non-inventory'; r.item = r.item || {};
+      if (r.item.itemCode === undefined) r.item.itemCode = r.item.code || '';
+      if (r.item.itemName === undefined) r.item.itemName = r.item.name || r.item.code || 'Item';
+    }
+    const newItems = nonInv ? [...items, ...nonInv] : [...items, ...state.items.filter(r => r.posType === 'non-inventory')];
+    const changes = [];
+    if (catalogSig(newItems, itemSig) !== catalogSig(state.items, itemSig)) {
+      const old = new Map(state.items.map(r => [r.key, itemSig(r)]));
+      const n = newItems.filter(r => old.get(r.key) !== itemSig(r)).length + Math.max(0, state.items.length - newItems.length);
+      state.items = newItems; buildItemIndexes(); refreshQuickAdd();
+      changes.push(`${n} item${n === 1 ? '' : 's'}`);
+    }
+    if (catalogSig(customers, custSig) !== catalogSig(state.customers, custSig)) {
+      state.customers = customers; changes.push('customers');
+      if (state.selectedCustomer) renderCustomerField();
+    }
+    if (accounts) {
+      const acc = accounts.filter(a => !a.item?.inactive);
+      if (catalogSig(acc, accSig) !== catalogSig(state.paymentAccounts || [], accSig)) {
+        const keep = state.selectedPaymentAccount?.key;
+        state.paymentAccounts = acc; renderPaymentMethodOptions();
+        const sel = document.getElementById('payment-method');
+        if (keep && sel && acc.some(a => a.key === keep)) { sel.value = keep; sel.onchange && sel.onchange(); }
+        changes.push('payment accounts');
+      }
+    }
+    if (changes.length) {
+      toast('↻ Updated from Manager: ' + changes.join(', '), 'info');
+      updateLowStockBadge(); saveDataCache();
+      debugLog('ok', 'Light refresh (' + reason + '): ' + changes.join(', '));
+    }
+  } catch (e) {
+    debugLog('info', 'Light refresh skipped: ' + e.message);
+  } finally { _lightBusy = false; }
+}
+function idleForFull() { return state.items.length && !state.cart.length && !topOpenModal() && !_loadingNow; }
+setInterval(() => {
+  if (document.hidden || !state.items.length) return;
+  if (Date.now() - _lastFull > 10 * 60 * 1000 && idleForFull()) { _lastFull = Date.now(); loadAllRecords({ background: true }); return; }
+  if (Date.now() - _lastLight > 90 * 1000) refreshLight('timer');
+}, 15000);
+function onPosVisible() {
+  const away = _hiddenAt ? Date.now() - _hiddenAt : 0; _hiddenAt = 0;
+  if (!state.items.length) return;
+  if (away > 3 * 60 * 1000 && idleForFull()) { _lastFull = Date.now(); loadAllRecords({ background: true }); }
+  else if (away > 5000 || Date.now() - _lastLight > 30000) refreshLight('back to the POS');
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) _hiddenAt = Date.now(); else onPosVisible(); });
+window.addEventListener('blur', () => { if (!_hiddenAt) _hiddenAt = Date.now(); });
+window.addEventListener('focus', () => { if (_hiddenAt) onPosVisible(); });
 
 /* ── Upload queue ────────────────────────────────────── */
 function loadOutbox() { try { return JSON.parse(cfgStore().getItem(OUTBOX_KEY) || '[]'); } catch { return []; } }
