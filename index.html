@@ -9,7 +9,7 @@
    go to that copy before anything else loads.
    Also: ?version=3.3 picks a version, ?version=latest goes back. */
 window.POS_SNAPSHOTS = {
-  '3.7': 'versions/v3.7/', '3.6.2': 'versions/v3.6.2/', '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
+  '3.7.1': 'versions/v3.7.1/', '3.7': 'versions/v3.7/', '3.6.2': 'versions/v3.6.2/', '3.6.1': 'versions/v3.6.1/', '3.6': 'versions/v3.6/', '3.5': 'versions/v3.5/', '3.4': 'versions/v3.4/', '3.3': 'versions/v3.3/', '3.2.1': 'versions/v3.2.1/', '3.2': 'versions/v3.2/',
   '3.1': 'versions/v3.1/', '3.0': 'versions/v3.0/', '2.8': 'versions/v2.8/',
   '2.7': 'versions/v2.7/', '2.6': 'versions/v2.6/', '2.5': 'v2.5/'
 };
@@ -1572,9 +1572,9 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.7.1</span></div>
+      <div class="app-sub">for Manager.io · <span class="app-ver-label">v3.7.2</span></div>
     </div>
-    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.7.1</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
+    <button type="button" class="app-badge b-blue app-ver-badge" onclick="openVersionModal()" title="Version history — see what changed in each update"><span class="app-ver-label">v3.7.2</span><span class="ver-new-dot" id="ver-new-dot" hidden></span></button>
   </div>
 
   <!-- TOP BAR (inside the header: one row) -->
@@ -1675,10 +1675,16 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7.1</span></span>
+      <span class="modal-title">❓ POS User Guide <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7.2</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
+
+      <h3>Printing without the print window</h3>
+      <ul>
+        <li>⚙ Setup → <strong>🖨 Direct printing</strong> → <strong>⬇ Download POS Till launcher</strong>. Save <em>POS Till.bat</em> on the desktop and double-click it: a separate Chrome window opens your Manager; log in once, open the POS, and receipts print straight to the default printer (make the XP-80C the Windows default).</li>
+        <li>Use that window for selling. Print A4 labels and reports from your normal Chrome (in the launcher window they would also go straight to the receipt printer).</li>
+      </ul>
 
       <h3>New in v3.7 — fast on slow internet</h3>
       <ul>
@@ -1778,7 +1784,7 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
 <div class="modal-overlay" id="version-modal" data-close="closeVersionModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7.1</span></span>
+      <span class="modal-title">🆕 Version History <span class="app-ver-label" style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v3.7.2</span></span>
       <button class="modal-close" onclick="closeVersionModal()">×</button>
     </div>
     <div class="guide-body" id="version-body"></div>
@@ -2056,8 +2062,12 @@ body.touch .btn-xs{min-height:40px;padding:8px 12px;font-size:11px}
    TOP of VERSION_HISTORY. Every version label on the page, the
    build marker and the What's New window are filled from these.
 ══════════════════════════════════════════════════════ */
-const APP_VERSION = '3.7.1';
+const APP_VERSION = '3.7.2';
 const VERSION_HISTORY = [
+  { v: '3.7.2', date: '2026-12-02', title: 'Direct printing launcher', changes: [
+    '<strong>☰ More → ⚙ Setup → 🖨 Direct printing</strong>: <strong>⬇ Download POS Till launcher</strong> saves <em>POS Till.bat</em>. Double-click it: the POS opens in its own Chrome (or Edge) window that prints <strong>straight to the default printer with no print window</strong> (Chrome kiosk printing). Your normal Chrome is not affected.',
+    'Set the XP-80C as the Windows default printer; the driver still cuts. In that window labels / A4 reports also print straight to the default printer — print those from normal Chrome.'
+  ]},
   { v: '3.7.1', date: '2026-12-02', title: 'Scan into Loose sale setup', changes: [
     '<strong>🚬 Loose sale setup</strong>: scanning a pack adds it straight away (with its suggested single price) and the cursor waits for the next pack. Typing shows matches — Enter or tap adds one; <strong>+ Add all matching</strong> adds every item with the typed words.',
     'Newest item goes to the top and is highlighted; scanning one already in the list just highlights it.'
@@ -8249,8 +8259,8 @@ function showPriceCheck(rec, unit) {
 
 <script>
 /* ── Small helpers ─────────────────────────────────── */
-function downloadTextFile(name, text, mime) {
-  const blob = new Blob(['﻿' + text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+function downloadTextFile(name, text, mime, noBom) {
+  const blob = new Blob([(noBom ? '' : '\ufeff') + text], { type: (mime || 'text/plain') + ';charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
@@ -8777,6 +8787,14 @@ function renderTillSettings() {
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
       <button class="btn btn-secondary" onclick="closeSetupModal();openItemSettings()">⚙ Item Settings</button>
       <button class="btn btn-secondary" onclick="closeSetupModal();openLooseSetup()">🚬 Loose sale setup</button></div>
+    <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:4px">🖨 Direct printing (no print window)</div>
+    <div class="muted-note" style="margin-bottom:6px">A web page can't skip Chrome's print window by itself. This launcher opens the POS in its own Chrome window
+      that prints <b>straight to the Windows default printer</b> (set the XP-80C as default — the driver still cuts the paper). Your normal Chrome is not affected.</div>
+    <div class="is-row" style="flex-wrap:wrap"><label>Manager address</label>
+      <input type="text" id="kp-url" class="gate-input" style="flex:1;min-width:260px" value="${escapeHtml(managerPageUrl())}" placeholder="https://your-manager-server/…">
+      <button class="btn btn-secondary" onclick="downloadKioskLauncher()">⬇ Download POS Till launcher</button></div>
+    <div class="muted-note" style="margin-bottom:12px">Then: save <b>POS Till.bat</b> on the desktop → double-click it → log in to Manager once in that window → open the POS.
+      In that window <b>everything</b> prints straight to the default printer (also labels and A4 reports) — print A4 labels from your normal Chrome.</div>
     <div style="font:700 12.5px/1.3 'IBM Plex Sans';color:var(--text);margin-bottom:4px">Weighing-scale barcodes</div>
     <label class="is-check"><input type="checkbox" id="sc-on" ${sc.enabled ? 'checked' : ''}> Read price/weight barcodes printed by a scale</label>
     <div class="is-row" style="flex-wrap:wrap">
@@ -8796,6 +8814,36 @@ function renderTillSettings() {
     <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="exportTillSettings()">⬇ Export settings</button>
       <button class="btn btn-secondary" onclick="document.getElementById('cfg-import').click()">⬆ Import settings</button>
       <input type="file" id="cfg-import" accept=".json,application/json" style="display:none" onchange="importTillSettings(this.files[0]);this.value=''"></div>`;
+}
+/* The Manager page this POS is opened from (for the launcher). */
+function managerPageUrl() {
+  try { if (typeof POS_POPOUT !== 'undefined' && POS_POPOUT && window.opener) return window.opener.document.referrer || ''; } catch {}
+  try { if (window.self !== window.top) return document.referrer || ''; } catch {}
+  return '';
+}
+/* A Windows .bat that starts Chrome (or Edge) with --kiosk-printing in a separate profile. */
+function kioskLauncherBat(url) {
+  const u = String(url || '').trim().replace(/"/g, '').replace(/%/g, '%%');
+  return [
+    '@echo off',
+    'rem POS Till launcher: Chrome window that prints straight to the default printer (no print window).',
+    'rem Made by the Manager.io POS (Setup - Direct printing). Double-click to start.',
+    'set "PROFILE=%LOCALAPPDATA%\\POS-Till-Browser"',
+    'set "B=%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe"',
+    'if not exist "%B%" set "B=%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe"',
+    'if not exist "%B%" set "B=%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"',
+    'if not exist "%B%" set "B=%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe"',
+    'if not exist "%B%" set "B=%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"',
+    'if not exist "%B%" (echo Chrome or Edge was not found. & pause & exit /b 1)',
+    'start "" "%B%" --user-data-dir="%PROFILE%" --kiosk-printing --disable-print-preview --no-first-run --start-maximized --app="' + (u || 'about:blank') + '"',
+    ''
+  ].join('\r\n');
+}
+function downloadKioskLauncher() {
+  const url = document.getElementById('kp-url')?.value.trim();
+  if (!/^https?:\/\//i.test(url || '')) { toast('Enter your Manager address (starting with http:// or https://)', 'error'); return; }
+  downloadTextFile('POS Till.bat', kioskLauncherBat(url), 'application/octet-stream', true);
+  toast('⬇ POS Till.bat saved — put it on the desktop and double-click it', 'success');
 }
 function saveTillSettings() {
   const c = posCfg();
